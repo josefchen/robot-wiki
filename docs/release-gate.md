@@ -60,5 +60,5 @@ These need the network, so the build does not run them:
 ## Generated files
 
 `npm run refresh` regenerates the committed derived files (motion tokens,
-equations, companies, content dates, reading times, Open Graph cards) and
-builds. Run it before committing.
+equations, companies, the README's list of guides, content dates, reading
+times, Open Graph cards) and builds. Run it before committing.

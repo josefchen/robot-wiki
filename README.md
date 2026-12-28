@@ -20,6 +20,149 @@ engineers moving into robotics.
   [robotics overview](https://robot-wiki.com/now/) tracks releases, field
   results and company developments.
 
+## All guides
+
+The guides by subject. Every claim links to its source.
+
+<!-- guides:start -->
+
+<details>
+<summary>Manipulation &amp; Learned Policies (22)</summary>
+
+- [Behavior Cloning Foundations](https://robot-wiki.com/manipulation/bc-foundations/): DAgger adds expert actions for states the robot reaches.
+- [Action Chunking (ACT and ALOHA)](https://robot-wiki.com/manipulation/action-chunking/): How many moves to predict and play at once.
+- [Diffusion Policy](https://robot-wiki.com/manipulation/diffusion-policy/): When to pick it over ACT or a VLA.
+- [Vision-Language-Action Models](https://robot-wiki.com/manipulation/vla-models/): RT-1, RT-2, Octo and OpenVLA, and what web-scale pretraining adds to robot control.
+- [Physical Intelligence’s Pi Line](https://robot-wiki.com/manipulation/pi-line/): Which π model to start from.
+- [Generalist Robot Policies](https://robot-wiki.com/manipulation/generalist-policies/): Which ones a company can use, and how often they work.
+- [VLA Models Compared](https://robot-wiki.com/manipulation/comparison-matrix/): Compare planned moves, executed moves and downloadable weights.
+- [Hierarchical Approaches](https://robot-wiki.com/manipulation/hierarchical/): From SayCan and Code as Policies to Helix and pi0.5.
+- [RL Fine-Tuning of Policies](https://robot-wiki.com/manipulation/rl-finetuning/): Improving a pretrained policy from its own experience.
+- [Real-Time Execution](https://robot-wiki.com/manipulation/realtime-execution/): Why an arm stutters, and how to keep it moving.
+- [Cross-Embodiment Learning](https://robot-wiki.com/manipulation/cross-embodiment/): Can two robots share a demonstration?
+- [Knowledge Insulation](https://robot-wiki.com/manipulation/knowledge-insulation/): A drawer test tracks which object the robot tries to pick up.
+- [Robot Learning Curriculum for ML Engineers](https://robot-wiki.com/manipulation/robot-learning-roadmap/): From coordinate frames to a first policy experiment.
+- [Action Spaces for Robot Learning](https://robot-wiki.com/manipulation/action-spaces/): Joint angles or gripper poses?
+- [Foundation Models for Robotics](https://robot-wiki.com/manipulation/foundation-models/): What foundation means in robotics, and what adaptation still costs.
+- [Bimanual Manipulation](https://robot-wiki.com/manipulation/bimanual-manipulation/): When can the first hand let go?
+- [Mobile Manipulation](https://robot-wiki.com/manipulation/mobile-manipulation/): Robots that drive and grasp in one task.
+- [Gemini Robotics](https://robot-wiki.com/manipulation/gemini-robotics/): Which models exist and who can use them.
+- [NVIDIA GR00T and Isaac](https://robot-wiki.com/manipulation/nvidia-gr00t/): Which GR00T to download and use.
+- [Cloth and Deformable Objects](https://robot-wiki.com/manipulation/deformable-objects/): How robots fold cloth and route cables.
+- [Contact-Rich Manipulation and Assembly](https://robot-wiki.com/manipulation/contact-rich-assembly/): How robots insert pegs and plugs.
+- [GPT-6.3 Astra in Robotics](https://robot-wiki.com/manipulation/gpt-6-3-astra/): What OpenAI's language model finishes on robots.
+
+</details>
+
+<details>
+<summary>RL, Sim-to-Real &amp; Locomotion (12)</summary>
+
+- [RL for Robotics](https://robot-wiki.com/rl-sim2real/rl-for-robotics/): Sample efficiency decides which RL algorithm a robot can use.
+- [Learning to Walk and Grasp in Simulation](https://robot-wiki.com/rl-sim2real/why-rl-locomotion/): Footfalls, fingertip contact and trial resets.
+- [Massively Parallel Sim RL](https://robot-wiki.com/rl-sim2real/parallel-sim-rl/): GPU-parallel simulation with Isaac Lab, Newton and MJX.
+- [Sim-to-Real Transfer](https://robot-wiki.com/rl-sim2real/sim2real-transfer/): Domain randomization, distillation, system identification and real-to-sim reconstruction.
+- [Legged Locomotion Lineage](https://robot-wiki.com/rl-sim2real/legged-locomotion/): How learned gaits became the default for legged robots.
+- [Humanoid Whole-Body Control](https://robot-wiki.com/rl-sim2real/humanoid-wbc/): How humanoids track retargeted human motion.
+- [Motion Retargeting for Humanoid Robots](https://robot-wiki.com/rl-sim2real/motion-retargeting/): How human motion clips become humanoid reference motion.
+- [Reward Design and the MPC Debate](https://robot-wiki.com/rl-sim2real/reward-design-mpc/): How policies and planners handle slippery ground.
+- [Offline Reinforcement Learning for Robotics](https://robot-wiki.com/rl-sim2real/offline-rl/): CQL and TD3+BC, and when behavior cloning is the stronger baseline.
+- [Robot Simulators](https://robot-wiki.com/rl-sim2real/robot-simulators/): MuJoCo, Isaac Lab, Newton and others, and where contact limits them.
+- [Isaac Lab](https://robot-wiki.com/rl-sim2real/isaac-lab/): What it is, how it differs from Isaac Sim, and what hardware it needs.
+- [MuJoCo](https://robot-wiki.com/rl-sim2real/mujoco/): What it is, what version 4 changed, and how fast it runs.
+
+</details>
+
+<details>
+<summary>World Models (10)</summary>
+
+- [What Is a World Model?](https://robot-wiki.com/world-models/taxonomy/): Six example groups compared, from DreamerV3 to V-JEPA 2.
+- [Latent-Dynamics World Models](https://robot-wiki.com/world-models/latent-dynamics/): Dreamer 4, TD-MPC2 and Newt: compact learned dynamics for imagination-based control.
+- [Generative Video World Models](https://robot-wiki.com/world-models/generative-video/): Cosmos, Genie and GR-2 use action-conditioned video prediction as a simulator.
+- [How JEPA Plans a Robot Move](https://robot-wiki.com/world-models/jepa/): A robot compares each possible move with a goal photo.
+- [Generative Simulation](https://robot-wiki.com/world-models/generative-sim/): Generated tasks, scenes and assets inside a physics engine.
+- [Model-Based Robot Learning](https://robot-wiki.com/world-models/model-based-robot-learning/): Learn dynamics, plan through them, and improve from imagined rollouts.
+- [World Model Evaluation for Robotics](https://robot-wiki.com/world-models/evaluation/): Testing a world model on what a robot needs.
+- [World Models vs Physics Simulators](https://robot-wiki.com/world-models/world-models-vs-simulators/): When can a robot trust a simulated grasp?
+- [World Action Models](https://robot-wiki.com/world-models/world-action-models/): Policies that predict consequences.
+- [NVIDIA Cosmos](https://robot-wiki.com/world-models/nvidia-cosmos/): Which model does what, and how well.
+
+</details>
+
+<details>
+<summary>Data, Hardware &amp; Evaluation (19)</summary>
+
+- [The Data Bottleneck](https://robot-wiki.com/data-hardware/data-bottleneck/): Why robots need so many demonstrations.
+- [Major Datasets](https://robot-wiki.com/data-hardware/datasets/): Count robot attempts, camera views and hours of motion.
+- [Robot Hardware and Prices](https://robot-wiki.com/data-hardware/hardware-taxonomy/): A buyer's guide from SO-101 to Jetson Thor.
+- [Teleoperation Rigs](https://robot-wiki.com/data-hardware/teleop-rigs/): ALOHA, GELLO, UMI and VR rigs compared on cost.
+- [Robot Policy Evaluation](https://robot-wiki.com/data-hardware/evaluation-crisis/): What does a success rate tell you?
+- [Industrial Robot Deployment](https://robot-wiki.com/data-hardware/industrial-deployment/): Who pays when a robot stops?
+- [The Robot Learning Stack](https://robot-wiki.com/data-hardware/robot-learning-stack/): Trace a bad move to its recording.
+- [The Robot Data Market](https://robot-wiki.com/data-hardware/data-market/): Who sells robot training data and what an hour costs.
+- [Robot Arms for Robot Learning Compared](https://robot-wiki.com/data-hardware/research-arms-compared/): Control rate, LeRobot and ROS 2 support.
+- [Open-Source Robotics Projects](https://robot-wiki.com/data-hardware/open-source-robotics/): Find robot build files, model weights and tests.
+- [Tactile Sensing](https://robot-wiki.com/data-hardware/tactile-sensing/): What touch adds to a policy.
+- [Actuators and Motors](https://robot-wiki.com/data-hardware/actuators-and-motors/): What torque holds an arm level?
+- [Warehouse Robots](https://robot-wiki.com/data-hardware/warehouse-robots/): Which assignment gets the truck out sooner?
+- [Egocentric Video for Robot Learning](https://robot-wiki.com/data-hardware/egocentric-video/): What head cameras capture and miss.
+- [Robot Hands and Grippers](https://robot-wiki.com/data-hardware/robot-hands-and-grippers/): What each kind drops.
+- [Robot Computers](https://robot-wiki.com/data-hardware/robot-computers/): How long one plan takes.
+- [LeRobot](https://robot-wiki.com/data-hardware/lerobot/): What each release changed.
+- [Robot Learning Benchmarks](https://robot-wiki.com/data-hardware/robot-benchmarks/): Which scores still tell policies apart.
+- [Robot Data Formats](https://robot-wiki.com/data-hardware/robot-data-formats/): What to record in and train from.
+
+</details>
+
+<details>
+<summary>Classical Foundations (11)</summary>
+
+- [Robot Kinematics](https://robot-wiki.com/classical/kinematics/): Where will the hand land?
+- [Robot Motion Planning](https://robot-wiki.com/classical/motion-planning/): Configuration space, RRT and its variants, and trajectory optimization.
+- [Control](https://robot-wiki.com/classical/control/): PID, LQR, MPC and whole-body QP, the stack under every learned policy.
+- [State Estimation](https://robot-wiki.com/classical/state-estimation/): Kalman filters, factor graphs, and pose estimation from noisy sensors.
+- [Grasp Planning](https://robot-wiki.com/classical/grasp-planning/): Contact mechanics, grasp quality metrics, and force closure.
+- [Perception for Manipulation](https://robot-wiki.com/classical/perception/): How camera images become an object's position and orientation.
+- [Scene Representation and Mapping](https://robot-wiki.com/classical/scene-representation/): Map space with point clouds and Gaussian splats.
+- [Robot Calibration](https://robot-wiki.com/classical/calibration/): Align sensor coordinates with robot motion.
+- [ROS 2 for Machine Learning Engineers](https://robot-wiki.com/classical/ros2-for-ml-engineers/): Connect a learned policy to ROS 2.
+- [Active Perception in Clutter](https://robot-wiki.com/classical/active-perception-in-clutter/): Find hidden cherries and measure what their removal disturbs.
+- [SLAM and Localization](https://robot-wiki.com/classical/slam-and-localization/): How a robot maps a place while tracking where it is.
+
+</details>
+
+<details>
+<summary>Frontier &amp; Open Problems (10)</summary>
+
+- [The Robot Reliability Gap](https://robot-wiki.com/frontier/reliability-gap/): How often must someone intervene?
+- [Robot Dexterity](https://robot-wiki.com/frontier/dexterity/): How touch guides a grasp.
+- [Generalization](https://robot-wiki.com/frontier/generalization/): Can a robot handle unfamiliar homes?
+- [Competing Theses](https://robot-wiki.com/frontier/competing-theses/): Do robots need more data, better planning or different bodies?
+- [The Bear Case](https://robot-wiki.com/frontier/bear-case/): Could robotics funding dry up?
+- [Robot Safety Standards and Assurance](https://robot-wiki.com/frontier/safety-and-assurance/): How safety controllers constrain learned policies.
+- [Agentic Robotics](https://robot-wiki.com/frontier/agentic-robotics/): Do robot-use agents work yet?
+- [Humanoid Robots](https://robot-wiki.com/frontier/humanoid-robots/): Which humanoids exist, what they cost and what deployments show.
+- [Quadruped Robots](https://robot-wiki.com/frontier/quadruped-robots/): Where robot dogs work and what they cost.
+- [Robotics in 2026](https://robot-wiki.com/frontier/robotics-in-2026/): The year in numbers, and the promises that slipped.
+
+</details>
+
+<details>
+<summary>Adjacent Domains (9)</summary>
+
+- [Autonomous Vehicles](https://robot-wiki.com/adjacent/autonomous-vehicles/): Driving as a robotics problem.
+- [Drones and Aerial Robotics](https://robot-wiki.com/adjacent/drones/): Autonomous flight, from state estimation to racing.
+- [Surgical Robotics](https://robot-wiki.com/adjacent/surgical/): Who moves the instrument?
+- [Space Robotics](https://robot-wiki.com/adjacent/space/): How rovers drive and arms catch spacecraft.
+- [Agricultural Robots](https://robot-wiki.com/adjacent/agricultural-robots/): Robots that milk, weed and pick.
+- [Construction Robots](https://robot-wiki.com/adjacent/construction-robots/): What works on real sites.
+- [Home Robots](https://robot-wiki.com/adjacent/home-robots/): What sells, and what still needs help.
+- [Underwater Robots](https://robot-wiki.com/adjacent/underwater-robots/): Robots on a cable, or alone.
+- [Collaborative Robots](https://robot-wiki.com/adjacent/collaborative-robots/): What a cobot is, and what limits it.
+
+</details>
+
+<!-- guides:end -->
+
 ## Find a starting point
 
 The [reading paths](https://robot-wiki.com/about/#paths-heading) group lessons on robot learning,
