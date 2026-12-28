@@ -3,150 +3,73 @@
 import { useId } from 'react';
 import { useCitationLookup } from '@/components/article/citation-records';
 import { ChartDescription } from '@/components/ui/chart-description';
-import { InstrumentFigure, PlotStage } from '@/components/ui/instrument';
+import { InstrumentFigure } from '@/components/ui/instrument';
 import { FigureStage } from '@/components/motion/figure-frame';
 import {
-  CHART_STROKE,
-  CHART_STRUCTURE,
-  CHART_TYPE,
-  CHART_VIEW_WIDTH,
-  DirectLabel,
-  roleColour,
+  BAR_AXIS_HEIGHT,
+  BAR_PITCH_BESIDE,
+  BAR_PLOT_WIDTH,
+  BAR_ROW,
+  BarAxis,
+  BarGrid,
+  BarPlot,
+  PointMarker,
+  plotShare,
 } from '@/components/motion/chart';
-import { MOTION_STAGE } from '@/lib/motion-tokens';
 import {
+  HARDWARE_PRICE_LADDER_CAPTION,
+  HARDWARE_PRICE_LADDER_DESCRIPTION,
+  HARDWARE_PRICE_LADDER_HEADING,
   LADDER_POINTS,
   LADDER_ROWS,
+  listedPrice,
+  pointName,
   rowPoints,
   usd,
   type PricedPoint,
 } from '@/lib/hardware-price-ladder';
 
 /**
- * HardwarePriceLadder: the prices makers and sellers list for the guide's
- * arms, humanoids and robot computers, one strip per family on a ruler that
- * steps by ten times from $100 to $100,000. Only each strip's cheapest and
- * dearest product is named beside a dot; the adjacent table lists every price and date.
+ * HardwarePriceLadder: every price the guide prints for an arm, a humanoid
+ * or a robot computer, one line each and cheapest first within its family.
+ * The dot stands on a ruler that steps by ten times from $100 to $100,000,
+ * with a note on what the price covers beside it. The lines are HTML in one
+ * grid, so names, dots and prices keep their columns at every width. The
+ * chart is static: no controls, no state, no motion.
  */
 
-const WIDTH = CHART_VIEW_WIDTH;
-const PLOT_LEFT = 10;
-const PLOT_RIGHT = 330;
 const LOG = [2, 5] as const;
-const TOP = 30;
-const ROW_H = 80;
-const STRIP_DY = 16;
-const AXIS_Y = TOP + LADDER_ROWS.length * ROW_H - 8;
-const HEIGHT = AXIS_Y + 44;
+const share = (usdValue: number) => (Math.log10(usdValue) - LOG[0]) / (LOG[1] - LOG[0]);
 const TICKS = [
-  { exp: 2, anchor: 'start' as const },
-  { exp: 3, anchor: 'middle' as const },
-  { exp: 4, anchor: 'middle' as const },
-  { exp: 5, anchor: 'end' as const },
+  { at: share(100), text: usd(100), testId: 'price-tick-2' },
+  { at: share(1000), testId: 'price-tick-3' },
+  { at: share(10000), testId: 'price-tick-4' },
+  { at: share(100000), text: usd(100000), testId: 'price-tick-5' },
 ];
-const MARKER_R = CHART_STROKE.markerRadius + 0.5;
-const f = (v: number) => Number(v.toFixed(2));
-const xFor = (usdValue: number) =>
-  f(PLOT_LEFT + ((Math.log10(usdValue) - LOG[0]) / (LOG[1] - LOG[0])) * (PLOT_RIGHT - PLOT_LEFT));
-const rowTop = (index: number) => TOP + index * ROW_H;
-
-/** Where each strip's end labels sit from their dot, clear of the other end and the stage edge. */
-const LABEL_PLACEMENT: Record<string, { anchor: 'start' | 'middle' | 'end'; dx: number }> = {
-  'so-arm101-pro-assembled': { anchor: 'start', dx: -4 },
-  'so-arm101-pro-unassembled': { anchor: 'start', dx: -4 },
-  'reachy-2': { anchor: 'end', dx: 4 },
-  'ff-nova': { anchor: 'end', dx: 4 },
-  'unitree-r1': { anchor: 'end', dx: 4 },
-  'unitree-h2': { anchor: 'middle', dx: 0 },
-  'jetson-thor-t4000': { anchor: 'end', dx: 0 },
-  'jetson-thor-t5000': { anchor: 'start', dx: 0 },
-};
 
 const pointKey = (p: PricedPoint) => `${p.rowId}-${p.end}`;
-const listedPrice = (point: PricedPoint) =>
-  point.rowId === 'limx-oli' ? `≈${usd(point.priceUsd)}` : usd(point.priceUsd);
 
-const ARMS = rowPoints('arm');
-const HUMANOIDS = rowPoints('humanoid');
-const COMPUTERS = rowPoints('compute');
-const priceRange = (points: PricedPoint[]) =>
-  `${usd(points[0].priceUsd)} to ${usd(points[points.length - 1].priceUsd)}`;
-
-const armRatio = Math.round(ARMS[ARMS.length - 1].priceUsd / ARMS[0].priceUsd);
-const HEADING = `The highest arm price is about ${armRatio} times the lowest`;
-const CAPTION = 'The assembled SO-101 price buys two arms. The WidowX base price buys one. Jetson module prices require orders of at least 1,000.';
-const DESCRIPTION = `Listed prices for arms range from ${priceRange(ARMS)}. Humanoid prices run from ${priceRange(HUMANOIDS)}. The Jetson modules cost ${priceRange(COMPUTERS)} each in orders of at least 1,000. Each axis interval multiplies the price by ten.`;
-
-// Keep x on the price scale. Separate neighbours vertically when their
-// circles would obscure each other, including at the two ends of a row.
-function dotOffsets(points: PricedPoint[]) {
-  const separation = 2 * MARKER_R + CHART_STROKE.structure + 1;
-  const offsets: number[] = [];
-  for (let start = 0; start < points.length;) {
-    let end = start + 1;
-    while (end < points.length && xFor(points[end].priceUsd) - xFor(points[end - 1].priceUsd) < separation) end++;
-    const centre = (start + end - 1) / 2;
-    for (let i = start; i < end; i++) offsets.push((i - centre) * separation);
-    start = end;
-  }
-  return offsets;
-}
-
-function Strip({ index, points }: { index: number; points: PricedPoint[] }) {
-  const offsets = dotOffsets(points);
-  const y0 = rowTop(index);
-  const stripY = y0 + STRIP_DY;
-  const ends = [points[0], points[points.length - 1]];
+function Product({ point }: { point: PricedPoint }) {
+  const at = share(point.priceUsd);
+  // The note takes the side of the dot with more room.
+  const side = at < 0.5 ? 'left' : 'right';
+  const offset = `calc(${plotShare(side === 'left' ? at : 1 - at)} + ${BAR_ROW.valueGap}px)`;
   return (
-    <g data-testid={`price-strip-${LADDER_ROWS[index].id}`} data-series={LADDER_ROWS[index].id}>
-      <DirectLabel x={PLOT_LEFT} y={y0} seriesFor={LADDER_ROWS[index].id}>
-        <tspan fontWeight={600}>{LADDER_ROWS[index].label}</tspan>
-      </DirectLabel>
-      <line
-        x1={PLOT_LEFT}
-        x2={PLOT_RIGHT}
-        y1={stripY}
-        y2={stripY}
-        stroke={CHART_STRUCTURE.grid}
-        strokeWidth={CHART_STROKE.structure}
-      />
-      {points.map((p, i) => (
-        <circle
-          key={pointKey(p)}
-          data-testid={`price-point-${pointKey(p)}`}
-          data-price-usd={p.priceUsd}
-          data-chart-mark="dot"
-          data-chart-role="measurement"
-          cx={xFor(p.priceUsd)}
-          cy={stripY + offsets[i]}
-          r={MARKER_R}
-          fill={roleColour('measurement')}
-          stroke={MOTION_STAGE.background}
-          strokeWidth={CHART_STROKE.structure}
-        />
-      ))}
-      {ends.map((p) => {
-        const place = LABEL_PLACEMENT[p.rowId] ?? { anchor: 'middle' as const, dx: 0 };
-        const x = f(xFor(p.priceUsd) + place.dx);
-        return (
-          <g key={pointKey(p)} data-testid={`price-label-${pointKey(p)}`}>
-            <DirectLabel x={x} y={stripY + 22} anchor={place.anchor}>
-              {p.label}
-            </DirectLabel>
-            <text
-              data-scene-readout=""
-              x={x}
-              y={stripY + 36}
-              textAnchor={place.anchor}
-              fontSize={CHART_TYPE.readoutPx}
-              fill={CHART_STRUCTURE.labelSecondary}
-            >
-              {usd(p.priceUsd)}
-            </text>
-          </g>
-        );
-      })}
-    </g>
+    <div role="listitem" className="contents" data-testid={`price-point-${pointKey(point)}`} data-price-usd={point.priceUsd}>
+      <span>{point.label}</span>
+      <span className="relative">
+        <svg aria-hidden="true" width="100%" height={BAR_PITCH_BESIDE} overflow="visible" className="block">
+          <BarGrid from={0} to={BAR_PITCH_BESIDE} ticks={TICKS} />
+          <PointMarker x={plotShare(at)} y={BAR_PITCH_BESIDE / 2} />
+        </svg>
+        {point.note ? (
+          <span className="absolute inset-y-0 whitespace-nowrap bg-[var(--paper)] text-text-dim" style={{ [side]: offset }}>
+            {point.note}
+          </span>
+        ) : null}
+      </span>
+      <span className="text-right font-mono tabular-nums">{usd(point.priceUsd)}</span>
+    </div>
   );
 }
 
@@ -159,77 +82,62 @@ export function HardwarePriceLadder({ className }: { className?: string }) {
     <InstrumentFigure
       figureId="hardware-price-ladder"
       className={className}
-      kicker="Maker list prices"
-      heading={HEADING}
+      kicker="Listed prices"
+      heading={HARDWARE_PRICE_LADDER_HEADING}
       stage={
         <FigureStage>
           <p className="m-0 font-sans text-sm text-text-dim">
-            Each step to the right multiplies the price by ten. Dots stack where prices are close.
+            Each step to the right multiplies the price by ten.
           </p>
-          <PlotStage
-            viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
+          <div
+            role="group"
             aria-label="Listed prices of arms, humanoids and robot computers"
             aria-describedby={descriptionId}
             data-testid="hardware-price-ladder-stage"
+            className="mt-4 grid grid-cols-[max-content_minmax(0,1fr)_max-content] gap-x-3 font-sans text-[12px] leading-6 text-text"
+            style={{ maxWidth: BAR_PLOT_WIDTH }}
           >
-            <g stroke={CHART_STRUCTURE.grid} strokeWidth={CHART_STROKE.structure}>
-              {TICKS.map((t) => (
-                <line key={t.exp} x1={xFor(10 ** t.exp)} x2={xFor(10 ** t.exp)} y1={TOP - 14} y2={AXIS_Y} />
-              ))}
-            </g>
-            <g data-chart-axes="" stroke={CHART_STRUCTURE.axes} strokeWidth={CHART_STROKE.structure}>
-              <line x1={PLOT_LEFT} x2={PLOT_RIGHT} y1={AXIS_Y} y2={AXIS_Y} />
-            </g>
-            {LADDER_ROWS.map((row, index) => (
-              <Strip key={row.id} index={index} points={rowPoints(row.id)} />
+            {LADDER_ROWS.map((row, i) => (
+              <div key={row.id} className="contents">
+                <div id={`${descriptionId}-${row.id}`} className={i > 0 ? 'col-span-3 mt-3' : 'col-span-3'}>
+                  <span className="font-semibold">{row.label}</span>
+                  {row.note ? <span className="text-text-dim">, {row.note}</span> : null}
+                </div>
+                <div role="list" aria-labelledby={`${descriptionId}-${row.id}`} className="contents" data-testid={`price-strip-${row.id}`}>
+                  {rowPoints(row.id).map((point) => <Product key={pointKey(point)} point={point} />)}
+                </div>
+              </div>
             ))}
-            {TICKS.map((t) => (
-              <text
-                key={t.exp}
-                data-scene-tick=""
-                data-testid={`price-tick-${t.exp}`}
-                x={xFor(10 ** t.exp)}
-                y={AXIS_Y + 16}
-                textAnchor={t.anchor}
-                fontSize={CHART_TYPE.tickPx}
-                fill={CHART_STRUCTURE.labelSecondary}
-              >
-                {usd(10 ** t.exp)}
-              </text>
-            ))}
-            <text
-              data-scene-axis=""
-              x={PLOT_RIGHT}
-              y={AXIS_Y + 34}
-              textAnchor="end"
-              fontSize={CHART_TYPE.axisPx}
-              fill={CHART_STRUCTURE.labelSecondary}
-            >
-              listed price, US dollars
-            </text>
-          </PlotStage>
+            <BarPlot aria-hidden="true" height={BAR_AXIS_HEIGHT} className="col-start-2">
+              <BarAxis y={0} end={1} ticks={TICKS} title="listed price, US dollars" />
+            </BarPlot>
+          </div>
+          <p className="mt-3! font-sans text-sm text-text-dim">
+            Hands, touch sensors and the Jetson developer kit are priced in the tables above.
+          </p>
           <ChartDescription
             id={descriptionId}
             form="table"
             summary={`All ${LADDER_POINTS.length} prices and dates`}
-            description={DESCRIPTION}
+            description={HARDWARE_PRICE_LADDER_DESCRIPTION}
             rowHeader="Product"
             columns={[
               { header: 'Price (USD)', numeric: true },
               { header: 'Date' },
             ]}
             rows={LADDER_POINTS.map((p) => ({
-              label: p.row === 'compute' ? `${p.label} (1,000-unit minimum)` : p.label,
+              label: p.row === 'compute' ? `${pointName(p)} (1,000-unit minimum)` : pointName(p),
               values: [listedPrice(p), p.priceAsOf],
             }))}
           />
         </FigureStage>
       }
-      caption={CAPTION}
+      caption={HARDWARE_PRICE_LADDER_CAPTION}
       method={
         <div>
-          LimX announced a starting price of 158,000 yuan in July 2025.
-          Its dollar value is an approximate conversion at launch. EngineAI SE01, Fourier GR-3 and UBTECH Walker S2 have no maker price, and Figure 03, Atlas and Optimus 3 are not on open sale.
+          The SO-101 and Koch prices are the totals of their published US parts lists.
+          The press reported 9,998 yuan for Bumi at its launch; Noetix lists no price. LimX announced Oli from 158,000 yuan in July 2025.
+          Both dollar amounts are approximate conversions. EngineAI SE01, Fourier GR-3 and UBTECH Walker S2 have no maker price, and Figure 03, Atlas and Optimus 3 are not on open sale.
         </div>
       }
       source={
