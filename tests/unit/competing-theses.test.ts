@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { getCitation } from '@/data/citations';
+import { getImage } from '@/data/images';
 import {
   DEFAULT_THESIS_ID,
   THESES,
@@ -19,6 +20,13 @@ const EXPECTED_IDS = [
 describe('competing theses data', () => {
   it('contains exactly the seven live theses, in presentation order', () => {
     expect(THESES.map((t) => t.id)).toEqual(EXPECTED_IDS);
+  });
+
+  it('counts the same number of bets in the photo caption as in the list', () => {
+    const words = ['six', 'seven', 'eight', 'nine'];
+    expect(getImage('unitree-g1-stage-japan-mobility-2025')?.caption).toContain(
+      `one of ${words[THESES.length - 6]} rival bets`,
+    );
   });
 
   it('gives every thesis all four required fields, non-empty', () => {
