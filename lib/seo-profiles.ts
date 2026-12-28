@@ -247,7 +247,7 @@ export const ROUTE_SEO_PROFILES: Readonly<Record<string, RouteSeoProfile>> = {
     title: 'Robotics Investors: Who Led Which Rounds',
     headTerm: 'robotics investors',
     description:
-      'Robotics investors by the funding rounds they led: each company, round, amount and month with its source, in one table to filter or download as CSV.',
+      'Robotics investors by the funding rounds they led: each company, round, amount and month, linked to its source, in one table to filter or download as CSV.',
     queries: [],
   },
   '/playground/': {

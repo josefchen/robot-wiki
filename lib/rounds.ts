@@ -92,6 +92,9 @@ export const INVESTOR_ALIASES: Readonly<Record<string, string>> = {
   'Eclipse Ventures': 'Eclipse',
 };
 
+/** Who counts as a lead when a source names one investor and gives it no role. The rounds and investors pages both say it. */
+export const SOLE_INVESTOR_RULE = 'An investor that a source names alone counts as the lead.';
+
 export interface TotalsOptions {
   /** Leave out the rows marked borderline robotics. */
   strict?: boolean;
