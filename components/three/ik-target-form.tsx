@@ -69,7 +69,7 @@ export function IkTargetForm({
     for (const { key } of FIELDS) {
       const value = Number.parseFloat(fields[key]);
       if (!Number.isFinite(value)) {
-        setError('Enter a number of centimetres in each box.');
+        setError('Enter a number of centimeters in each box.');
         return;
       }
       cm[key] = value;
@@ -129,7 +129,7 @@ export function IkTargetForm({
         ))}
       </div>
       <span id="pg-reach-unit" hidden>
-        centimetres
+        centimeters
       </span>
 
       {error ? (
