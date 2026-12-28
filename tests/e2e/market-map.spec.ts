@@ -285,7 +285,7 @@ test.describe('market map visualization', () => {
     await expect(chefTile).toContainText('$43.1M');
     await chefTile.click();
     const chef = sheet(page, 'Chef Robotics');
-    await expect(chef.locator('[data-field="amount"]')).toHaveText('$43.1M');
+    await expect(chef.locator('[data-field="amount"]')).toHaveText('$43.1M with debt');
     await expect(chef.locator('[data-field="total-raised"]')).toHaveText('$65.6M');
 
     await tile(page, 'unitree-robotics').click();
@@ -324,7 +324,7 @@ test.describe('market map visualization', () => {
     await expect(figureRow).toContainText('over $1B at $39B');
     const skildRow = page.locator('[data-timeline-id][data-company-id="skild-ai"]');
     await expect(skildRow).toContainText('$1.4B');
-    await expect(skildRow).not.toContainText('$14B');
+    await expect(skildRow).toContainText('at over $14B');
     await expect(page.getByText('Unitree Robotics')).toBeVisible();
 
     const unitree = page.locator('[data-company-id="unitree-robotics"]');
@@ -750,11 +750,11 @@ test.describe('the companies table', () => {
       page.getByRole('button', { name: `Download ${humanoids} companies (CSV)` }).click(),
     ]);
     expect(download.suggestedFilename()).toBe('robotics-companies.csv');
-    await rows(page).first().getByRole('button', { name: 'Figure AI' }).click();
+    await rows(page).first().getByRole('button', { name: 'Figure AI', exact: true }).click();
     await expect(sheet(page, 'Figure AI')).toBeVisible();
     await page.goBack();
     await expect(sheet(page, 'Figure AI')).toHaveCount(0);
-    await expect(rows(page).first().getByRole('button', { name: 'Figure AI' })).toBeFocused();
+    await expect(rows(page).first().getByRole('button', { name: 'Figure AI', exact: true })).toBeFocused();
   });
 
   test('stacks its rows on a phone, folds them and sorts from a list', async ({ page }) => {
