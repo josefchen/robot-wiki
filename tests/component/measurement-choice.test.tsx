@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import Link from 'next/link';
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -37,16 +38,23 @@ describe('reader measurement', () => {
   it('does not load Google on a first visit or after declining', () => {
     render(<><ReaderMeasurement /><MeasurementChoice /></>);
     expect(document.querySelector('iframe')).toBeNull();
+    expect(screen.getByRole('status')).toHaveTextContent('off');
     fireEvent.click(screen.getByRole('button', { name: 'Decline' }));
     expect(localStorage.getItem(PREFERENCE_KEY)).toBe('decline');
     expect(document.querySelector('iframe')).toBeNull();
-    expect(screen.queryByRole('button', { name: 'Allow' })).toBeNull();
+    expect(screen.getByRole('status')).toHaveTextContent('off');
+  });
+
+  it('asks nothing outside the privacy page', () => {
+    const layout = readFileSync('app/layout.tsx', 'utf8');
+    expect(layout).toContain('<ReaderMeasurement');
+    expect(layout).not.toContain('MeasurementChoice');
   });
 
   it('loads only on consent, counts a figure once, and stops on withdrawal', async () => {
     render(<>
       <ReaderMeasurement />
-      <MeasurementChoice settings />
+      <MeasurementChoice />
       <div data-figure-frame="demo"><input type="range" aria-label="Cycle time" /></div>
     </>);
     fireEvent.click(screen.getByRole('button', { name: 'Allow' }));
@@ -93,7 +101,7 @@ describe('reader measurement', () => {
     try {
       render(<>
         <ReaderMeasurement posthog={config} />
-        <MeasurementChoice settings both />
+        <MeasurementChoice both />
         <div data-article-body="" />
       </>);
       expect(send).not.toHaveBeenCalled();
@@ -127,7 +135,8 @@ describe('reader measurement', () => {
   it('preserves a prior decline when PostHog becomes available', () => {
     localStorage.setItem(PREFERENCE_KEY, 'decline');
     render(<MeasurementChoice both />);
-    expect(screen.queryByRole('button', { name: 'Allow' })).toBeNull();
+    expect(screen.getByRole('status')).toHaveTextContent('off');
+    expect(screen.getByRole('button', { name: 'Decline' })).toHaveAttribute('aria-pressed', 'true');
   });
 
   it('confirms a native result navigation only once, on the intended page', () => {

@@ -47,7 +47,7 @@ export default function PrivacyPage() {
             ? 'Google Analytics and PostHog are optional.'
             : 'Google Analytics is optional.'} Change your choice for this browser at any time.
         </p>
-        {ENABLE_ANALYTICS ? <MeasurementChoice settings both={!!POSTHOG} /> : null}
+        {ENABLE_ANALYTICS ? <MeasurementChoice both={!!POSTHOG} /> : null}
         <p className="mt-3 text-sm text-text-dim">
           Last updated <time dateTime="2026-12-20">December 20, 2026</time>
         </p>

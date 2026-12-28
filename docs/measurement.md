@@ -12,7 +12,7 @@ Compare the last 28 complete days with the preceding 28. Exclude the dates befor
 | Does a news item lead to reading? | Sessions reaching a linked guide from Robotics now divided by sessions viewing Robotics now | Check the landing section, then look for an evidence action in that session. |
 | Is search getting in the way? | Sessions with an empty result divided by sessions viewing Search | Check errors separately. A reader can recover with another query. Test common study and company names by hand. |
 
-Google Analytics counts only visits after opt-in. A click cannot establish a completed download, learning or adoption. Before expanding a lesson, watch someone apply it to a fresh example.
+No page asks readers to opt in. Google Analytics stays off until a reader allows it on the [privacy page](https://robot-wiki.com/privacy/), so expect very few sessions and do not read trends from them. A click cannot establish a completed download, learning or adoption. Before expanding a lesson, watch someone apply it to a fresh example.
 
 ## Event definitions
 
@@ -58,6 +58,6 @@ Decline should stop both tools and clear the tab ID and Google cookies.
 
 ## Verify a release
 
-Only production mounts measurement. Decline on a fresh visit and check that no Google tag or Google cookies appear. Allow from Privacy and verify one page view per route. Repeat with a search, a hash link and an unknown campaign value. Inspect both the query and body of collection requests. The private text must be absent. Withdraw consent, reload and check the cookies and requests again.
+Only production mounts measurement. On a fresh visit, check that no banner, Google tag or Google cookies appear. Allow from Privacy and verify one page view per route. Repeat with a search, a hash link and an unknown campaign value. Inspect both the query and body of collection requests. The private text must be absent. Withdraw consent, reload and check the cookies and requests again.
 
 The Google tag runs in a separate empty document because the stream's automatic site search can read the host page's query even when the reported address has been cleaned. Keep that document empty. Changes to the stream's enhanced measurement settings warrant repeating the test.
