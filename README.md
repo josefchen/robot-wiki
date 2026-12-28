@@ -22,7 +22,7 @@ engineers moving into robotics.
 
 ## All guides
 
-The guides by subject. Every claim links to its source.
+The guides by subject. Each guide lists its sources.
 
 <!-- guides:start -->
 
