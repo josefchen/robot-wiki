@@ -254,8 +254,8 @@ describe('investors', () => {
       `${list.length} investors and the robotics funding rounds they led or co-led: ${rounds.length - announced} closed and ${announced} announced`,
     );
     expect(coverageSentence()).toContain('rounds since July 2026, UK and European rounds of 2026');
-    expect(coverageSentence()).toContain('Firms that joined a round without leading it are left out, and so are rounds whose source names no lead.');
-    expect(coverageSentence()).toMatch(/not of everything a firm has done\.$/);
+    expect(coverageSentence()).toMatch(/^Leads only, where a cited source names one: /);
+    expect(coverageSentence()).toContain('A firm may have led more.');
     // The first half of the claim: no other row of the rounds file is older.
     expect(ROUNDS.every((row) => row.date >= '2026-07')).toBe(true);
   });

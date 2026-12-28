@@ -279,10 +279,9 @@ export function investorsPageLead(list: readonly Investor[], rounds: readonly Le
 export function coverageSentence(): string {
   const since = ROUNDS.map((round) => round.date.slice(0, 7)).sort()[0];
   return (
-    `These are the lead investors that cited sources name in this site's records: rounds since ${monthYear(since)}, ` +
-    `UK and European rounds of ${ROUNDS_AS_OF.slice(0, 4)}, and the latest round of each company on the market map. ` +
-    'Firms that joined a round without leading it are left out, and so are rounds whose source names no lead. ' +
-    'The count is of these records, not of everything a firm has done.'
+    `Leads only, where a cited source names one: rounds since ${monthYear(since)}, UK and European rounds of ` +
+    `${ROUNDS_AS_OF.slice(0, 4)}, and the latest round of each company on the market map. ` +
+    'A firm may have led more.'
   );
 }
 
