@@ -5,6 +5,8 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { PlanarFkArm, SHOULDER_RANGE_DEG, readoutFor } from '@/components/interactive/planar-fk-arm';
 import {
+  AXIS_ENDS,
+  GRID,
   LAYERS,
   P,
   PAPER_Z,
@@ -99,6 +101,24 @@ describe('which way the drawn arm turns', () => {
     expect(TURN_ARROW.to).toBeGreaterThan(TURN_ARROW.from);
     const ink = points(inkFor(OPENING_GHOST, [...DEFAULT_ANGLES_DEG]).arc);
     expect(turnOnPage(shoulder, ink[0], ink[ink.length - 1])).toBeGreaterThan(20);
+  });
+
+  it('labels the two directions at the ends of their own zero lines', () => {
+    for (const [end, deg] of [[AXIS_ENDS.right, 0], [AXIS_ENDS.ahead, 90]] as const) {
+      const straightArm = iso([...jointsOf([deg, 0, 0])[3], PAPER_Z], P);
+      expect(Math.abs(turnOnPage(shoulder, straightArm, end)), `${deg} degrees`).toBeLessThan(0.01);
+      expect(Math.hypot(end[0] - shoulder[0], end[1] - shoulder[1]))
+        .toBeGreaterThan(Math.hypot(straightArm[0] - shoulder[0], straightArm[1] - shoulder[1]));
+    }
+    const { container } = render(<PlanarFkArm />);
+    const labels = [...container.querySelectorAll('[data-axis-label]')].map((el) => [el.getAttribute('data-axis-label'), el.textContent]);
+    expect(labels).toEqual([['right', '0 degrees, right'], ['ahead', '90 degrees, ahead']]);
+  });
+
+  it('draws the grid square the status line names: half the upper arm', () => {
+    expect(GRID).toBe((LINK_LENGTHS[0] * UNIT) / 2);
+    const { container } = render(<PlanarFkArm />);
+    expect(container.querySelector('[data-figure-status]')).toHaveTextContent('grid square: half the upper arm');
   });
 
   it('puts the worked example where the article works it out: 1.21 right and 1.86 ahead', () => {
@@ -319,7 +339,7 @@ describe('PlanarFkArm', () => {
       "Arrow: the way positive angles turn. Faint lines: the pose before. Curve: the pen's path",
     );
     expect(container.querySelector('[data-readout]')?.textContent).toBe(readoutFor([...DEFAULT_ANGLES_DEG]));
-    // No words in the drawing: the hint, readout and caption carry them.
+    // No words in the drawing itself: the two labels over it, the hint, the readout and the caption carry them.
     const svg = container.querySelector('svg.iso-svg')!;
     expect(svg.querySelectorAll('text, title, desc, foreignObject')).toHaveLength(0);
     expect(svg.textContent).toBe('');
