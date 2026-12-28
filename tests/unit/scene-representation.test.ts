@@ -4,12 +4,15 @@ import {
   CAPABILITIES,
   DEFAULT_REPRESENTATION,
   DEFAULT_RESOLUTION_INDEX,
+  HIDDEN_POINT,
   OCCLUDER,
+  RAY_COUNT,
   REPRESENTATIONS,
   RESOLUTION_CM,
   SENSOR,
   THIN_POST,
   TRANSPARENT_BOTTLE,
+  TRANSPARENT_DEPTH_BIAS_CM,
   capabilityLabel,
   footprint,
   formatBytes,
@@ -18,11 +21,13 @@ import {
   occlusionShadow,
   occupancyCells,
   pointInPolygon,
+  rayDirection,
   representationById,
   resolutionCm,
   surfaceSamples,
   type CapabilityId,
   type RepresentationId,
+  type SceneRect,
 } from '@/lib/scene-representation';
 
 const IDS = REPRESENTATIONS.map((r) => r.id);
@@ -180,16 +185,19 @@ describe('memory footprint', () => {
 describe('the synthetic scene', () => {
   it('casts a shadow away from the sensor, clipped at the wall', () => {
     const shadow = occlusionShadow();
-    expect(shadow).toHaveLength(4);
-    // The near edge is the occluder's far face; the far edge sits at the wall.
-    expect(shadow[0]!.y).toBe(OCCLUDER.y + OCCLUDER.height);
-    expect(shadow[2]!.y).toBe(BACK_WALL.y + BACK_WALL.height);
+    const wallY = BACK_WALL.y + BACK_WALL.height;
+    // The sensor stands to the right of the box, so it also sees the box's
+    // right side, and the shadow leaves from that side's far corner.
+    expect(shadow.slice(0, 3)).toEqual([
+      { x: OCCLUDER.x, y: OCCLUDER.y + OCCLUDER.height },
+      { x: OCCLUDER.x + OCCLUDER.width, y: OCCLUDER.y + OCCLUDER.height },
+      { x: OCCLUDER.x + OCCLUDER.width, y: OCCLUDER.y },
+    ]);
+    const [farRight, farLeft] = shadow.slice(3);
+    expect(shadow).toHaveLength(5);
+    expect([farRight!.y, farLeft!.y]).toEqual([wallY, wallY]);
     // The shadow widens with distance from the sensor.
-    const nearWidth = shadow[1]!.x - shadow[0]!.x;
-    const farWidth = shadow[2]!.x - shadow[3]!.x;
-    expect(farWidth).toBeGreaterThan(nearWidth);
-    // And it lies on the far side of the occluder, not the sensor's side.
-    expect(shadow[2]!.y).toBeLessThan(SENSOR.y);
+    expect(farRight!.x - farLeft!.x).toBeGreaterThan(OCCLUDER.width);
   });
 
   it('refuses an occluder behind the sensor', () => {
@@ -201,7 +209,7 @@ describe('the synthetic scene', () => {
   it('puts points inside and outside the shadow polygon correctly', () => {
     const shadow = occlusionShadow();
     const midX = (shadow[0]!.x + shadow[1]!.x) / 2;
-    const midY = (shadow[0]!.y + shadow[2]!.y) / 2;
+    const midY = (OCCLUDER.y + BACK_WALL.y) / 2;
     expect(pointInPolygon({ x: midX, y: midY }, shadow)).toBe(true);
     expect(pointInPolygon({ x: 290, y: midY }, shadow)).toBe(false);
     expect(pointInPolygon({ x: midX, y: 190 }, shadow)).toBe(false);
@@ -225,7 +233,7 @@ describe('the synthetic scene', () => {
       (c) => c.state === 'occupied' && c.x >= 220 && c.x <= 260,
     );
     expect(occupiedNearBottle.length).toBeGreaterThan(0);
-    // The sensor sits at y=196 and the back wall at y=14, so "further from
+    // The sensor sits at y=196 and the back wall at y=20, so "further from
     // the sensor" means SMALLER y. The bottle spans y 62 to 86, which makes
     // 86 the face the sensor sees first; a depth return that lands behind it
     // has y < 86. (An earlier version of this test used 62, the bottle's far
@@ -280,6 +288,98 @@ describe('the synthetic scene', () => {
     expect(second).toEqual(first);
     for (const splat of first) {
       expect(pointInPolygon(splat, shadow)).toBe(true);
+    }
+  });
+});
+
+/**
+ * The grid against a camera of its own: each ray walks from the sensor in
+ * half-millimeter steps until it stands inside something solid, so nothing
+ * here shares the arithmetic that fills the grid.
+ */
+describe('the occupancy grid against the camera rays', () => {
+  const STEP = 0.05;
+  const within = (r: SceneRect, x: number, y: number) =>
+    x > r.x && x < r.x + r.width && y > r.y && y < r.y + r.height;
+  const glass = {
+    x: TRANSPARENT_BOTTLE.x + TRANSPARENT_BOTTLE.width / 2,
+    y: TRANSPARENT_BOTTLE.y + TRANSPARENT_BOTTLE.height / 2,
+    r: TRANSPARENT_BOTTLE.width / 2,
+  };
+  /** Distance of the depth reading along one direction, and what gave it. */
+  const walk = (dx: number, dy: number): { hit: 'wall' | 'box' | 'post' | 'glass' | null; at: number } => {
+    for (let at = 0; at < 400; at += STEP) {
+      const x = SENSOR.x + dx * at;
+      const y = SENSOR.y + dy * at;
+      if (within(BACK_WALL, x, y)) return { hit: 'wall', at };
+      if (within(OCCLUDER, x, y)) return { hit: 'box', at };
+      if (within(THIN_POST, x, y)) return { hit: 'post', at };
+      if (Math.hypot(x - glass.x, y - glass.y) < glass.r) return { hit: 'glass', at: at + TRANSPARENT_DEPTH_BIAS_CM };
+    }
+    return { hit: null, at: Infinity };
+  };
+  const readings = Array.from({ length: RAY_COUNT }, (_, i) => {
+    const { dx, dy } = rayDirection(i);
+    const { hit, at } = walk(dx, dy);
+    return { hit, x: SENSOR.x + dx * at, y: SENSOR.y + dy * at };
+  }).filter((reading) => reading.hit !== null);
+
+  it('meets the wall, the box, the post and the glass', () => {
+    expect(new Set(readings.map((r) => r.hit))).toEqual(new Set(['wall', 'box', 'post', 'glass']));
+  });
+
+  it.each(RESOLUTION_CM)('at %i cm marks each box in which a ray ends, and no other', (cm) => {
+    const name = (x: number, y: number) => `${Math.floor(x / cm) * cm},${Math.floor(y / cm) * cm}`;
+    const ends = new Set(readings.map((r) => name(r.x, r.y)));
+    const marked = new Set(
+      occupancyCells(cm).filter((c) => c.state === 'occupied').map((c) => `${c.x},${c.y}`),
+    );
+    expect([...marked].sort()).toEqual([...ends].sort());
+  });
+
+  it.each(RESOLUTION_CM)('at %i cm marks the wall and the front of the box wherever the camera sees them', (cm) => {
+    const cells = occupancyCells(cm);
+    const stateAt = (x: number, y: number) =>
+      cells.find((c) => x >= c.x && x < c.x + cm && y >= c.y && y < c.y + cm)?.state;
+    const shadow = occlusionShadow();
+    const wallFace = BACK_WALL.y + BACK_WALL.height - 0.01;
+    for (let x = Math.ceil(shadow[3]!.x); x < 254; x += 1) {
+      expect(stateAt(x, wallFace), `wall at x ${x}`).toBe('occupied');
+    }
+    for (let x = OCCLUDER.x; x < OCCLUDER.x + OCCLUDER.width; x += 1) {
+      expect(stateAt(x, OCCLUDER.y + OCCLUDER.height - 0.01), `box front at x ${x}`).toBe('occupied');
+    }
+  });
+
+  it.each(RESOLUTION_CM)('at %i cm calls a box empty only when the camera sees its middle', (cm) => {
+    for (const cell of occupancyCells(cm)) {
+      if (cell.state === 'occupied') continue;
+      const dx = cell.x + cm / 2 - SENSOR.x;
+      const dy = cell.y + cm / 2 - SENSOR.y;
+      const range = Math.hypot(dx, dy);
+      const { at } = walk(dx / range, dy / range);
+      if (Math.abs(at - range) < 2 * STEP) continue;
+      expect(cell.state, `${cell.x},${cell.y}`).toBe(at < range ? 'unknown' : 'free');
+    }
+  });
+
+  it('keeps the arrow on a box marked unknown at every size', () => {
+    for (const cm of RESOLUTION_CM) {
+      const cell = occupancyCells(cm).find(
+        (c) => HIDDEN_POINT.x >= c.x && HIDDEN_POINT.x < c.x + cm && HIDDEN_POINT.y >= c.y && HIDDEN_POINT.y < c.y + cm,
+      );
+      expect(cell?.state, `${cm} cm`).toBe('unknown');
+    }
+  });
+
+  it('gives the other stores the same glass readings', () => {
+    for (const cm of RESOLUTION_CM) {
+      for (const sample of surfaceSamples(cm).filter((s) => s.kind === 'transparent')) {
+        const range = Math.hypot(sample.x - SENSOR.x, sample.y - SENSOR.y);
+        const { hit, at } = walk((sample.x - SENSOR.x) / range, (sample.y - SENSOR.y) / range);
+        expect(hit).toBe('glass');
+        expect(Math.abs(at - range)).toBeLessThan(2 * STEP);
+      }
     }
   });
 });

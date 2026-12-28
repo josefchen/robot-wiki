@@ -341,8 +341,8 @@ export function formatCount(count: number): string {
  * viewer. The sensor sits at the bottom edge looking up the y axis, which
  * is what makes the occluder cast a region nothing ever measured.
  *
- * Three features earn their place: a thin object (a 2 cm post) that falls
- * between samples on a coarse grid, a transparent object whose depth
+ * Three features earn their place: a thin object (a 2 cm post) far
+ * narrower than any spacing on the slider, a transparent object whose depth
  * returns land behind where the surface really is, and an occluder with a
  * genuinely unobserved region behind it.
  */
@@ -358,9 +358,15 @@ export interface SceneRect {
   height: number;
 }
 
-export const BACK_WALL: SceneRect = { x: 20, y: 14, width: 260, height: 8 };
+/**
+ * Placed so that one row of boxes holds the whole strip at every size on the
+ * slider, and ending where the bottle's shadow starts, so that only the box
+ * hides part of it.
+ */
+export const BACK_WALL: SceneRect = { x: 20, y: 20, width: 235, height: 8 };
 export const OCCLUDER: SceneRect = { x: 86, y: 88, width: 44, height: 20 };
-export const THIN_POST: SceneRect = { x: 199, y: 96, width: 2, height: 2 };
+/** Placed so that one box holds the whole post at every size on the slider. */
+export const THIN_POST: SceneRect = { x: 204, y: 96, width: 2, height: 2 };
 export const TRANSPARENT_BOTTLE: SceneRect = {
   x: 228,
   y: 62,
@@ -382,31 +388,39 @@ export interface Point {
 }
 
 /**
- * The region the sensor cannot see, as a plan-view polygon: the shadow the
- * occluder casts away from the sensor, clipped at the back wall.
- *
- * Pure geometry so the drawn shadow and the "unknown" cells of the
- * occupancy panel are derived from the same source rather than eyeballed
- * into agreement.
+ * The region the box hides from the sensor, as a plan-view polygon: the
+ * shadow the box casts away from the sensor, clipped at the back wall. The
+ * sensor also sees the side of the box that faces it, so on that side the
+ * shadow starts at the far corner.
  */
 export function occlusionShadow(
   sensor: Point = SENSOR,
   box: SceneRect = OCCLUDER,
   clipY: number = BACK_WALL.y + BACK_WALL.height,
 ): Point[] {
-  const near: Point[] = [
-    { x: box.x, y: box.y + box.height },
-    { x: box.x + box.width, y: box.y + box.height },
-  ];
+  const front = box.y + box.height;
+  if (front >= sensor.y) throw new Error('occluder must sit in front of the sensor');
+  const left = box.x;
+  const right = box.x + box.width;
   const project = (corner: Point): Point => {
-    const dy = corner.y - sensor.y;
-    if (dy >= 0) throw new Error('occluder must sit in front of the sensor');
-    const t = (clipY - sensor.y) / dy;
+    const t = (clipY - sensor.y) / (corner.y - sensor.y);
     return { x: sensor.x + (corner.x - sensor.x) * t, y: clipY };
   };
-  // Walk near-left, near-right, far-right, far-left so the polygon is simple.
-  return [near[0]!, near[1]!, project(near[1]!), project(near[0]!)];
+  // Left to right along what the sensor sees of the box, then back along the wall.
+  const seen: Point[] = [
+    ...(sensor.x < left ? [{ x: left, y: box.y }] : []),
+    { x: left, y: front },
+    { x: right, y: front },
+    ...(sensor.x > right ? [{ x: right, y: box.y }] : []),
+  ];
+  return [...seen, project(seen.at(-1)!), project(seen[0]!)];
 }
+
+/**
+ * A point behind the box that lies in an "unknown" cell at every spacing on
+ * the slider, so the figure's arrow always ends on the dotted patch.
+ */
+export const HIDDEN_POINT: Point = { x: 78, y: 64 };
 
 /** True when a plan-view point falls inside a convex polygon. */
 export function pointInPolygon(point: Point, polygon: readonly Point[]): boolean {
@@ -431,57 +445,96 @@ export interface GridCell {
   state: CellState;
 }
 
-function rectContains(rect: SceneRect, cx: number, cy: number): boolean {
-  return (
-    cx >= rect.x &&
-    cx <= rect.x + rect.width &&
-    cy >= rect.y &&
-    cy <= rect.y + rect.height
-  );
+export type SurfaceKind = 'wall' | 'occluder' | 'thin' | 'transparent';
+
+/** Distance along a ray from the sensor to a rectangle, or Infinity when the ray misses it. */
+function distanceToRect(rect: SceneRect, dx: number, dy: number): number {
+  const xs = [(rect.x - SENSOR.x) / dx, (rect.x + rect.width - SENSOR.x) / dx];
+  const ys = [(rect.y - SENSOR.y) / dy, (rect.y + rect.height - SENSOR.y) / dy];
+  const enter = Math.max(Math.min(...xs), Math.min(...ys));
+  const leave = Math.min(Math.max(...xs), Math.max(...ys));
+  return enter > 0 && enter <= leave ? enter : Infinity;
+}
+
+/** The same distance to the round bottle. */
+function distanceToBottle(dx: number, dy: number): number {
+  const radius = TRANSPARENT_BOTTLE.width / 2;
+  const ox = SENSOR.x - (TRANSPARENT_BOTTLE.x + radius);
+  const oy = SENSOR.y - (TRANSPARENT_BOTTLE.y + radius);
+  const along = ox * dx + oy * dy;
+  const inside = along * along - (ox * ox + oy * oy - radius * radius);
+  return inside < 0 ? Infinity : -along - Math.sqrt(inside);
 }
 
 /**
- * The occupancy grid at one cell size, classified from the scene geometry.
+ * What the sensor reports along one unit direction: the first surface the
+ * ray meets, and the distance of the depth reading. The reading lands on
+ * the surface, except on glass, where it lands TRANSPARENT_DEPTH_BIAS_CM
+ * too far away. A ray that leaves the room gives no reading.
+ */
+export function depthReading(dx: number, dy: number): { kind: SurfaceKind | null; distance: number } {
+  const hits: ReadonlyArray<readonly [SurfaceKind, number]> = [
+    ['wall', distanceToRect(BACK_WALL, dx, dy)],
+    ['occluder', distanceToRect(OCCLUDER, dx, dy)],
+    ['thin', distanceToRect(THIN_POST, dx, dy)],
+    ['transparent', distanceToBottle(dx, dy)],
+  ];
+  const [kind, distance] = hits.reduce((first, hit) => (hit[1] < first[1] ? hit : first));
+  if (!Number.isFinite(distance)) return { kind: null, distance };
+  return { kind, distance: kind === 'transparent' ? distance + TRANSPARENT_DEPTH_BIAS_CM : distance };
+}
+
+/** One ray every tenth of a degree over the half circle in front of the sensor: 0.4 cm apart at the wall. */
+export const RAY_COUNT = 1800;
+
+/** The unit direction of ray `i`; the half step keeps every ray off the exact vertical. */
+export function rayDirection(i: number): { dx: number; dy: number } {
+  const angle = (Math.PI * (i + 0.5)) / RAY_COUNT;
+  return { dx: Math.cos(angle), dy: -Math.sin(angle) };
+}
+
+/** A surface on the border between two cells belongs to the cell behind it. */
+const BORDER_NUDGE_CM = 1e-6;
+
+/**
+ * The occupancy grid at one cell size, filled in from the sensor's rays.
  *
- * A cell is occupied when its centre falls inside a solid, unknown when it
- * falls in the occluder's shadow, and free otherwise. The transparent
- * bottle is deliberately NOT occupied at its true position: its returns
- * land TRANSPARENT_DEPTH_BIAS_CM further away, so the grid marks the wrong
- * cells occupied and leaves the real surface free. That is the failure the
- * reader is meant to see, not a modelling slip.
+ * A cell is occupied when a ray ends in it. Of the others, a cell is free
+ * when the sensor sees its middle and unknown when something hides it. An
+ * end outweighs the rays that pass through the same cell, the rule OctoMap
+ * applies to one scan. The transparent bottle is deliberately NOT occupied
+ * at its true position: its readings land TRANSPARENT_DEPTH_BIAS_CM further
+ * away, so the grid marks the wrong cells occupied and leaves the real
+ * surface free. That is the failure the reader is meant to see, not a
+ * modelling slip.
  */
 export function occupancyCells(cellCm: number): GridCell[] {
   if (!(cellCm > 0)) throw new Error(`cell size must be positive: ${cellCm}`);
-  const shadow = occlusionShadow();
+  const ends = new Set<string>();
+  for (let i = 0; i < RAY_COUNT; i += 1) {
+    const { dx, dy } = rayDirection(i);
+    const reach = depthReading(dx, dy).distance + BORDER_NUDGE_CM;
+    if (!Number.isFinite(reach)) continue;
+    ends.add(
+      `${Math.floor((SENSOR.x + dx * reach) / cellCm)},${Math.floor((SENSOR.y + dy * reach) / cellCm)}`,
+    );
+  }
   const cells: GridCell[] = [];
-  for (let y = 0; y + cellCm <= SCENE_DEPTH_CM + 0.001; y += cellCm) {
-    for (let x = 0; x + cellCm <= SCENE_WIDTH_CM + 0.001; x += cellCm) {
-      const cx = x + cellCm / 2;
-      const cy = y + cellCm / 2;
-      const solid =
-        rectContains(BACK_WALL, cx, cy) ||
-        rectContains(OCCLUDER, cx, cy) ||
-        rectContains(THIN_POST, cx, cy) ||
-        rectContains(
-          {
-            ...TRANSPARENT_BOTTLE,
-            y: TRANSPARENT_BOTTLE.y - TRANSPARENT_DEPTH_BIAS_CM,
-          },
-          cx,
-          cy,
-        );
-      const state: CellState = solid
+  for (let row = 0; (row + 1) * cellCm <= SCENE_DEPTH_CM + 0.001; row += 1) {
+    for (let col = 0; (col + 1) * cellCm <= SCENE_WIDTH_CM + 0.001; col += 1) {
+      const dx = (col + 0.5) * cellCm - SENSOR.x;
+      const dy = (row + 0.5) * cellCm - SENSOR.y;
+      const range = Math.hypot(dx, dy);
+      const state: CellState = ends.has(`${col},${row}`)
         ? 'occupied'
-        : pointInPolygon({ x: cx, y: cy }, shadow)
+        : depthReading(dx / range, dy / range).distance < range
           ? 'unknown'
           : 'free';
-      cells.push({ x, y, size: cellCm, state });
+      cells.push({ x: col * cellCm, y: row * cellCm, size: cellCm, state });
     }
   }
   return cells;
 }
-
-export type SurfaceKind = 'wall' | 'occluder' | 'thin' | 'transparent';
 
 export interface SurfaceSample {
   x: number;
@@ -532,17 +585,19 @@ export function surfaceSamples(spacingCm: number): SurfaceSample[] {
     });
   }
 
-  const cx = TRANSPARENT_BOTTLE.x + TRANSPARENT_BOTTLE.width / 2;
-  const cy = TRANSPARENT_BOTTLE.y + TRANSPARENT_BOTTLE.height / 2;
+  // Rays spread over the bottle as the sensor sees it, just inside its two edges.
   const radius = TRANSPARENT_BOTTLE.width / 2;
+  const toBottleX = TRANSPARENT_BOTTLE.x + radius - SENSOR.x;
+  const toBottleY = SENSOR.y - (TRANSPARENT_BOTTLE.y + radius);
+  const middle = Math.atan2(toBottleY, toBottleX);
+  const half = Math.asin(radius / Math.hypot(toBottleX, toBottleY)) * 0.99;
   const steps = Math.max(4, Math.round((Math.PI * radius) / spacingCm));
   for (let i = 0; i <= steps; i += 1) {
-    const angle = Math.PI * (i / steps);
-    out.push({
-      x: cx + radius * Math.cos(angle),
-      y: cy + radius * Math.sin(angle) - TRANSPARENT_DEPTH_BIAS_CM,
-      kind: 'transparent',
-    });
+    const angle = middle + half * ((2 * i) / steps - 1);
+    const dx = Math.cos(angle);
+    const dy = -Math.sin(angle);
+    const { distance } = depthReading(dx, dy);
+    out.push({ x: SENSOR.x + dx * distance, y: SENSOR.y + dy * distance, kind: 'transparent' });
   }
 
   return out;

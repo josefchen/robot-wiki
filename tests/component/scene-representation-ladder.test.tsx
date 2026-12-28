@@ -3,6 +3,7 @@ import userEvent from '@testing-library/user-event';
 import { describe, expect, it } from 'vitest';
 import { SceneRepresentationLadder } from '@/components/interactive/scene-representation-ladder';
 import {
+  BACK_WALL,
   CAPABILITIES,
   DEFAULT_REPRESENTATION,
   REPRESENTATIONS,
@@ -251,6 +252,25 @@ describe('SceneRepresentationLadder', () => {
     expect(notes[0]!.querySelector('circle')).toBeNull();
     await user.click(selector('gaussian-splat'));
     expect(container.querySelector('[data-figure-annotation]')).toHaveTextContent(/rendered, never measured/);
+  });
+
+  it('draws the wall as marked boxes at every size on the slider', () => {
+    render(<SceneRepresentationLadder />);
+    const face = BACK_WALL.y + BACK_WALL.height - 1;
+    RESOLUTION_CM.forEach((cm, i) => {
+      fireEvent.change(screen.getByTestId('scene-resolution-slider'), { target: { value: String(i) } });
+      const marked = [...screen.getByTestId('scene-panel-occupancy-grid').querySelectorAll('rect[data-series="occupied"]')].map(
+        (box) => [Number(box.getAttribute('x')), Number(box.getAttribute('y'))] as const,
+      );
+      for (let x = 130; x < 250; x += 10) {
+        expect(marked.some(([bx, by]) => x >= bx && x < bx + cm && face >= by && face < by + cm), `${cm} cm at x ${x}`).toBe(true);
+      }
+    });
+  });
+
+  it('says on the stage that the camera misreads the glass', () => {
+    const { container } = render(<SceneRepresentationLadder />);
+    expect(container.querySelector('[data-figure-status]')).toHaveTextContent('The camera reads the glass bottle 16 cm too far away.');
   });
 
   it('draws the real room under every store', async () => {

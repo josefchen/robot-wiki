@@ -32,6 +32,7 @@ import {
   CAPABILITY_STATE_TEXT,
   DEFAULT_REPRESENTATION,
   DEFAULT_RESOLUTION_INDEX,
+  HIDDEN_POINT,
   OCCLUDER,
   REPRESENTATIONS,
   RESOLUTION_CM,
@@ -120,15 +121,9 @@ const POST = {
   cy: THIN_POST.y + THIN_POST.height / 2,
 };
 
-/**
- * A point inside the region hidden behind the box that falls in an
- * "unknown" cell at every grid spacing on the slider, so the annotation's
- * arrow always ends on the dotted patch.
- */
-const HIDDEN_TARGET: [number, number] = [78, 64];
 const NOTE_X = 4;
-const NOTE_Y = 146;
-const NOTE_FROM: [number, number] = [36, 133];
+const NOTE_Y = 150;
+const NOTE_FROM: [number, number] = [30, 137];
 
 /** The plain name on each tab; the technical name stays in the data. */
 const PLAIN_NAME: Record<RepresentationId, string> = {
@@ -274,35 +269,28 @@ function RoomDrawing() {
   );
 }
 
-/** The names of the real objects, set beside them clear of every store. */
-function RoomNames() {
+/** How far a name's baseline sits below its object, or below the box that marks it. */
+const NAME_DROP = 15;
+
+/** The names of the real objects, set under them clear of every stored mark. */
+function RoomNames({ gridCm }: { gridCm?: number }) {
+  // On the grid a name moves below the row of boxes that holds the object's front.
+  const under = (front: number) =>
+    (gridCm ? (Math.floor(front / gridCm) + 1) * gridCm : front) + NAME_DROP;
   return (
     <g>
       <SceneNote x={BACK_WALL.x + BACK_WALL.width} y={-7} anchor="end">
         back wall
       </SceneNote>
-      <SceneNote x={OCCLUDER.x + OCCLUDER.width / 2} y={OCCLUDER.y + OCCLUDER.height + 15} anchor="middle">
+      <SceneNote x={OCCLUDER.x + OCCLUDER.width / 2} y={under(OCCLUDER.y + OCCLUDER.height)} anchor="middle">
         box
       </SceneNote>
-      <SceneNote x={POST.cx} y={POST.cy + 17} anchor="middle">
+      <SceneNote x={POST.cx} y={under(THIN_POST.y + THIN_POST.height)} anchor="middle">
         thin post
       </SceneNote>
-      <text
-        data-scene-note=""
-        x={BOTTLE.cx + BOTTLE.r + 12}
-        y={BOTTLE.cy - 2}
-        fontSize={CHART_TYPE.axisPx}
-        fill={INK}
-        stroke={STAGE_GROUND}
-        strokeWidth={3}
-        strokeLinejoin="round"
-        paintOrder="stroke"
-      >
-        <tspan x={BOTTLE.cx + BOTTLE.r + 12}>glass</tspan>
-        <tspan x={BOTTLE.cx + BOTTLE.r + 12} dy="1.25em">
-          bottle
-        </tspan>
-      </text>
+      <SceneNote x={BOTTLE.cx - 7} y={BOTTLE.cy + BOTTLE.r + NAME_DROP + 3}>
+        glass bottle
+      </SceneNote>
       <SceneNote x={SENSOR.x + 16} y={SENSOR.y - 2}>
         camera
       </SceneNote>
@@ -623,7 +611,7 @@ function Panel({
       {id === 'mesh' && <SamplePanel spacingCm={spacingCm} mode="mesh" />}
       {id === 'gaussian-splat' && <SplatPanel spacingCm={spacingCm} />}
       <RoomDrawing />
-      <RoomNames />
+      <RoomNames gridCm={id === 'occupancy-grid' ? spacingCm : undefined} />
       {/* The note sits in the open floor between the box and the camera,
           and its leader climbs past the box's left edge to the hidden
           region, so neither crosses a stored mark or an object's name. */}
@@ -631,7 +619,7 @@ function Panel({
         x={NOTE_X}
         y={NOTE_Y}
         lines={HIDDEN_NOTE[id]}
-        target={HIDDEN_TARGET}
+        target={[HIDDEN_POINT.x, HIDDEN_POINT.y]}
         from={NOTE_FROM}
         pointer="arrow"
       />
@@ -855,7 +843,9 @@ export function SceneRepresentationLadder({
                   </LegendItem>
                 ))}
               </InstrumentLegend>
-              <StageStatus>Schematic: a made-up room, top view</StageStatus>
+              <StageStatus>
+                Schematic: a made-up room, top view. The camera reads the glass bottle {TRANSPARENT_DEPTH_BIAS_CM} cm too far away.
+              </StageStatus>
             </>
           }
         >
@@ -891,7 +881,8 @@ export function SceneRepresentationLadder({
             A synthetic 3.0 by 3.0 by 2.0 m room: volumetric stores pay for the whole volume, surface stores
             only for observed surfaces <CiteRef id="curless-levoy-1996" />. The bottle sits{' '}
             {TRANSPARENT_DEPTH_BIAS_CM} cm behind its true face, where depth reports it; behind the box the occupancy
-            grid keeps an explicit unknown <CiteRef id="moravec-elfes-1985" />.
+            grid keeps an explicit unknown <CiteRef id="moravec-elfes-1985" />. A grid box is marked when a camera ray
+            ends in it, empty when the camera sees its middle, and unknown otherwise.
           </p>
           <p data-testid="scene-live-summary" aria-live="polite">
             {selected.article === 'a' ? 'A' : 'An'} {selected.name} stores:{' '}
