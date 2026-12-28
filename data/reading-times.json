@@ -1,6 +1,6 @@
 {
   "manipulation/bc-foundations": {
-    "words": 1600,
+    "words": 1621,
     "minutes": 8
   },
   "manipulation/action-chunking": {
@@ -12,8 +12,8 @@
     "minutes": 10
   },
   "manipulation/vla-models": {
-    "words": 1506,
-    "minutes": 8
+    "words": 2197,
+    "minutes": 11
   },
   "manipulation/pi-line": {
     "words": 1979,
@@ -40,8 +40,8 @@
     "minutes": 9
   },
   "manipulation/cross-embodiment": {
-    "words": 1726,
-    "minutes": 9
+    "words": 2375,
+    "minutes": 12
   },
   "manipulation/knowledge-insulation": {
     "words": 1074,
@@ -56,7 +56,7 @@
     "minutes": 8
   },
   "manipulation/foundation-models": {
-    "words": 1352,
+    "words": 1365,
     "minutes": 7
   },
   "manipulation/bimanual-manipulation": {
@@ -72,7 +72,7 @@
     "minutes": 7
   },
   "manipulation/nvidia-gr00t": {
-    "words": 1711,
+    "words": 1758,
     "minutes": 9
   },
   "manipulation/deformable-objects": {
@@ -112,8 +112,8 @@
     "minutes": 10
   },
   "rl-sim2real/motion-retargeting": {
-    "words": 1567,
-    "minutes": 8
+    "words": 2037,
+    "minutes": 10
   },
   "rl-sim2real/reward-design-mpc": {
     "words": 1966,
@@ -244,7 +244,7 @@
     "minutes": 8
   },
   "data-hardware/robot-benchmarks": {
-    "words": 1638,
+    "words": 1639,
     "minutes": 8
   },
   "data-hardware/robot-data-formats": {
@@ -252,8 +252,8 @@
     "minutes": 9
   },
   "classical/kinematics": {
-    "words": 1635,
-    "minutes": 8
+    "words": 2054,
+    "minutes": 10
   },
   "classical/motion-planning": {
     "words": 1677,
@@ -340,7 +340,7 @@
     "minutes": 10
   },
   "adjacent/drones": {
-    "words": 1792,
+    "words": 1798,
     "minutes": 9
   },
   "adjacent/surgical": {
