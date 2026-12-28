@@ -3296,7 +3296,7 @@ const ARTICLE_IMAGES: SiteImage[] = [
     file: '/images/racing-quadrotor-minion-220-2016.jpg',
     alt: 'A small racing quadrotor on a wooden table: a bare carbon frame with four orange propellers, a green flight-controller board, a battery strapped on top and a forward-facing camera.',
     caption:
-      'A Minion 220 racing quadrotor with its forward camera, 2016. Machines of this class exceed 100 km/h, and in 2023 a reinforcement-learning system beat three human world champions at racing them.',
+      'A Minion 220 racing quadrotor with its forward camera, 2016. Machines of this class exceed 100 km/h, and in 2023 a reinforcement-learning system beat three human champions at racing them, two of them league world champions.',
     sourceName: 'Wikimedia Commons',
     sourceUrl: 'https://commons.wikimedia.org/wiki/File:Racing_Drone.jpg',
     creator: 'Commanderbryce',

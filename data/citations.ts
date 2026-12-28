@@ -7486,7 +7486,9 @@ export const CITATIONS: Citation[] = [
   {
     // Verified against the live Nature page (2026-08-15): title, six
     // authors, Nature 620, 982-987; Swift beat three champions and set
-    // the fastest race time.
+    // the fastest race time. Abstract: "three human champions, including
+    // the world champions of two international leagues"; the text names
+    // the third as a three-time Swiss national champion (2026-12-28).
     id: 'swift-drone-racing-2023',
     title: 'Champion-level drone racing using deep reinforcement learning',
     authors: [
