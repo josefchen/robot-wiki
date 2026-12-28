@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useId, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { ChartDescription } from '@/components/ui';
 import {
   ControlField,
@@ -17,7 +17,7 @@ import { AnatomyStage } from '@/components/iso/anatomy-stage';
 import { PartView } from '@/components/iso/part-view';
 import { Dots, Line } from '@/components/iso/react/draw';
 import { Stage, asksForStillness } from '@/components/iso/react/live';
-import { PARTS, VIEW_BOX, WIDTH, armParts, ghostFor, inkFor, type Part } from '@/components/iso/figures/arm-plotting-table';
+import { AXIS_ENDS, HEIGHT, PARTS, VIEW_BOX, WIDTH, armParts, ghostFor, inkFor, type Part } from '@/components/iso/figures/arm-plotting-table';
 import {
   DEFAULT_ANGLES_DEG,
   JOINT_LIMIT_DEG,
@@ -25,6 +25,7 @@ import {
   planarForwardKinematics,
   totalReach,
 } from '@/lib/planar-fk';
+import { cx } from '@/lib/utils';
 
 /**
  * PlanarFkArm: the 2D forward-kinematics figure for the classical
@@ -37,7 +38,9 @@ import {
  * says so. A pen on a quill at the hand touches the paper. Each joint's dial rides on the link before
  * it, so every angle is measured from the link before it, and the hand's
  * place is the running sum of the three link vectors, read off the paper's
- * grid (half a link length a square). The figure opens on its point: the
+ * grid (half the upper arm a square). The view is turned, so labels at the
+ * rim name the two directions: right at 0 degrees and ahead at 90. The
+ * figure opens on its point: the
  * pose before a 40-degree shoulder turn is sketched faintly on the paper,
  * and the pen has inked the arc its hand swept round the shoulder while the
  * elbow and wrist rode along.
@@ -67,6 +70,27 @@ const POSES: readonly (Preset<PoseId> & { angles: readonly number[] })[] = [
   { id: 'out', label: 'Reach out', angles: [30, -20, -10] },
   { id: 'tuck', label: 'Tuck in', angles: [100, -140, -60] },
 ];
+
+/**
+ * The two directions the angles are read from, each beside the tick that
+ * carries its zero line past the rim. They sit over the drawing as page text,
+ * so they stay 12 px at every width; on a phone each takes two lines at the
+ * right edge, clear of the table.
+ */
+const AXIS_LABELS = [
+  {
+    id: 'right',
+    words: '0 degrees, right',
+    style: { '--axis-y': `${((AXIS_ENDS.right[1] / HEIGHT) * 100).toFixed(1)}%` },
+    className: 'top-[calc(var(--axis-y)+1.75rem)]',
+  },
+  {
+    id: 'ahead',
+    words: '90 degrees, ahead',
+    style: { '--axis-x': `${((AXIS_ENDS.ahead[0] / WIDTH) * 100).toFixed(1)}%` },
+    className: 'top-0 sm:left-[calc(var(--axis-x)+0.375rem)] sm:right-auto',
+  },
+] as const;
 
 /** Signed fixed-point readout: "+0.42" / "-1.03". */
 function formatSigned(v: number): string {
@@ -236,10 +260,20 @@ export function PlanarFkArm({ className }: { className?: string }) {
           viewWidth={WIDTH}
           hint="Arrow: the way positive angles turn. Faint lines: the pose before. Curve: the pen's path"
           readout={readoutFor(angles)}
-          status="Schematic, seen from above; grid square: half a link"
+          status="Schematic, seen from above; grid square: half the upper arm"
           data-testid="fk-stage-frame"
         >
-          <Stage className="iso-stage">
+          <Stage className="iso-stage relative">
+            {AXIS_LABELS.map(({ id, words, style, className: place }) => (
+              <p
+                key={id}
+                data-axis-label={id}
+                style={style as CSSProperties}
+                className={cx('pointer-events-none absolute right-0 m-0 max-w-[4.5rem] text-right font-sans text-xs leading-tight text-text-dim sm:max-w-none', place)}
+              >
+                {words}
+              </p>
+            ))}
             <svg
               className="iso-svg"
               viewBox={VIEW_BOX}

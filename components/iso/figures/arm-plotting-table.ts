@@ -7,10 +7,12 @@
  * ring of ticks on the tip of the link before it, zeroed along that link,
  * and the next link is the pointer, so every angle is read from the link
  * before it. The shoulder's dial is a protractor printed on the paper, with
- * an arrow the way positive angles turn. The paper's grid is half a link
- * length a square, so the pen's place is the sum of the three link vectors,
- * read off the grid. Turn the shoulder alone and
- * the pen inks an arc round the shoulder: elbow, wrist and pen ride along.
+ * an arrow the way positive angles turn. The paper's grid is half the first
+ * link a square, so the pen's place is the sum of the three link vectors,
+ * read off the grid. A tick carries each zero line past the rim, where the
+ * stage names its direction: right at 0 degrees, ahead at 90. Turn the
+ * shoulder alone and the pen inks an arc round the shoulder: elbow, wrist
+ * and pen ride along.
  *
  * World units: `UNIT` per link length (the first link is 1.00 long). The
  * model's x is the table's x, to the viewer's right. The kit's y runs toward
@@ -54,7 +56,7 @@ export const ELEVATION = 50;
 
 /** World units per link length. */
 export const UNIT = 46;
-/** One grid square is half a link length. */
+/** One grid square is half the first link, the upper arm. */
 export const GRID = UNIT / 2;
 /** The paper's top face: the pen and the ink are on it. */
 export const PAPER_Z = 0.6;
@@ -81,6 +83,10 @@ const REACH = totalReach(LINK_LENGTHS) * UNIT;
 const CENTRE: Plane = [0, -UNIT / 2];
 const PAPER_R = Math.hypot(1, 0.5) * UNIT + (LINK_LENGTHS[1] + LINK_LENGTHS[2]) * UNIT + 5;
 const TABLE_R = PAPER_R + 11;
+/** Where the paper's two zero lines cross the table's rim, right of the shoulder and ahead of it. */
+const RIM = { right: Math.sqrt(TABLE_R ** 2 - CENTRE[1] ** 2), ahead: CENTRE[1] - TABLE_R };
+/** How far past the rim each zero line's tick runs; the right one starts clear of the table's side, which shows there. */
+const TICK = { right: [7, 17], ahead: [2, 13] };
 /** The protractor printed round the shoulder, 0 to 180 degrees, clear of the column that stands before it. */
 const PROTRACTOR = { inner: 38, outer: UNIT };
 /** The arrow outside the protractor, from the zero line the way positive angles turn. */
@@ -227,7 +233,7 @@ for (const [x, y] of byDepth(Array.from({ length: 6 }, (_, k) => polar(CENTRE[0]
 }
 solid(cyl(CENTRE[0], CENTRE[1], TABLE_R, -BASE_H, BASE_H, 120, 1.2), 'mid', { inner: seam(sideArc(CENTRE[0], CENTRE[1], TABLE_R, -BASE_H + 3, P, 96)) });
 
-// The paper, its grid (half a link length a square, chord to chord through the shoulder's lines) and the axes.
+// The paper, its grid (half the first link a square, chord to chord through the shoulder's lines) and the axes.
 solid(cyl(CENTRE[0], CENTRE[1], PAPER_R, 0, PAPER_Z, 120), 'lo');
 {
   const chord = (along: 'x' | 'y', at: number) => {
@@ -244,6 +250,11 @@ solid(cyl(CENTRE[0], CENTRE[1], PAPER_R, 0, PAPER_Z, 120), 'lo');
   for (let y = -GRID; y > CENTRE[1] - PAPER_R; y -= GRID) grid.push(chord('y', y));
   line(grid.join(''), 'faint');
   line(chord('x', 0) + chord('y', 0), 'lo');
+  line(
+    lineOnTop([RIM.right + TICK.right[0], 0], [RIM.right + TICK.right[1], 0], PAPER_Z, P) +
+      lineOnTop([0, RIM.ahead - TICK.ahead[0]], [0, RIM.ahead - TICK.ahead[1]], PAPER_Z, P),
+    'mid',
+  );
 }
 // The protractor round the shoulder: a printed half ring with ticks every 5 degrees.
 {
@@ -413,3 +424,6 @@ export function ghostFor(angles: readonly number[]) {
 
 /** The screen point of a table point on the paper. */
 export const paperPoint = (x: number, y: number): Flat => at([x, y, PAPER_Z]);
+
+/** The outer ends of the two ticks: 0 degrees points right, 90 degrees ahead. */
+export const AXIS_ENDS = { right: paperPoint(RIM.right + TICK.right[1], 0), ahead: paperPoint(0, RIM.ahead - TICK.ahead[1]) };
