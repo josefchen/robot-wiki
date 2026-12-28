@@ -280,6 +280,18 @@ describe('the synthetic scene', () => {
     }
   });
 
+  it.each(RESOLUTION_CM)('at %i cm covers the two faces of the box the camera sees, corner to corner', (cm) => {
+    const front = OCCLUDER.y + OCCLUDER.height;
+    const right = OCCLUDER.x + OCCLUDER.width;
+    const runs = surfaceRuns('occluder', cm);
+    expect(runs).toHaveLength(1);
+    const [run] = runs;
+    expect(run![0]).toMatchObject({ x: OCCLUDER.x, y: front });
+    expect(run!.some((s) => s.x === right && s.y === front)).toBe(true);
+    expect(run!.at(-1)).toMatchObject({ x: right, y: OCCLUDER.y });
+    for (const s of run!) expect(s.y === front || s.x === right, `${s.x},${s.y}`).toBe(true);
+  });
+
   it('puts the transparent samples behind the real surface', () => {
     const samples = surfaceSamples(10).filter((s) => s.kind === 'transparent');
     expect(samples.length).toBeGreaterThan(3);
