@@ -2496,7 +2496,7 @@ const ARTICLE_IMAGES: SiteImage[] = [
     file: '/images/anymal-x-offshore-stairs-2022.jpg',
     alt: 'An ANYmal X quadruped robot climbs down a steel staircase on an offshore platform, surrounded by railings and industrial piping.',
     caption:
-      'ANYmal X descending stairs on an offshore rig during an inspection round in 2022. The ANYmal line is where simulation-trained locomotion policies first transferred to hardware, in 2019.',
+      'ANYmal X descending stairs on an offshore rig during an inspection round in 2022. Locomotion policies trained in simulation ran on a real Minitaur quadruped in 2018 and on ANYmal in 2019.',
     sourceName: 'Wikimedia Commons',
     sourceUrl:
       'https://commons.wikimedia.org/wiki/File:AnymalX-robot-inspection-offshore.jpg',
