@@ -221,6 +221,7 @@ describe('investors', () => {
     expect(amount('formic-2026-10')).toBe('$50M with debt');
     expect(amount('sunrise-robotics-2026-12-01')).toBe('$40M with debt');
     expect(amount('reliable-robotics-2026-10-20')).toBe('$115M with debt');
+    expect(amount('port-2026-11-10')).toBe('EUR 14.5M with debt');
     expect(amount('company-mujin')).toBe('$233M with debt');
     for (const { key, record, amount: text } of rounds) {
       if ('row' in record) expect(text.endsWith(' with debt'), key).toBe(record.row.includesDebt === true);
