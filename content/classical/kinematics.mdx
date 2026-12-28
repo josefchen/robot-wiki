@@ -19,7 +19,6 @@ citations:
   - corke-dh-2007
   - okamura-park-1996
   - brockett-1984
-  - urdf-dataset-2023
   - yoshikawa-1985
   - siciliano-slotine-1991
   - nakamura-hanafusa-1986
@@ -47,6 +46,8 @@ citations:
   - urdfdom-versions-2026
   - pinocchio-4-1-2026
   - lerobot-phone-teleop-2026
+  - lerobot-phone-example-2026
+  - lerobot-ee-safety-2026
   - trac-ik-repo-2026
   - curobo-repo-2026
   - curobo-v1-license-2023
@@ -119,7 +120,7 @@ The parameters jump when neighboring axes are nearly parallel <Cite id="modern-r
 
 <Image id="puma-560-nasa-ames" />
 
-A URDF file defines each joint's axis and origin. The SO-101 arm in the [3D playground](/playground) has one <Cite id="so-arm100-repo-2026" />; about half of 30 robot makers in a 2023 dataset supplied one <Cite id="urdf-dataset-2023" />. Results depend on the URDF format version <Cite id="urdfdom-versions-2026" /> and the library reading it, such as Pinocchio 4.1 <Cite id="pinocchio-4-1-2026" />.
+A URDF file defines each joint's axis and origin. The SO-101 arm in the [3D playground](/playground) has one <Cite id="so-arm100-repo-2026" />. Results depend on the URDF format version <Cite id="urdfdom-versions-2026" /> and the library reading it, such as Pinocchio 4.1 <Cite id="pinocchio-4-1-2026" />.
 
 ## The Jacobian maps joint speed to hand speed
 
@@ -133,11 +134,11 @@ Its transpose maps hand force $F$ to joint torques, $\tau = J^{T}F$ <Cite id="mo
 
 <span id="at-a-singularity-the-arm-loses-a-direction" />
 
-At a singularity the arm loses a direction: no joint speeds can move the hand that way. A fully stretched arm, for example, cannot reach farther. The Jacobian is then said to lose rank <Cite id="modern-robotics-2017" />. Just before that point the move is still possible, but the joints must turn ever faster to make it. A manipulability measure scores how freely the hand can move <Cite id="yoshikawa-1985" />.
+At a singularity the arm loses a direction: no joint speeds can move the hand that way. A fully stretched arm cannot reach farther. The Jacobian is then said to lose rank <Cite id="modern-robotics-2017" />. Just before that point the joints must turn ever faster to make the move. A manipulability measure scores how freely the hand can move <Cite id="yoshikawa-1985" />.
 
 An arm needs at least six joints to place and turn its hand freely, because a pose in space has three coordinates and three angles <Cite id="modern-robotics-2017" />. A seven-joint arm can hold one hand pose with many joint settings. The pseudoinverse $J^{+}$ picks the smallest joint speeds that move the hand as asked <Cite id="modern-robotics-2017" />. An added term can use the spare freedom to avoid joint limits or obstacles <Cite id="buss-ik-survey-2009" />. Task priority ranks reaching above such goals <Cite id="siciliano-slotine-1991" />.
 
-Near a singularity the pseudoinverse asks for very high joint speeds <Cite id="buss-ik-survey-2009" />. Damped least squares, published by two groups in 1986, accepts a slight hand error to keep the joints slow <Cite id="wampler-1986" /> <Cite id="nakamura-hanafusa-1986" /> <Cite id="buss-ik-survey-2009" />.
+Near a singularity the pseudoinverse asks for very high joint speeds <Cite id="buss-ik-survey-2009" />. Damped least squares accepts a slight hand error to keep the joints slow <Cite id="wampler-1986" /> <Cite id="nakamura-hanafusa-1986" /> <Cite id="buss-ik-survey-2009" />.
 
 ## Inverse kinematics has many answers, or none
 
@@ -155,9 +156,11 @@ They also depend on the starting pose, so a solve that stops short can succeed f
 
 ## Which inverse kinematics solver suits a first arm?
 
-For an SO-100 or SO-101, start with LeRobot. It solves with the Placo library, needs the arm's URDF file, and has a safety step that keeps the hand inside a box and limits jumps. Its phone-control example allows a box 2 m on each side and steps of 10 cm <Cite id="lerobot-phone-teleop-2026" />. The SO-101's links total 47.8 cm <Cite id="so-arm100-repo-2026" />, so that box never limits the arm, and it extends below the table. Before the arm moves, set a smaller box that starts above the table, and a shorter step.
+For an SO-100 or SO-101, start with LeRobot. It solves with the Placo library, needs the arm's URDF file, and has a safety step that keeps the hand's target inside a box and refuses long jumps <Cite id="lerobot-phone-teleop-2026" />. Its phone-control example allows a box 2 m on each side and 10 cm per step at 30 steps a second, or 3 m a second <Cite id="lerobot-phone-example-2026" />. The SO-101's links total 47.8 cm <Cite id="so-arm100-repo-2026" />, so that box never limits the arm and extends below the table.
 
-A solution is not a safe path. TRAC-IK and KDL, for example, do not check whether the arm hits itself <Cite id="trac-ik-repo-2026" />.
+Before the arm moves, set a smaller box that starts above the table, and a shorter step. By default a longer jump stops the program and can leave the arm uncontrolled; `raise_on_jump=False` slows the arm instead, which LeRobot calls safer for live control <Cite id="lerobot-ee-safety-2026" />. The box does not cover the elbow, which can still hit the table.
+
+A solution is not a safe path. TRAC-IK and KDL do not check whether the arm hits itself <Cite id="trac-ik-repo-2026" />.
 
 <ColumnComparison label="Compare solvers by" initial="Choose it when">
 
@@ -165,15 +168,15 @@ A solution is not a safe path. TRAC-IK and KDL, for example, do not check whethe
 | --- | --- | --- | --- |
 | LeRobot with Placo | A first arm runs on LeRobot <Cite id="lerobot-phone-teleop-2026" /> | Python; Apache 2.0 | not disclosed |
 | mink | Python code needs joint position and speed limits, with or without collision avoidance | Python on [MuJoCo](/rl-sim2real/mujoco/); Apache 2.0 <Cite id="mink-ik-2026" /> | not disclosed |
-| TRAC-IK (2015) | The arm runs on ROS. It can replace MoveIt's default solver, KDL <Cite id="trac-ik-repo-2026" /> | ROS 2, C++ or Python; BSD-3-Clause <Cite id="trac-ik-repo-2026" /> | Solved at least 98.7% of reachable poses on each of 18 arm and leg chains, in under 0.75 ms on average. KDL solved 45% to 94% <Cite id="trac-ik-2015" /> |
+| TRAC-IK (2015) | The arm runs on ROS. It can replace MoveIt's default solver, KDL <Cite id="trac-ik-repo-2026" /> | ROS 2 in C++; its Python wrapper still needs ROS 1. BSD-3-Clause <Cite id="trac-ik-repo-2026" /> | Solved at least 98.7% of reachable poses on each of 18 arm and leg chains, in under 0.75 ms on average. KDL solved 45% to 94% <Cite id="trac-ik-2015" /> |
 | cuRobo (2023), cuRoboV2 (2026) | The arm must avoid obstacles or itself, many queries at a time | NVIDIA GPU; V2 is Apache 2.0 <Cite id="curobo-repo-2026" />, the first cuRobo is for non-commercial research or evaluation only <Cite id="curobo-v1-license-2023" /> | cuRobo: over 7,000 collision-free queries per second <Cite id="curobo-2023" />. V2: 99.6% success avoiding self-collision on a humanoid with 48 degrees of freedom, where cuRobo and PyRoki solved none <Cite id="curobo-v2-2026" /> |
 | PyRoki (2025) | One optimizer must handle custom goals, retargeting or planning <Cite id="pyroki-2025" /> | CPU, GPU or TPU; MIT <Cite id="pyroki-repo-2026" /> | Its authors call it likely slower than other toolkits when collisions dominate <Cite id="pyroki-repo-2026" /> |
-| IKFast (2010) | A planner needs thousands of solutions for one fixed arm | Writes C++ for that arm. The generator is LGPL 3 or later, and the code it writes is Apache 2.0 <Cite id="ikfast-code-2026" /> | About 6 microseconds, against about 10 ms for most numerical solvers in 2010 <Cite id="ikfast-diankov-2010" /> |
-| IKFlow (2021) | One arm needs many varied solutions | Trained for each arm; its license file says only "TODO" <Cite id="ikflow-repo-2026" /> | 2,000 solutions in under 10 ms, within 10 mm and 2 degrees <Cite id="ikflow-2021" /> |
+| IKFast (2010) | A planner needs thousands of solutions for one fixed arm | Writes C++ for that arm. The generator is LGPL 3 or later: anyone who passes on a changed version must share the changes. The code it writes is Apache 2.0 <Cite id="ikfast-code-2026" /> | About 6 microseconds, against about 10 ms for most numerical solvers in 2010 <Cite id="ikfast-diankov-2010" /> |
+| IKFlow (2021) | One arm needs many varied solutions | Trained for each arm; its license file says only "TODO", which grants no rights <Cite id="ikflow-repo-2026" /> | 2,000 solutions in under 10 ms, within 10 mm and 2 degrees <Cite id="ikflow-2021" /> |
 
 </ColumnComparison>
 
-Apache, BSD and MIT code may go into a commercial product if its notices are kept. Under the LGPL, anyone who passes on a changed IKFast generator must share those changes. IKFlow grants no rights until its license is written.
+Apache, BSD and MIT code may go into a commercial product if its notices are kept.
 
 ## Coordinate frames are an API
 
