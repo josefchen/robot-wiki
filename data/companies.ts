@@ -3499,11 +3499,7 @@ const ROWS: Company[] = [
       amountUsd: 200000000,
       date: '2026-07-14',
       valuationUsd: 2210000000,
-      leadInvestors: [
-        'IDG Capital',
-        'Lens Technology',
-        'Stone Venture',
-      ],
+      leadInvestors: [],
       sourceUrl: 'https://eu.36kr.com/en/p/3893976502287618',
     },
     status: 'private',
@@ -3550,6 +3546,9 @@ const ROWS: Company[] = [
     confidence: 'high',
     absent: {
       'totalRaisedUsd': {
+        state: 'not-disclosed',
+      },
+      'round.leadInvestors': {
         state: 'not-disclosed',
       },
     },

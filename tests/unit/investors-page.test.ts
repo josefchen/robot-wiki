@@ -40,10 +40,10 @@ describe('rounds that count', () => {
       expect(row.closed, row.name).toBe(row.rounds.filter((round) => !round.announced).length);
     }
     expect(investor('Stryker')).toMatchObject({ closed: 0, rounds: [{ company: 'CMR Surgical', announced: true }] });
-    // One round signed and one closed.
+    // Its one round is signed and not closed.
     expect(investor('IDG Capital')).toMatchObject({
-      closed: 1,
-      rounds: [{ company: 'XPENG robotics business', announced: true }, { announced: false }],
+      closed: 0,
+      rounds: [{ company: 'XPENG robotics business', announced: true }],
     });
   });
 
