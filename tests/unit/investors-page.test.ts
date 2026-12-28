@@ -40,6 +40,23 @@ describe('rounds that count', () => {
       expect(row.closed, row.name).toBe(row.rounds.filter((round) => !round.announced).length);
     }
     expect(investor('Stryker')).toMatchObject({ closed: 0, rounds: [{ company: 'CMR Surgical', announced: true }] });
+    // One round signed and one closed.
+    expect(investor('IDG Capital')).toMatchObject({
+      closed: 1,
+      rounds: [{ company: 'XPENG robotics business', announced: true }, { announced: false }],
+    });
+  });
+
+  it('lists no firm for a round that its source says it only joined', () => {
+    const leads = (key: string) => rounds.find((round) => round.key === key)?.leads;
+    // The company names two joint leads; two telecom groups' funds joined them.
+    expect(leads('company-deep-robotics')).toEqual(['CMB International', 'China Asset Management']);
+    // EQT Ventures "participated", and AIDIN's two investors are "strategic".
+    expect(leads('company-1x-technologies')).toBeUndefined();
+    expect(leads('aidin-robotics-2026-09-04')).toBeUndefined();
+    // Tether is a lead by a press report alone, and the record says so.
+    expect(leads('company-neura-robotics')).toEqual(['Tether']);
+    expect(company('neura-robotics').latestRound!.caveat!.text).toContain("NEURA's release names no lead; CoinDesk names Tether.");
   });
 
   it('leaves out talks, unconfirmed closes and doubtful leads', () => {
@@ -199,7 +216,7 @@ describe('investors', () => {
     expect(amount('olivaw-2026-12-03')).toBe('not disclosed');
     expect(amount('company-saronic')).toBe('$1.75B');
     expect(amount('company-figure-ai')).toBe('over $1B');
-    expect(amount('company-weave-robotics')).toBe('not disclosed');
+    expect(amount('company-righthand-robotics')).toBe('not disclosed');
   });
 
   it('dates each round to its month', () => {
@@ -234,8 +251,11 @@ describe('the filter', () => {
     expect(found('a16z')).toEqual(['Andreessen Horowitz', 'a16z Speedrun']);
     expect(found('indico')).toEqual(['Índico Capital Partners']);
     expect(found('Apptronik').sort()).toEqual(['B Capital', 'Google']);
-    // The map's other name for 1X Technologies.
-    expect(found('halodi')).toEqual(['EQT Ventures']);
+    // The map's other name for Ambi Robotics.
+    expect(found('ambidextrous')).toEqual(['Tiger Global', 'Bow Capital']);
+    const ebrd = ['European Bank for Reconstruction and Development (EBRD)'];
+    expect(found('european bank for reconstruction')).toEqual(ebrd);
+    expect(found('EBRD')).toEqual(ebrd);
     expect(found('')).toHaveLength(list.length);
     // One name ends where the next begins.
     expect(foldName('  Índico   Capital ')).toBe('indico capital');

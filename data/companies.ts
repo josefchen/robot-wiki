@@ -147,6 +147,7 @@ const ROWS: Company[] = [
       leadInvestors: [
         'SoftBank',
       ],
+      sourceUrl: 'https://www.businesswire.com/news/home/20260114335623/en/Skild-AI-Raises-$1.4B',
       caveat: {
         text: 'TechCrunch, citing Bloomberg, puts the valuation at more than $14 billion; no exact figure is given.',
         sourceUrls: [
@@ -355,6 +356,7 @@ const ROWS: Company[] = [
         'CRV',
         'First Round Capital',
       ],
+      sourceUrl: 'https://www.therobotreport.com/dyna-robotics-closes-120m-funding-round-to-scale-robotics-foundation-model/',
     },
     status: 'private',
     deployments: [],
@@ -421,6 +423,7 @@ const ROWS: Company[] = [
       leadInvestors: [
         'Coatue',
       ],
+      sourceUrl: 'https://www.globenewswire.com/news-release/2026/03/12/3254877/0/en/Sunday-Raises-165M-to-Launch-First-Autonomous-Robots-by-Thanksgiving.html',
     },
     status: 'private',
     deployments: [
@@ -778,6 +781,7 @@ const ROWS: Company[] = [
       leadInvestors: [
         'Kleiner Perkins',
       ],
+      sourceUrl: 'https://techcrunch.com/2026/05/13/rivian-spinoff-mind-robotics-raises-another-400m/',
     },
     status: 'private',
     deployments: [
@@ -1136,6 +1140,7 @@ const ROWS: Company[] = [
         'BlackRock',
         'Kleiner Perkins',
       ],
+      sourceUrl: 'https://www.appliedintuition.com/press-releases/series-f',
       caveat: {
         text: 'The $600M covers the Series F and a tender offer together; the company does not say how much is new money. In November 2026 Bloomberg reported talks to raise at least $1.5 billion at about $30 billion before the new money, not yet closed.',
         sourceUrls: [
@@ -1566,9 +1571,8 @@ const ROWS: Company[] = [
       amountUsd: 100000000,
       date: '2024-01-11',
       valuationUsd: null,
-      leadInvestors: [
-        'EQT Ventures',
-      ],
+      leadInvestors: [],
+      sourceUrl: 'https://www.1x.tech/discover/1x-secures-100m-in-series-b-funding',
       caveat: {
         text: 'In August 2026 SoftBank was reported to be in talks to buy a majority stake at a valuation of about $6 billion; no deal has been announced.',
         sourceUrls: [
@@ -1584,7 +1588,7 @@ const ROWS: Company[] = [
     sources: [
       {
         url: 'https://en.wikipedia.org/wiki/1X_Technologies',
-        title: '1X Technologies (funding history: $23.5M A2 led OpenAI Startup Fund 2023; $100M Series B led EQT Ventures 2024-01; Sept 2025 reported *seeking* $1B, not closed)',
+        title: '1X Technologies - Wikipedia',
         asOf: '2026-08-18',
       },
       {
@@ -1633,6 +1637,9 @@ const ROWS: Company[] = [
         state: 'not-disclosed',
       },
       'round.valuationUsd': {
+        state: 'not-disclosed',
+      },
+      'round.leadInvestors': {
         state: 'not-disclosed',
       },
     },
@@ -1780,6 +1787,7 @@ const ROWS: Company[] = [
         'B Capital',
         'Google',
       ],
+      sourceUrl: 'https://www.cnbc.com/2026/02/11/apptronik-raises-520-million-at-5-billion-valuation-for-apollo-robot.html',
     },
     status: 'private',
     deployments: [
@@ -2648,10 +2656,11 @@ const ROWS: Company[] = [
       ],
       sourceUrl: 'https://neura-robotics.com/record-series-c/',
       caveat: {
-        text: 'NEURA gives its Series C as up to $1.4 billion; no closed amount is given.',
+        text: 'NEURA gives its Series C as up to $1.4 billion; no closed amount is given. NEURA\'s release names no lead; CoinDesk names Tether.',
         sourceUrls: [
           'https://neura-robotics.com/record-series-c/',
           'https://www.cnbc.com/2026/06/10/neura-robotics-funding-ai-humanoid-robots.html',
+          'https://www.coindesk.com/business/2026/06/11/tether-leads-usd1-4-billion-funding-round-in-german-robotics-company-neura/',
         ],
       },
     },
@@ -3320,8 +3329,8 @@ const ROWS: Company[] = [
       leadInvestors: [
         'CMB International',
         'China Asset Management',
-        'China Telecom and China Unicom funds',
       ],
+      sourceUrl: 'https://web.archive.org/web/20260628142626/https://www.deeprobotics.cn/en/index/article/id/252.html',
       caveat: {
         text: 'Deep Robotics calls the round over 500 million yuan; the South China Morning Post reports 500 million yuan (US$70 million).',
         sourceUrls: [
@@ -3352,6 +3361,11 @@ const ROWS: Company[] = [
         url: 'https://en.wikipedia.org/wiki/Deep_Robotics',
         title: 'Deep Robotics - Wikipedia',
         asOf: '2026-10-19',
+      },
+      {
+        url: 'https://web.archive.org/web/20260628142626/https://www.deeprobotics.cn/en/index/article/id/252.html',
+        title: 'DEEP Robotics Completes Over 500 Million RMB Series C Financing to Accelerate Breakthroughs in Core Embodied AI Technologies and Industry Deployment (company release, 9 December 2025, archived)',
+        asOf: '2026-10-23',
       },
     ],
     confidence: 'high',
@@ -4060,6 +4074,7 @@ const ROWS: Company[] = [
         'Lightspeed Venture Partners',
         'Sumitomo Corp.',
       ],
+      sourceUrl: 'https://finance.yahoo.com/news/dexterity-secures-95m-reaching-1-110002439.html',
     },
     status: 'private',
     deployments: [
@@ -4547,6 +4562,7 @@ const ROWS: Company[] = [
       leadInvestors: [
         'Rockwell Automation',
       ],
+      sourceUrl: 'https://www.therobotreport.com/righthand-robotics-receives-investment-from-rockwell-automation/',
     },
     status: 'private',
     deployments: [
@@ -4622,6 +4638,7 @@ const ROWS: Company[] = [
         'Tiger Global',
         'Bow Capital',
       ],
+      sourceUrl: 'https://www.ambirobotics.com/media/ambi-robotics-secures-32m-infusion-to-deploy-its-item-sorting-robots/',
     },
     status: 'private',
     deployments: [
@@ -4693,6 +4710,7 @@ const ROWS: Company[] = [
       leadInvestors: [
         'Scale Venture Partners',
       ],
+      sourceUrl: 'https://techcrunch.com/2023/03/07/plusone-raises-50m-for-its-parcel-robotics-vision-systems/',
     },
     status: 'private',
     deployments: [
@@ -5178,6 +5196,7 @@ const ROWS: Company[] = [
       leadInvestors: [
         'Growth Equity at Goldman Sachs Alternatives',
       ],
+      sourceUrl: 'https://www.globenewswire.com/news-release/2024/10/24/2968475/0/en/Simbe-Raises-50-Million-in-Series-C-Funding-Led-by-Growth-Equity-at-Goldman-Sachs-Alternatives.html',
       caveat: {
         text: 'The Series C took Simbe\'s total raised to over $100 million; it has published no exact total.',
         sourceUrls: [
@@ -5714,6 +5733,7 @@ const ROWS: Company[] = [
       leadInvestors: [
         'Cox Enterprises',
       ],
+      sourceUrl: 'https://www.geckorobotics.com/news/gecko-reaches-unicorn-status',
     },
     status: 'private',
     deployments: [
@@ -5865,6 +5885,7 @@ const ROWS: Company[] = [
       leadInvestors: [
         'General Catalyst',
       ],
+      sourceUrl: 'https://www.therobotreport.com/collaborative-robotics-raises-100m-series-b-funding/',
     },
     status: 'private',
     deployments: [
@@ -6396,6 +6417,7 @@ const ROWS: Company[] = [
       leadInvestors: [
         'Jeneration Capital',
       ],
+      sourceUrl: 'https://avidbots.com/news/avidbots-raises-70m-in-series-c-funding/',
       caveat: {
         text: 'Avidbots said the Series C took its total raised to more than $107 million; it has published no exact total.',
         sourceUrls: [

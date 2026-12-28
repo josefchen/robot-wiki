@@ -87,8 +87,8 @@ describe('rounds data', () => {
   });
 
   it('retains the sourced records of each kind across window changes', () => {
-    expect(ROUNDS.filter((r) => r.status === 'closed')).toHaveLength(163);
-    expect(ROUNDS.filter((r) => r.status === 'announced')).toHaveLength(3);
+    expect(ROUNDS.filter((r) => r.status === 'closed')).toHaveLength(162);
+    expect(ROUNDS.filter((r) => r.status === 'announced')).toHaveLength(4);
     expect(ROUNDS.filter((r) => r.status === 'unconfirmed')).toHaveLength(4 - 1);
     expect(ROUNDS.filter((r) => r.status === 'talks')).toHaveLength(9);
     expect(LISTINGS).toHaveLength(7);
@@ -192,11 +192,13 @@ describe('rounds data', () => {
     expect(fundingEventSchema.safeParse(both).success).toBe(false);
   });
 
-  it('keeps announced to listings and the three agreed rounds, and the earlier rows closed', () => {
+  it('keeps announced to listings and the four agreed rounds, and the earlier rows closed', () => {
     expect(ROUNDS.filter((r) => r.status === 'announced').map((r) => r.key).sort()).toEqual([
       'cmr-surgical-stryker-2026-10-12',
       'fieldai-2026-10-02',
       'shield-ai-series-h-2026-11-05',
+      // Share purchase agreements signed; the release does not say that the round has closed.
+      'xpeng-robotics-2026-08-24',
     ]);
     for (const row of UK_EUROPE_2026_EARLIER) expect(row.status, row.key).toBe('closed');
     for (const row of LISTINGS) expect(['closed', 'announced']).toContain(row.status);
@@ -320,7 +322,9 @@ describe('totals', () => {
     const entered = 100_000_000 + 6_000_000 + 48_000_000 + 40_000_000 + 43_000_000 + 5_000_000 + 126_000_000;
     // The December 12 window also drops Cambridge Aerospace, Neros, Noosphere and Alloy.
     const left = 1_918_550_000 + 300_000_000 + 250_000_000 + 10_250_000 + 8_000_000;
-    expect(total(usdOnly)).toBe(previous + entered - left);
+    // The snapshot counted XPENG's robotics round, which is signed and not yet closed.
+    const signed = 900_000_000;
+    expect(total(usdOnly)).toBe(previous + entered - left - signed);
     expect(usdOnly.filter(row => row.company === 'Mecka AI').map(row => [row.round, row.amount]))
       .toEqual(expect.arrayContaining([['Series B', 60_000_000], ['Series C', 126_000_000]]));
     const byKey = new Map(closedRoundsInWindow().map((row) => [row.company, row]));
