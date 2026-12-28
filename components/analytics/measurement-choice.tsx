@@ -54,7 +54,7 @@ export function MeasurementChoice({ both = false }: { both?: boolean }) {
   return (
     <aside aria-label={providers + ' choices'} data-pagefind-ignore
       className="mt-6 bg-[var(--paper-deep)] p-6 print:hidden">
-      <div className="mx-auto flex max-w-[960px] flex-wrap items-center justify-between gap-x-6 gap-y-2 font-sans text-base leading-normal text-text">
+      <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 font-sans text-base leading-normal text-text">
         <p role="status">{providers} {both ? 'are' : 'is'} {preference === 'allow' ? 'on' : 'off'} in this browser.</p>
         <div className="flex flex-wrap items-center gap-3">
           {(['decline', 'allow'] as const).map(value => (
