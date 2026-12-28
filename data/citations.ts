@@ -16151,7 +16151,11 @@ export const CITATIONS: Citation[] = [
   // tan-quadruped-2018: added 2026-10-06.
   // arXiv 1804.10332 abstract: "We improve the simulation using system identification, developing an
   // accurate actuator model and simulating latency. We learn robust controllers by randomizing the
-  // physical environments, adding perturbations and designing a compact observation space."
+  // physical environments, adding perturbations and designing a compact observation space." It ends:
+  // "After learning in simulation, a quadruped robot can successfully perform both gaits in the real
+  // world." The robot is a Minitaur: the authors' simulator readme names the paper's galloping and
+  // trotting environments (bulletphysics/bullet3, examples/pybullet/gym/pybullet_envs/minitaur/envs/
+  // README.md, read 2026-12-28).
   {
     id: 'tan-quadruped-2018',
     title: 'Sim-to-Real: Learning Agile Locomotion For Quadruped Robots',
