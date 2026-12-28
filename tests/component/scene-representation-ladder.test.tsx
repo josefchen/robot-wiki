@@ -190,7 +190,7 @@ describe('SceneRepresentationLadder', () => {
     const outside = (el: Element) => !el.closest('[data-figure-fold]');
     expect([...visible.querySelectorAll('[role="group"]')].filter(outside)).toHaveLength(1);
     expect([...visible.querySelectorAll('input[type="range"]')].filter(outside)).toHaveLength(1);
-    const plain = ['Dots', 'Grid of boxes', 'Small boxes: distance to seen surfaces', 'Surface of triangles', 'Coloured shapes make camera pictures'];
+    const plain = ['Dots', 'Grid of boxes', 'Small boxes: distance to seen surfaces', 'Surface of triangles', 'Colored shapes make camera pictures'];
     REPRESENTATIONS.forEach((rep, i) => {
       expect(selector(rep.id)).toHaveTextContent(plain[i]!);
       // The accessible name starts with the visible label and keeps the technical name.
@@ -198,7 +198,7 @@ describe('SceneRepresentationLadder', () => {
     });
     expect(screen.getByTestId('scene-technical-name')).toHaveTextContent('Engineers call this an occupancy grid');
     expect(screen.getByText(/Distance option: from each small box/).closest('details')).toBeNull();
-    expect(screen.getByText(/Distance option: from each small box/)).toHaveTextContent('Picture option: coloured shapes in 3D overlap to draw the room from a chosen camera position.');
+    expect(screen.getByText(/Distance option: from each small box/)).toHaveTextContent('Picture option: colored shapes in 3D overlap to draw the room from a chosen camera position.');
     expect(screen.getByLabelText(/^Detail/)).toBe(screen.getByTestId('scene-resolution-slider'));
     const ends = visible.querySelector('[data-slider-ends]');
     expect(ends).toHaveTextContent('coarse');

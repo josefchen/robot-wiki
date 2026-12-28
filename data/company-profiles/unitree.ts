@@ -51,7 +51,7 @@ const PRICE_FEED = {
 const SHOP = {
   sourceType: 'primary',
   sourceUrl: 'https://shop.unitree.com/products.json?limit=250',
-  sourceTitle: 'Unitree official online shop, product catalogue (shop.unitree.com, USD storefront)',
+  sourceTitle: 'Unitree official online shop, product catalog (shop.unitree.com, USD storefront)',
 } as const satisfies ProfileSource;
 
 const BOSCHKO_GO2 = {

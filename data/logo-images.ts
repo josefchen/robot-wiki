@@ -612,7 +612,7 @@ const mapImages: SiteImage[] = [
     id: 'monarch-tractor-logo',
     file: '/images/logos/monarch-tractor.png',
     alt: 'Monarch Tractor wordmark on a transparent field',
-    caption: 'Monarch Tractor logo from Wikimedia Commons, saved again with fewer colours; used on the market map.',
+    caption: 'Monarch Tractor logo from Wikimedia Commons, saved again with fewer colors; used on the market map.',
     sourceName: 'Wikimedia Commons',
     sourceUrl:
       'https://commons.wikimedia.org/wiki/File:Monarch_Tractor_logo.png',

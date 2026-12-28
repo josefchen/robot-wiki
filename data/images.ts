@@ -255,7 +255,7 @@ const ARTICLE_IMAGES: SiteImage[] = [
       { label: 'Contact recorded by each fingertip', alt: 'From left to right, DIGIT shows a speckled arc, GelSight Mini shows thin concentric rings, and Daimon shows a broad bright ring.', x: 6, y: 50, width: 401, height: 168 },
       { label: 'Force measured during each press', alt: 'Three colour traces follow nearly the same path. Normal force peaks near 4.3 newtons. The much smaller sideways force peaks near 0.7 newtons.', x: 406, y: 3, width: 309, height: 300 },
     ],
-    caption: 'Each colour follows one fingertip. The upper curves show force into the pad (Fz). The lower curves show sideways force (|Ft|). The curves nearly overlap even though the ring leaves different marks.',
+    caption: 'Each color follows one fingertip. The upper curves show force into the pad (Fz). The lower curves show sideways force (|Ft|). The curves nearly overlap even though the ring leaves different marks.',
     sourceName: 'arXiv', sourceUrl: 'https://arxiv.org/html/2611.41552v1#S1.F1',
     creator: 'Jingchao Hou and colleagues', licence: 'cc-by-4.0',
     licenceUrl: 'https://creativecommons.org/licenses/by/4.0', retrieved: '2026-12-06',
@@ -435,7 +435,7 @@ const ARTICLE_IMAGES: SiteImage[] = [
     file: '/images/aloha-2-workcell-2024.jpg',
     alt: 'A rendered ALOHA 2 workcell: two pairs of black robot arms facing each other across a table inside an aluminium frame with overhead cameras, with letters A, B and C marking measured segments.',
     caption:
-      'ACT was introduced with ALOHA, a low-cost bimanual rig on which a person demonstrates by moving leader arms. A render of the ALOHA 2 workcell, with its frame segments labelled A, B and C.',
+      'ACT was introduced with ALOHA, a low-cost bimanual rig on which a person demonstrates by moving leader arms. A render of the ALOHA 2 workcell, with its frame segments labeled A, B and C.',
     sourceName: 'arXiv',
     sourceUrl:
       'https://arxiv.org/abs/2410.13126',
@@ -495,7 +495,7 @@ const ARTICLE_IMAGES: SiteImage[] = [
     file: '/images/action-space-study-platforms-2026.jpg',
     alt: 'Photographs of two robot platforms, labelled AgileX PiPER Single/Dual Arm Platform and AIRBOT Platform, with arrows marking the head and wrist camera views.',
     caption:
-      'The two arm platforms of an action-space study with more than 13,000 real rollouts and 500+ models. Predicting delta actions consistently helped; joint space favoured control stability and task space favoured generalisation.',
+      'The two arm platforms of an action-space study with more than 13,000 real rollouts and 500+ models. Predicting delta actions consistently helped; joint space favored control stability and task space favored generalization.',
     sourceName: 'arXiv',
     sourceUrl:
       'https://arxiv.org/abs/2602.23408',
@@ -2804,9 +2804,9 @@ const ARTICLE_IMAGES: SiteImage[] = [
     attributionText: 'Photo: Auledas / Wikimedia Commons. License: CC BY 4.0.',
     preservationPolicy: 'external-bytes-preserved',
     file: '/images/amazon-swindon-slam-line-2025.jpg',
-    alt: "A scan, label, apply and manifest machine straddling a parcel conveyor inside Amazon's Swindon fulfilment centre, with label printers mounted above the belt inside a yellow guard frame.",
+    alt: "A scan, label, apply and manifest machine straddling a parcel conveyor inside Amazon's Swindon fulfillment center, with label printers mounted above the belt inside a yellow guard frame.",
     caption:
-      "A parcel labelling line at Amazon's Swindon fulfilment centre in 2025. Fixed automation repeats one narrow task and has to finish it nearly every time, the product end of the gap.",
+      "A parcel labeling line at Amazon's Swindon fulfillment center in 2025. Fixed automation repeats one narrow task and has to finish it nearly every time, the product end of the gap.",
     sourceName: 'Wikimedia Commons',
     sourceUrl:
       'https://commons.wikimedia.org/wiki/File:BRS2_Amazon_fulfilment_centre_in_Swindon_2025_10.jpg',
@@ -3270,7 +3270,7 @@ const ARTICLE_IMAGES: SiteImage[] = [
     file: '/images/cmu-boss-urban-challenge-winner.jpg',
     alt: "Front view of Carnegie Mellon's Boss, a black Chevrolet Tahoe numbered 19, with a rack of lidar and camera sensors on its roof and more sensors on its bumper, on display in a darkened hall.",
     caption:
-      "Carnegie Mellon's Boss, winner of the 2007 DARPA Urban Challenge, on display in 2008. Route planning, behaviour decisions and local motion planning, the classical toolbox of its era, remain live production components.",
+      "Carnegie Mellon's Boss, winner of the 2007 DARPA Urban Challenge, on display in 2008. Route planning, behavior decisions and local motion planning, the classical toolbox of its era, remain live production components.",
     sourceName: 'Wikimedia Commons',
     sourceUrl:
       'https://commons.wikimedia.org/wiki/File:CMU_carbot_(2328347458).jpg',

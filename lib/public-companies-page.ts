@@ -195,7 +195,7 @@ export function exposureText(company: PublicCompany): ExposureText {
       'computed from filed figures': 'filed figures',
       'filing without a share': 'named in a filing; no share given',
       'business description': 'company profile',
-      judgement: 'judgement; see the note',
+      judgement: 'judgment; see the note',
     }[company.exposureBasis];
   return { label: company.exposure, detail, reported: company.exposureSource?.type === 'reported' };
 }
