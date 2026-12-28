@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import Link from 'next/link';
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -46,9 +46,13 @@ describe('reader measurement', () => {
   });
 
   it('asks nothing outside the privacy page', () => {
-    const layout = readFileSync('app/layout.tsx', 'utf8');
-    expect(layout).toContain('<ReaderMeasurement');
-    expect(layout).not.toContain('MeasurementChoice');
+    expect(readFileSync('app/layout.tsx', 'utf8')).toContain('<ReaderMeasurement');
+    const asks = ['app', 'components', 'content'].flatMap((dir) =>
+      readdirSync(dir, { recursive: true, encoding: 'utf8' })
+        .filter((file) => /\.(tsx|mdx)$/.test(file))
+        .map((file) => `${dir}/${file}`)
+        .filter((file) => readFileSync(file, 'utf8').includes('<MeasurementChoice')));
+    expect(asks).toEqual(['app/privacy/page.tsx']);
   });
 
   it('loads only on consent, counts a figure once, and stops on withdrawal', async () => {
