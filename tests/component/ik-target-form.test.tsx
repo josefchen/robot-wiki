@@ -4,7 +4,7 @@ import { IkTargetForm } from '@/components/three/ik-target-form';
 import { robotToScene, sceneToRobot } from '@/lib/ik';
 
 /**
- * The typed path to a reach. The boxes read centimetres in the arm's base
+ * The typed path to a reach. The boxes read centimeters in the arm's base
  * frame (forward, left, up: the URDF's x, y, z), the frame the hand readout
  * uses; the form hands the solver the same scene point a click would.
  */
@@ -20,7 +20,7 @@ function expectScenePoint(actual: { x: number; y: number; z: number }, base: { x
 }
 
 describe('IkTargetForm', () => {
-  it('prefills the boxes from the hand position, in centimetres from the base', () => {
+  it('prefills the boxes from the hand position, in centimeters from the base', () => {
     render(
       <IkTargetForm
         defaultTarget={robotToScene({ x: 0.2, y: -0.05, z: 0.153 })}
@@ -32,7 +32,7 @@ describe('IkTargetForm', () => {
     expect(screen.getByLabelText(/^forward/i)).toHaveValue(20);
     expect(screen.getByLabelText(/^left/i)).toHaveValue(-5);
     expect(screen.getByLabelText(/^up/i)).toHaveValue(15.3);
-    expect(screen.getByLabelText(/^forward/i)).toHaveAccessibleDescription('centimetres');
+    expect(screen.getByLabelText(/^forward/i)).toHaveAccessibleDescription('centimeters');
   });
 
   it('submits the typed target as the scene point for the solver', () => {
@@ -78,7 +78,7 @@ describe('IkTargetForm', () => {
     });
     fireEvent.click(screen.getByRole('button', { name: /^reach$/i }));
     expect(onSolve).not.toHaveBeenCalled();
-    expect(screen.getByRole('alert')).toHaveTextContent(/number of centimetres/i);
+    expect(screen.getByRole('alert')).toHaveTextContent(/number of centimeters/i);
   });
 
   it('offers a clear-target action once a target exists', () => {
