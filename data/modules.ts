@@ -520,7 +520,7 @@ const entries: Array<[Domain, string, string, string]> = [
     'world-models',
     'generative-video',
     'Generative Video World Models',
-    'Cosmos, Genie and GR-2 use action-conditioned video prediction as a simulator.',
+    'How video models predict what a robot\'s camera will see, and when to trust them.',
   ],
   [
     'world-models',
