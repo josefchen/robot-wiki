@@ -56,6 +56,9 @@ citations:
   - unitree-g1-deploy-2025
   - holosoma-g1-guide-2026
   - unitree-g1-lowlevel-2026
+  - unitree-rl-mjlab-2026
+  - unitree-g1-mjlab-program-2026
+  - xr-teleoperate-2026
 seeAlso:
   - "rl-sim2real/humanoid-wbc"
   - "rl-sim2real/sim2real-transfer"
@@ -68,30 +71,30 @@ import { Clip } from '@/components/motion/clip';
 
 ## Which retargeting tool should you start with?
 
-For one person and no objects, start with GMR. It runs on an ordinary processor, reads common motion capture files, replays the result and exports files for BeyondMimic, a method that trains robots to follow motion <Cite id="gmr-repo-2025" />.
+For one person and no objects, start with GMR. It runs on an ordinary processor, replays the result and exports files for BeyondMimic, a method that trains robots to follow motion <Cite id="gmr-repo-2025" />.
 
-GMR is the simplest start, but other tools scored higher in one test. The makers of EMR, a rival tool, trained simulated Unitree G1 robots on clips from three tools and tried 120 new moves. The robots completed 84.2% with GMR, 93.9% with UMR and 93.1% with EMR <Cite id="emr-retargeting-2026" />. If GMR's clips fail the checks below, try UMR or EMR.
+Rivals scored higher in a test by EMR's makers: simulated Unitree G1 robots trained on GMR's clips completed 84.2% of 120 new moves, against 93.9% with UMR's and 93.1% with EMR's <Cite id="emr-retargeting-2026" />. If GMR's clips fail the checks below, try UMR or EMR.
 
 <ColumnComparison label="Compare tools by" initial="Robots, files and license">
 
 | Tool | Choose it for | Robots, files and license | Speed on a processor |
 | --- | --- | --- | --- |
-| GMR | One person, no objects; live motion | Unitree G1 <Cite id="unitree-g1-2026" />, H1, Booster T1, Fourier N1 and others. SMPL-X <Cite id="smplx-2019" />, BVH or FBX files; video through GVHMR <Cite id="gvhmr-2024" />. MIT license <Cite id="gmr-repo-2025" /> | 35 to 70 frames a second on two fast PC processors, its makers say <Cite id="gmr-repo-2025" /> |
+| GMR | One person, no objects; live motion | Unitree G1 <Cite id="unitree-g1-2026" />, H1, Booster T1, Fourier N1 and others. The G1 takes SMPL-X <Cite id="smplx-2019" />, BVH or FBX files; most others take SMPL-X, and some BVH. Video through GVHMR <Cite id="gvhmr-2024" />. MIT license <Cite id="gmr-repo-2025" /> | 35 to 70 frames a second on two fast PC processors, its makers say <Cite id="gmr-repo-2025" /> |
 | EMR | SMPL-X clips; live motion | G1, H2 and 12 others. SMPL-X or SOMA <Cite id="soma-2026" /> files. Apache 2.0 license <Cite id="emr-repo-2026" /> | Live on a G1 model: about 2 ms a frame on one thread, its makers say <Cite id="emr-teleop-2026" /> |
-| UMR | One person, when GMR's clips fail; other body shapes | G1; five humanoids of 0.75 to 1.83 m shown <Cite id="umr-retargeting-2026" />. SMPL-X or SOMA files, MimicKit characters <Cite id="mimickit-2025" /> or a scanned person. MIT license <Cite id="umr-repo-2026" /> | None in its README <Cite id="umr-repo-2026" /> |
+| UMR | Objects, or one person when GMR's clips fail; other body shapes | G1; five humanoids of 0.75 to 1.83 m shown <Cite id="umr-retargeting-2026" />. SMPL-X or SOMA files, MimicKit characters <Cite id="mimickit-2025" /> or a scanned person. MIT license <Cite id="umr-repo-2026" /> | None in its README <Cite id="umr-repo-2026" /> |
 | OmniRetarget | Objects or terrain | G1; also H1 and T1. OMOMO, LAFAN1 or in-house motion capture <Cite id="omniretarget-2025" />. Apache 2.0 license, in Amazon's holosoma <Cite id="holosoma-repo-2025" />; dataset MIT <Cite id="omniretarget-dataset-2025" /> | At most 5.4 frames a second on one thread, timed by EMR's makers: too slow for live motion at 30 <Cite id="emr-retargeting-2026" /> |
 | NMR | Research on learned retargeting | G1. SMPL-X files. Code and weights are public, but no license is disclosed <Cite id="nmr-repo-2026" /> | None in its README <Cite id="nmr-repo-2026" /> |
 | PriMoRetarget | Two people in contact | G1; also DR02, H1-2 and T1. LAFAN1, OMOMO, Inter-X <Cite id="inter-x-2023" /> or in-house motion capture. Code not released <Cite id="primoretarget-2026" /> | No code to run |
 
 </ColumnComparison>
 
-MIT and Apache code may go into a commercial product if its notices are kept. Motion data has its own terms. The free license for the SMPL-X body model bars commercial use, including training neural networks for it. Commercial use needs a separate agreement with the Max Planck Institute <Cite id="smplx-license-2026" />. The LAFAN1 motion set bars commercial use and sharing altered versions <Cite id="lafan1-license-2022" />.
+MIT and Apache code may go into a commercial product if its notices are kept. The SMPL-X body model and LAFAN1 clips may not. The free SMPL-X license bars commercial use, including training neural networks for it, without a separate agreement with the Max Planck Institute <Cite id="smplx-license-2026" />. LAFAN1's also bars sharing altered versions <Cite id="lafan1-license-2022" />.
 
-Unitree's own retargeting method is closed <Cite id="gmr-retargeting-2025" />, but BeyondMimic's repository links to LAFAN1 clips that Unitree retargeted <Cite id="beyondmimic-tracking-repo-2026" />.
+For ready-made clips, BeyondMimic's repository links to LAFAN1 motions that Unitree retargeted. The original license still applies <Cite id="beyondmimic-tracking-repo-2026" />.
 
 ## How does retargeting work?
 
-A typical tool pairs key points on the two bodies, scales the person to the robot, then solves [inverse kinematics](/classical/kinematics/#inverse-kinematics-has-many-answers-or-none) for each frame within the robot's joint limits. GMR does so twice: first for body directions and the ends of the limbs, then for every key body. Each frame starts from the last. It then shifts the robot so its lowest body meets the floor <Cite id="gmr-retargeting-2025" />.
+A typical tool pairs key points on the two bodies, scales the person to the robot, then solves [inverse kinematics](/classical/kinematics/#inverse-kinematics-has-many-answers-or-none) for each frame within the robot's joint limits. GMR does so twice, first for body directions and the ends of the limbs, then for every key body. It then shifts the robot so its lowest body meets the floor <Cite id="gmr-retargeting-2025" />.
 
 Other methods change one part:
 
@@ -111,7 +114,7 @@ A fit to body positions ignores forces, and contact too unless told otherwise. F
 
 <Clip id="foot-slip" className="my-6" />
 
-Such faults can decide whether training works. In the GMR study, simulated robots never completed two dance clips made with an older tool, PHC <Cite id="phc-2023" />, and always completed GMR's versions. In one PHC clip the robot sank 60 cm into the floor, even after a height correction. A running clip from ProtoMotions <Cite id="protomotions-repo-2024" /> had legs passing through each other, and GMR's own output jumped in one 10-second stretch, under 2% of the data <Cite id="gmr-retargeting-2025" />.
+Such faults can decide whether training works. In the GMR study, simulated robots never completed two dance clips made with an older tool, PHC <Cite id="phc-2023" />, and always completed GMR's versions. In one PHC clip the robot sank 60 cm into the floor. GMR's own output jumped in one 10-second stretch <Cite id="gmr-retargeting-2025" />.
 
 ## How do the results compare?
 
@@ -121,7 +124,7 @@ Each row comes from the method's own authors.
 
 | Method | Result | Test |
 | --- | --- | --- |
-| GMR (2025) | Mean body error 28.1 mm; PHC 40.2, ProtoMotions 33.2, Unitree's clips 23.2 <Cite id="gmr-retargeting-2025" /> | 21 LAFAN1 clips, each followed by a BeyondMimic <Cite id="beyondmimic-2025" /> policy in Isaac Sim |
+| GMR (2025) | Mean body error 28.1 mm; PHC 40.2, ProtoMotions <Cite id="protomotions-repo-2024" /> 33.2, Unitree's clips, from its closed method, 23.2 <Cite id="gmr-retargeting-2025" /> | 21 LAFAN1 clips, each followed by a BeyondMimic <Cite id="beyondmimic-2025" /> policy in Isaac Sim |
 | EMR (2026) | Frames with a foot over 2 mm deep: EMR 0%, GMR 8.98%, OmniRetarget 2.49%. EMR's deepest was 1.4 mm <Cite id="emr-retargeting-2026" /> | LAFAN1 on a G1 model; GMR and OmniRetarget read BVH files. EMR also scored 0% on two other datasets and on Unitree's H2 |
 | UMR (2026) | Carrying: 99.28% success, OmniRetarget 82.89%. Chair: 75.24%, OmniRetarget 79.67% <Cite id="umr-retargeting-2026" /> | Policies on a simulated G1, with the OmniContact <Cite id="omnicontact-2026" /> and OmniRetarget tests |
 | OmniRetarget (2025) | 82.20% success, GMR 50.83%. Deepest overlap 1.34 cm, GMR 8.50 cm. A real G1 carried objects and did parkour for up to 30 seconds, trained with five reward terms <Cite id="omniretarget-2025" /> | Box carrying from OMOMO <Cite id="omomo-2023" /> in simulation; the real runs are separate |
@@ -134,7 +137,7 @@ Each row comes from the method's own authors.
 
 ## Papers disagree on the same metrics
 
-Each paper picks its own clips, training and limits, so a score in one cannot be ranked against a score in another.
+Each paper picks its own clips, training and limits, so their scores cannot be ranked.
 
 | Measured | By OmniRetarget's authors | By PriMoRetarget's authors |
 | --- | --- | --- |
@@ -145,7 +148,7 @@ Each paper picks its own clips, training and limits, so a score in one cannot be
 
 ### Check the clip
 
-Replay every clip and look for these signs. The limits are the ones researchers use to score clips; none is a safety limit.
+Replay every clip and look for these signs. Researchers score clips with these limits; none is a safety limit.
 
 <RowComparison>
 
@@ -162,23 +165,37 @@ Replay every clip and look for these signs. The limits are the ones researchers 
 
 ### Train a policy to follow it
 
-For a G1, use mjlab, where BeyondMimic's training code now lives; the original is retired <Cite id="beyondmimic-tracking-repo-2026" />. It needs an NVIDIA graphics card <Cite id="mjlab-repo-2026" />. GMR exports the CSV files it needs, and mjlab's own script must convert them <Cite id="mjlab-motion-imitation-2026" />. Drop clips the simulated robot cannot follow, as H2O does.
+For a G1, use mjlab, where BeyondMimic's training code now lives <Cite id="beyondmimic-tracking-repo-2026" />. Its guide stores clips in a Weights & Biases account <Cite id="mjlab-motion-imitation-2026" />. Unitree's mjlab package keeps them on disk and trains G1s with 29 or 23 joints <Cite id="unitree-rl-mjlab-2026" />. Both need an NVIDIA graphics card <Cite id="mjlab-repo-2026" /> <Cite id="unitree-rl-mjlab-2026" /> and convert GMR's CSV files with their own script <Cite id="mjlab-motion-imitation-2026" /> <Cite id="unitree-rl-mjlab-2026" />. Drop clips the simulated robot cannot follow.
 
 [Humanoid Whole-Body Control](/rl-sim2real/humanoid-wbc/) explains these policies, and [Reward Design](/rl-sim2real/reward-design-mpc/) how to score them.
 
 ### Test the policy in MuJoCo
 
-Unitree trains in Isaac Lab and tells users to run the policy in [MuJoCo](/rl-sim2real/mujoco/), a second simulator, before the robot <Cite id="unitree-rl-lab-2026" />. mjlab already trains on MuJoCo's physics <Cite id="beyondmimic-tracking-repo-2026" />, so for its policies this run mainly tests the control program. [Sim-to-Real Transfer](/rl-sim2real/sim2real-transfer/) explains why the real robot will still differ.
+Run the policy in [MuJoCo](/rl-sim2real/mujoco/) with the program that will drive the robot. Unitree tells users to do this for policies trained in Isaac Lab <Cite id="unitree-rl-lab-2026" /> or mjlab, to prevent abnormal behavior on the real robot. Its mjlab package includes that program, `g1_ctrl` <Cite id="unitree-rl-mjlab-2026" />. [Sim-to-Real Transfer](/rl-sim2real/sim2real-transfer/) explains why the real robot will still differ.
 
 ### Prepare the real G1
 
 BeyondMimic's authors call this step dangerous <Cite id="beyondmimic-controller-repo-2026" />. ASAP's advise against it without deep experience and firm safety procedures <Cite id="asap-repo-2025" />.
 
-1. **Match the joints.** GMR writes 29 joint angles for a G1 <Cite id="gmr-repo-2025" />. The standard G1 has 23 joints and the EDU version 23 to 43 <Cite id="unitree-g1-2026" />. The clip, the policy and the robot must use the same ones.
-2. **Hang the robot.** Unitree starts its G1 example from a hoist, lowers it until the feet touch, and lets out slack only once it is stable <Cite id="unitree-g1-deploy-2025" />. Amazon's guide says always to keep it on the gantry for first tests <Cite id="holosoma-g1-guide-2026" />.
-3. **Close Unitree's own control program** before another one drives the joints <Cite id="unitree-rl-lab-2026" />.
-4. **Learn the stop button.** It is `select` in Unitree's example <Cite id="unitree-g1-deploy-2025" />, `L1 + R1` in Amazon's <Cite id="holosoma-g1-guide-2026" /> and `B` in BeyondMimic's <Cite id="beyondmimic-controller-repo-2026" />. Stopping does not hold the robot up: in Unitree's example it falls down.
-5. **Clear the area.** Unitree warns against any obstacle around the robot <Cite id="unitree-g1-lowlevel-2026" />, and Amazon asks for clearance because these motions can be dynamic <Cite id="holosoma-g1-guide-2026" />. Neither gives a distance.
-6. **Start with a simple motion** <Cite id="holosoma-g1-guide-2026" />.
+1. **Match the joints.** The clip, the policy and the robot must use the same ones. GMR writes 29 joint angles for a G1 <Cite id="gmr-repo-2025" />; the standard G1 has 23 and the EDU version 23 to 43 <Cite id="unitree-g1-2026" />.
+2. **Clear the area.** Unitree warns against any obstacle around the robot <Cite id="unitree-g1-lowlevel-2026" /> and tells everyone to keep a safe distance <Cite id="xr-teleoperate-2026" />. Amazon asks for clearance because these motions can be dynamic <Cite id="holosoma-g1-guide-2026" />. Neither gives a distance.
+3. **Learn the stop button.** It differs by program (table below). Stopping does not hold the robot up: in Unitree's walking example it falls down <Cite id="unitree-g1-deploy-2025" />.
+4. **Hang the robot** before turning it on <Cite id="unitree-g1-deploy-2025" />. Amazon's guide says always to keep it on the gantry for first tests <Cite id="holosoma-g1-guide-2026" />.
+5. **Switch it to debug mode.** Both guides press `L2+R2` on the remote while the robot hangs, Unitree's from zero-torque mode <Cite id="unitree-g1-deploy-2025" /> and Amazon's from damping mode <Cite id="holosoma-g1-guide-2026" />. Close Unitree's own control program before another one drives the joints <Cite id="unitree-rl-lab-2026" />.
+6. **Lower it last.** Unitree starts the program, moves the hanging robot to its starting pose, lowers it slowly until the feet touch, starts the policy, and lets out slack only once it is stable <Cite id="unitree-g1-deploy-2025" />.
+7. **Start with a simple motion**, still on the gantry <Cite id="holosoma-g1-guide-2026" />.
+
+Buttons on the G1's remote, by program:
+
+<RowComparison>
+
+| Program | Moves the robot | Stops it |
+| --- | --- | --- |
+| Unitree's walking example <Cite id="unitree-g1-deploy-2025" /> | `start`: goes to its starting pose. `A`: starts the policy and steps on the spot | `select` |
+| Unitree's mjlab program <Cite id="unitree-g1-mjlab-program-2026" /> | `L2+up`: goes to a standing pose. `R2+A`: starts the walking policy. `R1+A`: starts the clip | `L2+B` |
+| Amazon's holosoma <Cite id="holosoma-g1-guide-2026" /> | `Enter` on the laptop: stiffens and holds its pose. `A`: starts the policy. `select+A`: starts the clip | `L1+R1` |
+| BeyondMimic's controller <Cite id="beyondmimic-controller-repo-2026" /> | `L1+A`: holds its joints in position. `R1+A`: starts the policy | `B` |
+
+</RowComparison>
 
 These steps do not replace a [risk assessment](/frontier/safety-and-assurance/#risk-assessment-comes-first-and-a-compliant-robot-does-not-make-a-compliant-cell).
