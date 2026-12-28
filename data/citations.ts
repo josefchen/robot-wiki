@@ -24112,6 +24112,8 @@ export const ORGANIZATION_CHIP_NAMES: ReadonlyMap<string, string> = new Map([
   ['Offshore Magazine', 'Offshore Magazine'],
   ['Naval News Staff', 'Naval News'],
   ['U.S. Government Accountability Office', 'GAO'],
+  ['Hybrid Robotics', 'Hybrid Robotics'],
+  ['Max Planck Institute for Intelligent Systems', 'Max Planck Institute for Intelligent Systems'],
 ]);
 
 /**
