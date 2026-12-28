@@ -59,6 +59,18 @@ describe('rounds that count', () => {
     expect(company('neura-robotics').latestRound!.caveat!.text).toContain("NEURA's release names no lead; CoinDesk names Tether.");
   });
 
+  it('counts the only investor a source names, as both tables say', () => {
+    for (const [key, name] of [
+      ['gravis-robotics-2026-08-17', 'SoftBank Group'],
+      ['black-ai-2026-11-25', 'Incubate Fund'],
+      ['company-righthand-robotics', 'Rockwell Automation'],
+      ['company-sanctuary-ai', 'Zeon'],
+      ['company-persona-ai', 'Daiwa House Group Growth Fund'],
+    ]) {
+      expect(rounds.find((round) => round.key === key)?.leads, key).toEqual([name]);
+    }
+  });
+
   it('leaves out talks, unconfirmed closes and doubtful leads', () => {
     for (const status of ['talks', 'unconfirmed'] as const) {
       expect(ROWS.some((row) => row.status === status && row.leadInvestors.length > 0), status).toBe(true);
@@ -123,7 +135,7 @@ describe('the market map’s deals', () => {
     expect(usedAs('not closed').map((row) => row.id)).toEqual(['wonik-robotics']);
     // Only these deals have no stated type; each one's sources call it a raise.
     expect(usedAs('counted').filter((row) => row.latestRound!.type === null).map((row) => row.id)).toEqual([
-      'mind-robotics', 'dexterity', 'ambirobotics', 'astribot', 'booster-robotics',
+      'mind-robotics', 'sanctuary-ai', 'persona-ai', 'dexterity', 'ambirobotics', 'astribot', 'booster-robotics',
     ]);
   });
 

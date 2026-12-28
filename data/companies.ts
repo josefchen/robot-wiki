@@ -2561,7 +2561,9 @@ const ROWS: Company[] = [
       amountUsd: null,
       date: '2026-05-26',
       valuationUsd: null,
-      leadInvestors: [],
+      leadInvestors: [
+        'Zeon',
+      ],
       sourceUrl: 'https://www.zeon.co.jp/en/news/assets/pdf/260526.pdf',
     },
     status: 'private',
@@ -2617,9 +2619,6 @@ const ROWS: Company[] = [
         state: 'not-disclosed',
       },
       'round.valuationUsd': {
-        state: 'not-disclosed',
-      },
-      'round.leadInvestors': {
         state: 'not-disclosed',
       },
     },
@@ -3816,7 +3815,9 @@ const ROWS: Company[] = [
       amountUsd: null,
       date: '2026-10-02',
       valuationUsd: null,
-      leadInvestors: [],
+      leadInvestors: [
+        'Daiwa House Group Growth Fund',
+      ],
       sourceUrl: 'https://prtimes.jp/main/html/rd/p/000000087.000097774.html',
     },
     status: 'private',
@@ -3882,9 +3883,6 @@ const ROWS: Company[] = [
         state: 'not-disclosed',
       },
       'round.valuationUsd': {
-        state: 'not-disclosed',
-      },
-      'round.leadInvestors': {
         state: 'not-disclosed',
       },
     },

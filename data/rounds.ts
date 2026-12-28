@@ -170,7 +170,7 @@ export const ROUNDS: readonly FundingEvent[] = [
     amount: 'not disclosed',
     currency: null,
     valuation: 'not disclosed',
-    leadInvestors: [],
+    leadInvestors: ['Incubate Fund'],
     city: 'Tokyo',
     country: 'JP',
     sector: 'humanoids',

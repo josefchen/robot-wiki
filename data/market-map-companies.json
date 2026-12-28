@@ -1175,7 +1175,7 @@
       "amountUsd": null,
       "date": "2026-05-26",
       "valuationUsd": null,
-      "leadInvestors": [],
+      "leadInvestors": ["Zeon"],
       "sourceUrl": "https://www.zeon.co.jp/en/news/assets/pdf/260526.pdf"
     },
     "status": "private",
@@ -1195,8 +1195,7 @@
       "totalRaisedUsd": { "state": "not-disclosed" },
       "round.type": { "state": "not-disclosed" },
       "round.amountUsd": { "state": "not-disclosed" },
-      "round.valuationUsd": { "state": "not-disclosed" },
-      "round.leadInvestors": { "state": "not-disclosed" }
+      "round.valuationUsd": { "state": "not-disclosed" }
     }
   },
   {
@@ -1774,7 +1773,7 @@
       "amountUsd": null,
       "date": "2026-10-02",
       "valuationUsd": null,
-      "leadInvestors": [],
+      "leadInvestors": ["Daiwa House Group Growth Fund"],
       "sourceUrl": "https://prtimes.jp/main/html/rd/p/000000087.000097774.html"
     },
     "status": "private",
@@ -1796,8 +1795,7 @@
       "totalRaisedUsd": { "state": "not-disclosed" },
       "round.type": { "state": "not-disclosed" },
       "round.amountUsd": { "state": "not-disclosed" },
-      "round.valuationUsd": { "state": "not-disclosed" },
-      "round.leadInvestors": { "state": "not-disclosed" }
+      "round.valuationUsd": { "state": "not-disclosed" }
     }
   },
   {
