@@ -9,8 +9,10 @@ import { UNITREE_PROFILE } from '@/data/company-profiles/unitree';
 import { PUBLIC_COMPANIES } from '@/data/public-companies';
 import { LISTINGS, ROUNDS } from '@/data/rounds';
 import { COMPANIES_CSV_COLUMNS, COMPANIES_CSV_PATH } from '@/lib/companies-csv';
+import { companiesLead } from '@/lib/companies-page';
 import { companyPageHrefs, companyPageSlugs } from '@/lib/company-page-links';
 import { COMPANIES_LABEL, COMPANIES_PATH, COMPANIES_TITLE, companyPagePath } from '@/lib/company-pages';
+import { formatLongDate } from '@/lib/dates';
 import { listedCompanyIds } from '@/lib/listed-companies';
 import { MARKET_MAP_AS_OF, companyWork, formatShortDate, sortCompanies } from '@/lib/market-map';
 import { SITE_URL } from '@/lib/site';
@@ -43,7 +45,7 @@ describe('/companies/', () => {
     expect(html.querySelector(`a[href="${COMPANIES_CSV_PATH}"]`)).toHaveTextContent(`Download all ${COMPANIES.length} companies (CSV)`);
   }, TIMEOUT);
 
-  it('links every company page from its company, and dates the table by the market map', () => {
+  it('links every company page from its company, and dates the comparison with Recent rounds, not the table', () => {
     const { container } = render(<CompaniesPage />);
     const hrefs = companyPageHrefs();
     const links = screen.getAllByRole('link', { name: / profile$/ });
@@ -53,8 +55,13 @@ describe('/companies/', () => {
     }
     expect(container.querySelector('h1')).toHaveTextContent(COMPANIES_TITLE);
     const lead = container.querySelector('[data-page-lead]')!;
+    expect(lead.textContent).toBe(`${companiesLead()}.`);
     expect(lead).toHaveTextContent(`${COMPANIES.length} robotics companies to sort, filter and download`);
-    expect(lead.querySelector('time')).toHaveAttribute('datetime', MARKET_MAP_AS_OF);
+    // The records were read on many days, so no one date heads them.
+    expect(lead.querySelector('time')).toBeNull();
+    expect(container.querySelector('[data-as-of]')!.textContent).toBe(
+      `Latest rounds were compared with Recent rounds, which run to ${formatLongDate(MARKET_MAP_AS_OF)}. Each record gives the day its own sources were read.`,
+    );
   }, TIMEOUT);
 
   it('prints the record, its bounds, and why a value is missing', () => {

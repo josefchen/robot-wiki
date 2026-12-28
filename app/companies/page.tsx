@@ -8,7 +8,6 @@ import { companiesLead, companyListItems } from '@/lib/companies-page';
 import { companyPageHrefs } from '@/lib/company-page-links';
 import { COMPANIES_LABEL, COMPANIES_PATH, COMPANIES_TITLE } from '@/lib/company-pages';
 import { listedCompanyIds } from '@/lib/listed-companies';
-import { MARKET_MAP_AS_OF } from '@/lib/market-map';
 import { routeOpenGraph, routeTwitter } from '@/lib/og-cards';
 import { routeSeoProfile } from '@/lib/seo-profiles';
 import { materialAttributes } from '@/lib/site-materials';
@@ -49,7 +48,6 @@ export default function CompaniesPage() {
         <PageHeader
           title={COMPANIES_TITLE}
           lead={companiesLead()}
-          asOf={MARKET_MAP_AS_OF}
           section={{ ...MARKET_SECTION, current: COMPANIES_PATH }}
         />
       </div>

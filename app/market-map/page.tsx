@@ -5,7 +5,6 @@ import { MarketMap } from '@/components/market-map/market-map';
 import { COMPANIES } from '@/data/companies';
 import { companyPageHrefs } from '@/lib/company-page-links';
 import { listedCompanyIds } from '@/lib/listed-companies';
-import { MARKET_MAP_AS_OF } from '@/lib/market-map';
 import { routeOpenGraph, routeTwitter } from '@/lib/og-cards';
 import { materialAttributes } from '@/lib/site-materials';
 import { MARKET_SECTION } from '@/lib/site-sections';
@@ -64,7 +63,6 @@ export default function MarketMapPage() {
         <PageHeader
           title={title}
           lead={`Find the latest disclosed funding round or status for ${COMPANIES.length} robotics startups and established companies in six segments`}
-          asOf={MARKET_MAP_AS_OF}
           section={{ ...MARKET_SECTION, current: '/market-map/' }}
         />
       </div>

@@ -365,7 +365,8 @@ export function MarketMap({
 
         <div className="mt-6 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-3 font-sans">
           <p data-as-of className="max-w-[62ch] text-[13px] leading-5 text-text-dim">
-            Funding figures are as of {formatLongDate(MARKET_MAP_AS_OF)}.
+            Latest rounds were compared with Recent rounds, which run to {formatLongDate(MARKET_MAP_AS_OF)}. Each
+            record gives the day its own sources were read.
             {view === 'grid'
               ? ' A tile shows the latest round, or the status of a company that is no longer private. It stays blank where no amount is disclosed.'
               : null}

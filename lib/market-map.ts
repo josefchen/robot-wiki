@@ -9,6 +9,10 @@ import type { AbsentField, Company } from '@/data/schemas/company.ts';
 import { companyFigure } from './company-figures.ts';
 import { countryName } from './country-name.ts';
 
+/**
+ * The last day of Recent rounds (ROUNDS_AS_OF) when each company's latest round was last compared
+ * with it. Not a date for the figures: every record carries the days its own sources were read.
+ */
 export const MARKET_MAP_AS_OF = '2026-12-12';
 
 export const SEGMENT_ORDER = [

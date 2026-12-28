@@ -109,16 +109,19 @@ test.describe('market map visualization', () => {
     await expect(page.getByRole('heading', { name: /^Components/ })).toContainText(
       String(countWhere((c) => c.segment === 'components-hardware')),
     );
-    // The date shows where it always did, under the filters, and the page
-    // lead now ends on the same date in the same format.
-    const asOf = `as of ${formatLongDate(MARKET_MAP_AS_OF)}`;
+    // The date shows under the filters and says what it dates: the end of the
+    // rounds that the map was compared with. The records were read on many
+    // days, so the page lead gives none.
     await expect(page.locator('[data-as-of]')).toBeVisible();
-    await expect(page.locator('[data-as-of]')).toContainText(asOf);
+    await expect(page.locator('[data-as-of]')).toContainText(
+      `Latest rounds were compared with Recent rounds, which run to ${formatLongDate(MARKET_MAP_AS_OF)}. Each record gives the day its own sources were read.`,
+    );
     const lead = page.locator('header[data-page-header] [data-page-lead]');
     await expect(lead).toBeVisible();
     await expect(lead).toHaveText(
-      `Find the latest disclosed funding round or status for ${COMPANY_COUNT} robotics startups and established companies in six segments, ${asOf}.`,
+      `Find the latest disclosed funding round or status for ${COMPANY_COUNT} robotics startups and established companies in six segments.`,
     );
+    await expect(lead.locator('time')).toHaveCount(0);
     // The Market section's five pages: this one marked, the other four linked.
     const section = page.getByRole('navigation', { name: 'Market' });
     await expect(section.locator('[aria-current="page"]')).toHaveText('Market map');
