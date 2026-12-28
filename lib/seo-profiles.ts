@@ -258,7 +258,7 @@ export const ROUTE_SEO_PROFILES: Readonly<Record<string, RouteSeoProfile>> = {
     queries: [],
   },
   '/companies/': {
-    title: 'Robotics Company Database: Funding, Valuations, Backers',
+    title: 'Robotics Company Database: Funding and Backers',
     headTerm: 'robotics company database',
     description:
       `Robotics company database: ${COMPANIES.length} companies by what they build, latest round, ` +
