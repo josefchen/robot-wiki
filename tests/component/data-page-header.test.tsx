@@ -273,7 +273,7 @@ describe('the market map page header', () => {
   // The page mounts the whole map (one tile per company), so it gets the
   // map tests' 30 s.
   it(
-    'keeps its title, counts its companies and ends on the map date',
+    'keeps its title, counts its companies and leaves the dates to the map',
     () => {
       const { container } = render(<MarketMapPage />);
       const header = container.querySelector('header[data-page-header]')!;
@@ -281,7 +281,12 @@ describe('the market map page header', () => {
       expect(title.textContent).toBe('Market Map');
       expect(header.firstElementChild).toBe(title);
       expect(lead(container).textContent).toBe(
-        `Find the latest disclosed funding round or status for ${COMPANIES.length} robotics startups and established companies in six segments, as of ${formatLongDate(MARKET_MAP_AS_OF)}.`,
+        `Find the latest disclosed funding round or status for ${COMPANIES.length} robotics startups and established companies in six segments.`,
+      );
+      // The records were read on many days, so the header gives no date and the map says what its date means.
+      expect(header.querySelector('time')).toBeNull();
+      expect(container.querySelector('[data-as-of]')).toHaveTextContent(
+        `Latest rounds were compared with Recent rounds, which run to ${formatLongDate(MARKET_MAP_AS_OF)}. Each record gives the day its own sources were read.`,
       );
       // The header sits in the page's one searchable, material-declaring block.
       const body = header.parentElement!;

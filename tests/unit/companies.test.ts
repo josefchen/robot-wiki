@@ -3,9 +3,10 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { z } from 'zod';
 import { COMPANIES } from '@/data/companies';
-import { ROUNDS } from '@/data/rounds';
+import { ROUNDS, ROUNDS_AS_OF } from '@/data/rounds';
 import { UNITREE_PROFILE } from '@/data/company-profiles/unitree';
 import { companySchema, companySegmentSchema } from '@/data/schemas/company';
+import { MARKET_MAP_AS_OF } from '@/lib/market-map';
 
 /**
  * Market-map data contract (plus the integrity gates the map
@@ -261,5 +262,7 @@ describe('COMPANIES data', () => {
       checked += 1;
     }
     expect(checked).toBeGreaterThan(8);
+    // The map prints this day as the end of the rounds it was compared with.
+    expect(MARKET_MAP_AS_OF).toBe(ROUNDS_AS_OF);
   });
 });

@@ -10,7 +10,7 @@ import { companyPageHrefs } from '@/lib/company-page-links';
 import { COMPANIES_PATH } from '@/lib/company-pages';
 import { DEFAULT_TABLE_SORT, sortCompanies } from '@/lib/market-map';
 
-/** The lead, without its closing stop: the page header ends it on the map's date. */
+/** The lead, without its closing stop: the page header adds it. */
 export function companiesLead(count: number = COMPANIES.length): string {
   return `${count} robotics companies to sort, filter and download: what each one does, its latest disclosed round, valuation and lead investors, all with sources`;
 }
