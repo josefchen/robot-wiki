@@ -61,6 +61,7 @@
       "date": "2026-01-14",
       "valuationUsd": null,
       "leadInvestors": ["SoftBank"],
+      "sourceUrl": "https://www.businesswire.com/news/home/20260114335623/en/Skild-AI-Raises-$1.4B",
       "caveat": { "text": "TechCrunch, citing Bloomberg, puts the valuation at more than $14 billion; no exact figure is given.", "sourceUrls": ["https://techcrunch.com/2026/01/14/robotic-software-maker-skild-ai-hits-14b-valuation/"] }
     },
     "status": "private",
@@ -150,7 +151,8 @@
       "amountUsd": 120000000,
       "date": "2025-09-15",
       "valuationUsd": null,
-      "leadInvestors": ["RoboStrategy", "CRV", "First Round Capital"]
+      "leadInvestors": ["RoboStrategy", "CRV", "First Round Capital"],
+      "sourceUrl": "https://www.therobotreport.com/dyna-robotics-closes-120m-funding-round-to-scale-robotics-foundation-model/"
     },
     "status": "private",
     "deployments": [],
@@ -186,7 +188,8 @@
       "amountUsd": 165000000,
       "date": "2026-03-12",
       "valuationUsd": 1150000000,
-      "leadInvestors": ["Coatue"]
+      "leadInvestors": ["Coatue"],
+      "sourceUrl": "https://www.globenewswire.com/news-release/2026/03/12/3254877/0/en/Sunday-Raises-165M-to-Launch-First-Autonomous-Robots-by-Thanksgiving.html"
     },
     "status": "private",
     "deployments": ["Memo beta in 20 homes: 1,860 garments over 121 folding missions (company, Dec 2026)"],
@@ -373,7 +376,8 @@
       "amountUsd": 400000000,
       "date": "2026-05-13",
       "valuationUsd": 3400000000,
-      "leadInvestors": ["Kleiner Perkins"]
+      "leadInvestors": ["Kleiner Perkins"],
+      "sourceUrl": "https://techcrunch.com/2026/05/13/rivian-spinoff-mind-robotics-raises-another-400m/"
     },
     "status": "private",
     "deployments": ["Rivian, its first customer"],
@@ -534,6 +538,7 @@
       "date": "2025-06-17",
       "valuationUsd": 15000000000,
       "leadInvestors": ["BlackRock", "Kleiner Perkins"],
+      "sourceUrl": "https://www.appliedintuition.com/press-releases/series-f",
       "caveat": { "text": "The $600M covers the Series F and a tender offer together; the company does not say how much is new money. In November 2026 Bloomberg reported talks to raise at least $1.5 billion at about $30 billion before the new money, not yet closed.", "sourceUrls": ["https://www.appliedintuition.com/press-releases/series-f", "https://finance.yahoo.com/technology/ai/articles/applied-intuition-talks-raise-1-173653699.html"] }
     },
     "status": "private",
@@ -736,14 +741,15 @@
       "amountUsd": 100000000,
       "date": "2024-01-11",
       "valuationUsd": null,
-      "leadInvestors": ["EQT Ventures"],
+      "leadInvestors": [],
+      "sourceUrl": "https://www.1x.tech/discover/1x-secures-100m-in-series-b-funding",
       "caveat": { "text": "In August 2026 SoftBank was reported to be in talks to buy a majority stake at a valuation of about $6 billion; no deal has been announced.", "sourceUrls": ["https://techstartups.com/2026/08/27/softbank-in-talks-to-buy-a-majority-stake-in-humanoid-robot-startup-1x-at-6-billion-valuation/"] }
     },
     "status": "private",
     "deployments": ["NEO home robot: orders open since October 2025; no delivery confirmed by late December 2026"],
     "openSource": [],
     "sources": [
-      { "url": "https://en.wikipedia.org/wiki/1X_Technologies", "title": "1X Technologies (funding history: $23.5M A2 led OpenAI Startup Fund 2023; $100M Series B led EQT Ventures 2024-01; Sept 2025 reported *seeking* $1B, not closed)", "asOf": "2026-08-18" },
+      { "url": "https://en.wikipedia.org/wiki/1X_Technologies", "title": "1X Technologies - Wikipedia", "asOf": "2026-08-18" },
       { "url": "https://www.1x.tech/discover/1x-secures-100m-in-series-b-funding", "title": "1X Secures $100M in Series B Funding", "asOf": "2026-08-06" },
       { "url": "https://techstartups.com/2025/09/24/norways-1x-raising-1b-at-10b-valuation/", "title": "Norway's 1X raising $1B at $10B valuation", "asOf": "2026-08-06" },
       { "url": "https://humanoidroboticstechnology.com/industry-news/1x-announces-strategic-partnership-with-eqt/", "title": "1X Announces Strategic Partnership with EQT (up to 10,000 humanoids across EQT portfolio companies, 2026-2030)", "asOf": "2026-08-18" },
@@ -756,7 +762,8 @@
     "absent": {
       "openSource": { "state": "not-applicable", "basis": "No open-source release of its own: none is named in the fetched bodies of its cited sources or on its website." },
       "totalRaisedUsd": { "state": "not-disclosed" },
-      "round.valuationUsd": { "state": "not-disclosed" }
+      "round.valuationUsd": { "state": "not-disclosed" },
+      "round.leadInvestors": { "state": "not-disclosed" }
     }
   },
   {
@@ -823,7 +830,8 @@
       "amountUsd": 520000000,
       "date": "2026-02-11",
       "valuationUsd": 5000000000,
-      "leadInvestors": ["B Capital", "Google"]
+      "leadInvestors": ["B Capital", "Google"],
+      "sourceUrl": "https://www.cnbc.com/2026/02/11/apptronik-raises-520-million-at-5-billion-valuation-for-apollo-robot.html"
     },
     "status": "private",
     "deployments": ["Mercedes-Benz: proof of concept, 96% success packing car parts, number of tries not given (Google DeepMind, November 2026)", "GXO Logistics: letter of intent; trials begin in 2027, up to 1,000 Apollo robots if targets are met (November 2026)", "Jabil"],
@@ -1211,7 +1219,7 @@
       "valuationUsd": 7000000000,
       "leadInvestors": ["Tether"],
       "sourceUrl": "https://neura-robotics.com/record-series-c/",
-      "caveat": { "text": "NEURA gives its Series C as up to $1.4 billion; no closed amount is given.", "sourceUrls": ["https://neura-robotics.com/record-series-c/", "https://www.cnbc.com/2026/06/10/neura-robotics-funding-ai-humanoid-robots.html"] }
+      "caveat": { "text": "NEURA gives its Series C as up to $1.4 billion; no closed amount is given. NEURA's release names no lead; CoinDesk names Tether.", "sourceUrls": ["https://neura-robotics.com/record-series-c/", "https://www.cnbc.com/2026/06/10/neura-robotics-funding-ai-humanoid-robots.html", "https://www.coindesk.com/business/2026/06/11/tether-leads-usd1-4-billion-funding-round-in-german-robotics-company-neura/"] }
     },
     "status": "private",
     "deployments": ["Schaeffler: plans to put a mid-four-digit number of NEURA humanoids in its plants by 2035", "Kawasaki Robotics CL Series cobots, built on NEURA's robot platform (2023)"],
@@ -1528,7 +1536,8 @@
       "amountUsd": 70000000,
       "date": "2025-12-09",
       "valuationUsd": null,
-      "leadInvestors": ["CMB International", "China Asset Management", "China Telecom and China Unicom funds"],
+      "leadInvestors": ["CMB International", "China Asset Management"],
+      "sourceUrl": "https://web.archive.org/web/20260628142626/https://www.deeprobotics.cn/en/index/article/id/252.html",
       "caveat": { "text": "Deep Robotics calls the round over 500 million yuan; the South China Morning Post reports 500 million yuan (US$70 million).", "sourceUrls": ["https://finance.yahoo.com/news/chinas-deep-robotics-raises-us-093000532.html", "https://www.deeprobotics.cn/en"] }
     },
     "status": "private",
@@ -1537,7 +1546,8 @@
     "sources": [
       { "url": "https://finance.yahoo.com/news/chinas-deep-robotics-raises-us-093000532.html", "title": "China's Deep Robotics raises US$70 million (500M yuan Series C; SCMP via Yahoo)", "asOf": "2026-08-18" },
       { "url": "https://www.deeprobotics.cn/en", "title": "Deep Robotics - Global Quadruped Robot Leader", "asOf": "2026-08-06" },
-      { "url": "https://en.wikipedia.org/wiki/Deep_Robotics", "title": "Deep Robotics - Wikipedia", "asOf": "2026-10-19" }
+      { "url": "https://en.wikipedia.org/wiki/Deep_Robotics", "title": "Deep Robotics - Wikipedia", "asOf": "2026-10-19" },
+      { "url": "https://web.archive.org/web/20260628142626/https://www.deeprobotics.cn/en/index/article/id/252.html", "title": "DEEP Robotics Completes Over 500 Million RMB Series C Financing to Accelerate Breakthroughs in Core Embodied AI Technologies and Industry Deployment (company release, 9 December 2025, archived)", "asOf": "2026-10-23" }
     ],
     "confidence": "high",
     "absent": {
@@ -1883,7 +1893,8 @@
       "amountUsd": 95000000,
       "date": "2025-03-11",
       "valuationUsd": 1650000000,
-      "leadInvestors": ["Lightspeed Venture Partners", "Sumitomo Corp."]
+      "leadInvestors": ["Lightspeed Venture Partners", "Sumitomo Corp."],
+      "sourceUrl": "https://finance.yahoo.com/news/dexterity-secures-95m-reaching-1-110002439.html"
     },
     "status": "private",
     "deployments": ["FedEx, Sagawa Express and GXO Logistics: testing DexR", "Sumitomo: 1,500 robots for Japanese warehouses by 2026 (2022 contract)", "UPS (customer)"],
@@ -2115,7 +2126,8 @@
       "amountUsd": null,
       "date": "2025-03-06",
       "valuationUsd": null,
-      "leadInvestors": ["Rockwell Automation"]
+      "leadInvestors": ["Rockwell Automation"],
+      "sourceUrl": "https://www.therobotreport.com/righthand-robotics-receives-investment-from-rockwell-automation/"
     },
     "status": "private",
     "deployments": ["Apotea, PALTAC and Staples (RightPick 4 customers)", "Fleets picking millions of items a month across North America and Eastern Europe"],
@@ -2152,7 +2164,8 @@
       "amountUsd": 32000000,
       "date": "2022-10-17",
       "valuationUsd": null,
-      "leadInvestors": ["Tiger Global", "Bow Capital"]
+      "leadInvestors": ["Tiger Global", "Bow Capital"],
+      "sourceUrl": "https://www.ambirobotics.com/media/ambi-robotics-secures-32m-infusion-to-deploy-its-item-sorting-robots/"
     },
     "status": "private",
     "deployments": ["Pitney Bowes: more than 80 AmbiSort A-Series systems across the U.S. ($23 million deal, 2022)", "OSM Worldwide (partnership, 2023)", "More than 100 million packages sorted in commercial operations (2024)"],
@@ -2188,7 +2201,8 @@
       "amountUsd": 50000000,
       "date": "2023-03-07",
       "valuationUsd": null,
-      "leadInvestors": ["Scale Venture Partners"]
+      "leadInvestors": ["Scale Venture Partners"],
+      "sourceUrl": "https://techcrunch.com/2023/03/07/plusone-raises-50m-for-its-parcel-robotics-vision-systems/"
     },
     "status": "private",
     "deployments": ["FedEx and DHL (clients)", "Pitney Bowes (customer, 2023)", "Over 1.5 billion picks across 15 countries"],
@@ -2423,6 +2437,7 @@
       "date": "2024-10-24",
       "valuationUsd": null,
       "leadInvestors": ["Growth Equity at Goldman Sachs Alternatives"],
+      "sourceUrl": "https://www.globenewswire.com/news-release/2024/10/24/2968475/0/en/Simbe-Raises-50-Million-in-Series-C-Funding-Led-by-Growth-Equity-at-Goldman-Sachs-Alternatives.html",
       "caveat": { "text": "The Series C took Simbe's total raised to over $100 million; it has published no exact total.", "sourceUrls": ["https://www.globenewswire.com/news-release/2024/10/24/2968475/0/en/Simbe-Raises-50-Million-in-Series-C-Funding-Led-by-Growth-Equity-at-Goldman-Sachs-Alternatives.html", "https://www.grocerydive.com/news/simbe-raises-50-million-series-c/731116/"] }
     },
     "status": "private",
@@ -2668,7 +2683,8 @@
       "amountUsd": 125000000,
       "date": "2025-06-12",
       "valuationUsd": 1250000000,
-      "leadInvestors": ["Cox Enterprises"]
+      "leadInvestors": ["Cox Enterprises"],
+      "sourceUrl": "https://www.geckorobotics.com/news/gecko-reaches-unicorn-status"
     },
     "status": "private",
     "deployments": ["U.S. Navy: five-year contract with a $71 million ceiling, starting with 18 Pacific Fleet ships (March 2026)", "NAES, the largest US independent power operator: power plant modernization", "Abu Dhabi National Oil Company: robots inspect gas facilities and tanks"],
@@ -2742,7 +2758,8 @@
       "amountUsd": 100000000,
       "date": "2024-04-10",
       "valuationUsd": null,
-      "leadInvestors": ["General Catalyst"]
+      "leadInvestors": ["General Catalyst"],
+      "sourceUrl": "https://www.therobotreport.com/collaborative-robotics-raises-100m-series-b-funding/"
     },
     "status": "private",
     "deployments": ["Pilot customers including Moderna, Mayo Clinic, Owens & Minor and Tampa General Hospital (November 2024)"],
@@ -3013,6 +3030,7 @@
       "date": "2022-09-27",
       "valuationUsd": null,
       "leadInvestors": ["Jeneration Capital"],
+      "sourceUrl": "https://avidbots.com/news/avidbots-raises-70m-in-series-c-funding/",
       "caveat": { "text": "Avidbots said the Series C took its total raised to more than $107 million; it has published no exact total.", "sourceUrls": ["https://avidbots.com/news/avidbots-raises-70m-in-series-c-funding/"] }
     },
     "status": "private",
