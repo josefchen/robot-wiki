@@ -158,4 +158,17 @@ export const ADDITIONS: Citation[] = [
     url: 'https://github.com/huggingface/lerobot/blob/5831498454e93c71d209ff2e5e823e434f1efd15/docs/source/pi05.mdx',
     type: 'docs',
   },
+  // "The MolmoAct2-SO100_101 checkpoint was trained on data that uses a different joint calibration convention than
+  // LeRobot >= 0.5.0. Without a frame correction, the arm may move in the wrong direction." "The converted LeRobot
+  // checkpoint (`lerobot/MolmoAct2-SO100_101-LeRobot`) already includes this correction". No figure in GB.
+  {
+    id: 'lerobot-molmoact2-docs-2026',
+    title: 'MolmoAct2 Policy',
+    authors: ['Hugging Face'],
+    year: 2026,
+    accessedOn: READ,
+    venue: 'LeRobot documentation source (GitHub)',
+    url: 'https://github.com/huggingface/lerobot/blob/main/docs/source/molmoact2.mdx',
+    type: 'docs',
+  },
 ];
