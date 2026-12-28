@@ -472,7 +472,7 @@ const entries: Array<[Domain, string, string, string]> = [
     'rl-sim2real',
     'motion-retargeting',
     'Motion Retargeting for Humanoid Robots',
-    'Which tool to start with, and what to check before a real G1 moves.',
+    'Which tool to start with, and what to check first.',
   ],
   [
     'rl-sim2real',
@@ -496,7 +496,7 @@ const entries: Array<[Domain, string, string, string]> = [
     'rl-sim2real',
     'isaac-lab',
     'Isaac Lab',
-    'What it is, how it differs from Isaac Sim, and what hardware it needs.',
+    'How it differs from Isaac Sim, and what hardware it needs.',
   ],
   [
     'rl-sim2real',
