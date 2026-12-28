@@ -140,7 +140,7 @@ One common format is seven numbers: three move the hand, three turn it and one o
 | --- | --- | --- |
 | RT-1 (2022) | EfficientNet <Cite id="efficientnet-2019" />, FiLM <Cite id="film-2018" />, TokenLearner <Cite id="tokenlearner-2021" />; 35M parameters <Cite id="rt1-2022" /> | 11 tokens per move, 3 moves a second |
 | RT-2 (2023) | PaLI-X or PaLM-E <Cite id="palm-e-2023" />, up to 55B <Cite id="rt2-2023" /> | Seven movement values and a stop flag |
-| Octo (2024) | Transformer, 27M or 93M <Cite id="octo-2024" /> | Diffusion-head chunks |
+| Octo (2024) | <Term id="transformer">Transformer</Term>, 27M or 93M <Cite id="octo-2024" /> | Diffusion-head <Term id="action-chunking">chunks</Term> |
 | OpenVLA (2024) | Prismatic <Cite id="prismatic-vlm-2024" />: Llama 2 7B <Cite id="llama-2-2023" />, DINOv2 <Cite id="dinov2-2023" />, SigLIP <Cite id="siglip-2023" /> <Cite id="openvla-2024" /> | 7 tokens per move |
 | CogACT (2024) | Vision-language model plus a diffusion model <Cite id="cogact-2024" /> | Chunks of continuous moves |
 | π0 (2024) | PaliGemma 3B, 300M action expert <Cite id="pi0-2024" /> | <Term id="flow-matching">Flow-matching</Term> chunks |
@@ -148,7 +148,7 @@ One common format is seven numbers: three move the hand, three turn it and one o
 
 ## Web pretraining doubled success on new tasks
 
-RT-1 (2022) trained one <Term id="transformer">transformer</Term> on about 130,000 demonstrations of 744 tasks from 13 robots. It succeeded on 97% of seen instructions and 76% of unseen ones <Cite id="rt1-2022" />.
+RT-1 (2022) trained one transformer on about 130,000 demonstrations of 744 tasks from 13 robots. It succeeded on 97% of seen instructions and 76% of unseen ones <Cite id="rt1-2022" />.
 
 RT-2 (2023) <Term id="fine-tuning">fine-tuned</Term> <Term id="vision-language-model">vision-language models</Term> of up to 55 billion parameters to write actions as text. Across about 6,000 physical trials it matched RT-1 on seen tasks and roughly doubled success on new ones <Cite id="rt2-2023" />.
 
@@ -169,7 +169,7 @@ It adds most for robots with little data of their own, as [Cross-Embodiment Lear
 
 ## How fast is a VLA?
 
-About four to six moves a second if it writes them word by word, as the original OpenVLA does: 4.2 on an A100 <Cite id="openvla-oft-2025" /> and about six on an RTX 4090 <Cite id="openvla-2024" />. OpenVLA-OFT predicts a <Term id="action-chunking">chunk</Term> of continuous moves at once and reached 109.7 on the A100. Success on simulated LIBERO <Cite id="libero-2023" /> rose from 76.5% to 95.3%, or 97.1% at 71.4 moves a second with a wrist camera and joint readings <Cite id="openvla-oft-2025" />.
+About four to six moves a second if it writes them word by word, as the original OpenVLA does: 4.2 on an A100 <Cite id="openvla-oft-2025" /> and about six on an RTX 4090 <Cite id="openvla-2024" />. OpenVLA-OFT predicts a chunk of continuous moves at once and reached 109.7 on the A100. Success on simulated LIBERO <Cite id="libero-2023" /> rose from 76.5% to 95.3%, or 97.1% at 71.4 moves a second with a wrist camera and joint readings <Cite id="openvla-oft-2025" />.
 
 A robot need not move at the speed its model computes. [π0](/manipulation/pi-line/) sends 20 commands a second to UR5e and Franka arms and up to 50 to others <Cite id="pi0-2024" /> <Cite id="openpi-norm-stats-2026" />. Slow word-by-word output is one reason to give a policy a separate action predictor <Cite id="knowledge-insulation-2025" />.
 
