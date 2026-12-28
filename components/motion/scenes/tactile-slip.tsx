@@ -13,12 +13,14 @@ import {
   BALANCE_GRIP_N,
   BALANCED_SECONDS,
   BRAKING_SECONDS,
+  CONTACT,
   EXTRA_LOAD_N,
   FINGER_PARTS,
   GLASS_MOUTH,
   GLASS_OUTLINE,
   GLASS_PATHS,
   GLASS_SEAMS,
+  GLASS_START,
   GRIP_BEZEL,
   GRIP_DIAL_MATRIX,
   GRIP_DIAL_R,
@@ -28,12 +30,11 @@ import {
   PARTS,
   RESPONSE_SECONDS,
   SIGHT,
+  SLIDE_MARK,
+  SLIDE_MM,
   SLIP_DIAL_MATRIX,
   SLIP_DIAL_R,
   SLIP_FACE,
-  TAXELS,
-  TAXEL_FRAME,
-  TAXEL_MATRIX,
   VIEW_BOX,
   fingerShift,
   glassMotion,
@@ -63,9 +64,12 @@ import type { SolidPaths } from '@/components/iso/iso-kit';
  * a column and holds a glass tumbler between two fingertip pads; a camera
  * on a post looks along the line the fingers close on, so it sees only the
  * back of the near finger; a dial indicator rests its plunger on the rim
- * and reads the slide; each pad carries a grid of touch cells. The glass is
- * the held-object mark and the two grids are the touch marks, in their
- * reviewed roles; the part to watch in each beat is the one lit part.
+ * and reads the slide; each pad carries touch cells on the face that presses
+ * on the glass. The glass and the near pad are drawn clear, so both faces
+ * show. The glass is the held-object mark and the two sets of cells are the
+ * touch marks, in their reviewed roles; the part to watch in each beat is the
+ * one lit part. Once the glass moves, a dashed outline stays where it started,
+ * and once it stops, an arrow gives the distance to scale.
  */
 export const TACTILE_SLIP_SCENE: SceneDefinition = {
   id: 'tactile-slip',
@@ -99,7 +103,7 @@ export const TACTILE_SLIP_SCENE: SceneDefinition = {
 
 /** The method note: what the scene is and what it does not claim. */
 export const TACTILE_SLIP_METHOD_NOTE =
-  `The schematic uses a 300 g glass and a friction coefficient of 0.4 at each pad for both sliding and holding. A steady ${EXTRA_LOAD_N} N pull adds to the weight. The controller waits ${RESPONSE_SECONDS * 1000} ms before balancing the load, then another ${BALANCED_SECONDS * 1000} ms before braking. These chosen delays set the stopping distance. Playback slows each step. Once the glass rests, friction supports just the downward load.`;
+  `The schematic uses a 300 g glass and a friction coefficient of 0.4 at each pad for both sliding and holding. A steady ${EXTRA_LOAD_N} N pull adds to the weight. The controller waits ${RESPONSE_SECONDS * 1000} ms before balancing the load, then another ${BALANCED_SECONDS * 1000} ms before braking. These chosen delays set the stopping distance. Playback slows each step. Once the glass rests, friction supports just the downward load. The sensors sit on the faces that press on the glass, so the glass and the near pad are drawn see-through.`;
 
 const SPANS = beatSpans(TACTILE_SLIP_SCENE.beats);
 const progress = (t: number, index: number) =>
@@ -134,8 +138,11 @@ const litIn = (part: 'sight' | 'needle' | 'pads', t: number) => {
 
 const squeezeAt = (t: number) => squeezeFor(tactileSlipFrame(t).grip);
 
-/** A solid whose shape changes with scene time (a pad pressed in), drawn like the kit's Solid. */
-function LiveSolid({ build, edgeTone }: { build: (t: number) => SolidPaths; edgeTone: (t: number) => string }) {
+/** How much of what lies behind them the glass and the near pad cover. */
+const CLEAR = 0.35;
+
+/** A solid whose shape changes with scene time (a pad pressed in), drawn like the kit's Solid. A clear one shows what is behind it. */
+function LiveSolid({ build, edgeTone, clear = false }: { build: (t: number) => SolidPaths; edgeTone: (t: number) => string; clear?: boolean }) {
   // The seven paths read one build per moment, so the shape is computed once a frame.
   const cache = useRef<{ t: number; paths: SolidPaths | null }>({ t: Number.NaN, paths: null });
   const at = (t: number): SolidPaths => {
@@ -148,11 +155,13 @@ function LiveSolid({ build, edgeTone }: { build: (t: number) => SolidPaths; edge
   };
   return (
     <g className="iso-solid">
-      <AnimatedElement as="path" className="iso-fill" bindings={{ d: (t) => at(t).fill }} />
-      {[0, 1, 2, 3].map((shade) => (
-        <AnimatedElement key={shade} as="path" className="iso-shade" data-shade={shade} bindings={{ d: (t) => at(t).shades[shade] || 'M0 0' }} />
-      ))}
-      <AnimatedElement as="path" className="iso-top" bindings={{ d: (t) => at(t).top }} />
+      <g opacity={clear ? CLEAR : undefined}>
+        <AnimatedElement as="path" className="iso-fill" bindings={{ d: (t) => at(t).fill }} />
+        {[0, 1, 2, 3].map((shade) => (
+          <AnimatedElement key={shade} as="path" className="iso-shade" data-shade={shade} bindings={{ d: (t) => at(t).shades[shade] || 'M0 0' }} />
+        ))}
+        <AnimatedElement as="path" className="iso-top" bindings={{ d: (t) => at(t).top }} />
+      </g>
       <AnimatedElement as="path" className="iso-line iso-crease" data-tone="faint" bindings={{ d: (t) => at(t).crease || 'M0 0' }} />
       <AnimatedElement as="path" className="iso-line iso-bevel" data-tone="faint" bindings={{ d: (t) => at(t).bevel || 'M0 0' }} />
       <AnimatedElement as="path" className="iso-line iso-edge" bindings={{ d: (t) => at(t).outline, 'data-tone': edgeTone }} />
@@ -225,7 +234,14 @@ function SlotView({ slot }: { slot: Slot }): ReactNode {
       const side = slot === 'pad-far' ? -1 : 1;
       return (
         <g data-scene-part={`${side < 0 ? 'far' : 'near'}-pad`}>
-          <LiveSolid build={(t) => padAt(side, squeezeAt(t))} edgeTone={(t) => litIn('pads', t)} />
+          {side > 0 ? (
+            // The near pad's pressing face is on its hidden side and shows through the pad.
+            <>
+              <PartView part={{ kind: 'face', d: CONTACT.near.face, fill: 0 }} />
+              <Line d={CONTACT.near.face} />
+            </>
+          ) : null}
+          <LiveSolid build={(t) => padAt(side, squeezeAt(t))} edgeTone={(t) => litIn('pads', t)} clear={side > 0} />
         </g>
       );
     }
@@ -233,26 +249,31 @@ function SlotView({ slot }: { slot: Slot }): ReactNode {
     case 'taxels-near': {
       const far = slot === 'taxels-far';
       return (
-        <g transform={far ? TAXEL_MATRIX.far : TAXEL_MATRIX.near}>
-          <Line d={TAXEL_FRAME} tone="faint" />
-          <AnimatedElement
-            as="path"
-            data-scene-mark={far ? 'left-touch' : 'right-touch'}
-            data-legend-series="contact-signal"
-            d={TAXELS}
-            fill="var(--role-measurement-stage)"
-            bindings={{ opacity: touchOpacity }}
-          />
-        </g>
+        <AnimatedElement
+          as="path"
+          data-scene-mark={far ? 'left-touch' : 'right-touch'}
+          data-legend-series="contact-signal"
+          d={(far ? CONTACT.far : CONTACT.near).dots}
+          fill="var(--role-measurement-stage)"
+          bindings={{ opacity: touchOpacity }}
+        />
       );
     }
+    case 'glass-start':
+      return (
+        <AnimatedGroup data-scene-part="glass-start" data-legend-series="held-object-start" bindings={{ opacity: (t) => (t <= SPANS[0].end ? 0 : 1) }}>
+          <Line d={GLASS_START} dashed />
+        </AnimatedGroup>
+      );
     case 'glass':
       return (
         <AnimatedGroup data-scene-part="glass" bindings={{ transform: (t) => glassShift(tactileSlipFrame(t).slipMm) }}>
-          <Solid paths={GLASS_PATHS} tone="hi" inner={<Line d={GLASS_SEAMS.foot + GLASS_SEAMS.glint} tone="faint" />} />
-          <path className="iso-fill" d={GLASS_MOUTH} />
-          <path className="iso-shade" data-shade={1} d={GLASS_MOUTH} />
-          <Line d={GLASS_MOUTH} tone="lo" />
+          <g opacity={CLEAR}>
+            <path className="iso-fill" d={GLASS_PATHS.fill} />
+            {GLASS_PATHS.shades.map((d, shade) => (d ? <path key={shade} className="iso-shade" data-shade={shade} d={d} /> : null))}
+          </g>
+          <Line d={GLASS_PATHS.crease + GLASS_SEAMS.foot + GLASS_SEAMS.glint} tone="faint" />
+          <Line d={GLASS_MOUTH} />
           <path
             data-scene-mark="held-object"
             data-legend-series="held-object"
@@ -262,6 +283,18 @@ function SlotView({ slot }: { slot: Slot }): ReactNode {
             strokeWidth={0.9}
             strokeLinejoin="round"
           />
+        </AnimatedGroup>
+      );
+    case 'slide':
+      return (
+        // It comes in once the glass has stopped, in the second half of the last beat.
+        <AnimatedGroup data-scene-part="slide" bindings={{ opacity: (t) => clamp01(4 * progress(t, 3) - 2) }}>
+          <Line d={SLIDE_MARK.start} dashed />
+          <Line d={SLIDE_MARK.end} tone="hi" />
+          <path d={SLIDE_MARK.arrow} fill="var(--role-state-stage)" />
+          <text x={SLIDE_MARK.label[0]} y={SLIDE_MARK.label[1]} dominantBaseline="central" fill="var(--motion-stage-label)">
+            {`${SLIDE_MM.toFixed(1)} mm`}
+          </text>
         </AnimatedGroup>
       );
     case 'plunger':
@@ -337,6 +370,8 @@ export function TactileSlip({ className }: { className?: string }) {
       legend={<>
         <LegendItem series="held-object" swatch={<span aria-hidden className="inline-block h-2.5 w-3 border"
           style={{ borderColor: 'var(--role-state-graphic)' }} />}>glass</LegendItem>
+        <LegendItem series="held-object-start" swatch={<span aria-hidden className="inline-block h-2.5 w-3 border border-dashed"
+          style={{ borderColor: 'var(--role-reference-graphic)' }} />}>glass at the start</LegendItem>
         <LegendItem series="contact-action" swatch={<span aria-hidden className="inline-block h-3 w-0.5"
           style={{ backgroundColor: 'var(--role-action-graphic)' }} />}>gripper fingers</LegendItem>
         <LegendItem series="contact-signal" swatch={<span aria-hidden className="inline-block size-1.5 rounded-full"
