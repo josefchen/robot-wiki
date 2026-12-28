@@ -5,7 +5,7 @@ domain: manipulation
 slug: vla-models
 order: 4
 status: published
-lastReviewed: "2026-12-27"
+lastReviewed: "2026-12-28"
 citations:
   - rt1-2022
   - rt2-2023
@@ -136,6 +136,16 @@ One common format is seven numbers: three move the hand, three turn it and one o
 
 [Diffusion Policy](/manipulation/diffusion-policy/), a [behavior cloning](/manipulation/bc-foundations/) method, skips the words and generates continuous commands by removing noise <Cite id="diffusion-policy-2023" />.
 
+| Model | Built on | Action output |
+| --- | --- | --- |
+| RT-1 (2022) | EfficientNet <Cite id="efficientnet-2019" />, FiLM <Cite id="film-2018" />, TokenLearner <Cite id="tokenlearner-2021" />; 35M parameters <Cite id="rt1-2022" /> | 11 tokens per move, 3 moves a second |
+| RT-2 (2023) | PaLI-X or PaLM-E <Cite id="palm-e-2023" />, up to 55B <Cite id="rt2-2023" /> | Seven movement values and a stop flag |
+| Octo (2024) | Transformer, 27M or 93M <Cite id="octo-2024" /> | Diffusion-head chunks |
+| OpenVLA (2024) | Prismatic <Cite id="prismatic-vlm-2024" />: Llama 2 7B <Cite id="llama-2-2023" />, DINOv2 <Cite id="dinov2-2023" />, SigLIP <Cite id="siglip-2023" /> <Cite id="openvla-2024" /> | 7 tokens per move |
+| CogACT (2024) | Vision-language model plus a diffusion model <Cite id="cogact-2024" /> | Chunks of continuous moves |
+| π0 (2024) | PaliGemma 3B, 300M action expert <Cite id="pi0-2024" /> | <Term id="flow-matching">Flow-matching</Term> chunks |
+| OpenVLA-OFT (2025) | OpenVLA <Cite id="openvla-oft-2025" /> | Continuous chunks, 25 moves a second on two-armed ALOHA |
+
 ## Web pretraining doubled success on new tasks
 
 RT-1 (2022) trained one <Term id="transformer">transformer</Term> on about 130,000 demonstrations of 744 tasks from 13 robots. It succeeded on 97% of seen instructions and 76% of unseen ones <Cite id="rt1-2022" />.
@@ -163,23 +173,13 @@ About four to six moves a second if it writes them word by word, as the original
 
 A robot need not move at the speed its model computes. [π0](/manipulation/pi-line/) sends 20 commands a second to UR5e and Franka arms and up to 50 to others <Cite id="pi0-2024" /> <Cite id="openpi-norm-stats-2026" />. Slow word-by-word output is one reason to give a policy a separate action predictor <Cite id="knowledge-insulation-2025" />.
 
-| Model | Built on | Action output |
-| --- | --- | --- |
-| RT-1 (2022) | EfficientNet <Cite id="efficientnet-2019" />, FiLM <Cite id="film-2018" />, TokenLearner <Cite id="tokenlearner-2021" />; 35M parameters <Cite id="rt1-2022" /> | 11 tokens per move, 3 moves a second |
-| RT-2 (2023) | PaLI-X or PaLM-E <Cite id="palm-e-2023" />, up to 55B <Cite id="rt2-2023" /> | Seven movement values and a stop flag |
-| Octo (2024) | Transformer, 27M or 93M <Cite id="octo-2024" /> | Diffusion-head chunks |
-| OpenVLA (2024) | Prismatic <Cite id="prismatic-vlm-2024" />: Llama 2 7B <Cite id="llama-2-2023" />, DINOv2 <Cite id="dinov2-2023" />, SigLIP <Cite id="siglip-2023" /> <Cite id="openvla-2024" /> | 7 tokens per move |
-| CogACT (2024) | Vision-language model plus a diffusion model <Cite id="cogact-2024" /> | Chunks of continuous moves |
-| π0 (2024) | PaliGemma 3B, 300M action expert <Cite id="pi0-2024" /> | <Term id="flow-matching">Flow-matching</Term> chunks |
-| OpenVLA-OFT (2025) | OpenVLA <Cite id="openvla-oft-2025" /> | Continuous chunks, 25 moves a second on two-armed ALOHA |
-
 <span id="when-can-the-robot-make-its-first-move" />
 
 Other methods keep the words but write them differently.
 
 | Method | What it changes | Result |
 | --- | --- | --- |
-| VLA-0 <Cite id="vla-0-2025" /> | Writes each number as ordinary text | 94.7% on simulated LIBERO, and 12.5% above SmolVLA on an SO-100 arm, its makers report |
+| VLA-0 <Cite id="vla-0-2025" /> | Writes each number as ordinary text | 94.7% on simulated LIBERO, and 12.5 points above SmolVLA on an SO-100 arm, its makers report |
 | FAST <Cite id="pi0-fast-2025" /> | Compresses a chunk before writing it | Matched diffusion VLAs and trained up to five times faster, but [runs slower than π0](/manipulation/pi-line/#π0-fast-trains-faster-than-π0-but-runs-slower) |
 | PD-VLA <Cite id="pd-vla-2025" /> | Writes several words in parallel | From 3.60 to 4.56 moves a second on a simulated seven-joint arm |
 | ActionCodec2 <Cite id="actioncodec2-2026" /> | Releases each move once its own words are decoded | First move after 122 ms on average, against 1,023 ms for the whole chunk, in simulated LIBERO |
