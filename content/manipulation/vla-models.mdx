@@ -134,13 +134,13 @@ One common format is seven numbers: three move the hand, three turn it and one o
 
 <ActionTokenization className="my-6" />
 
-[Diffusion Policy](/manipulation/diffusion-policy/), a [behavior cloning](/manipulation/bc-foundations/) method, skips the words and generates continuous commands by removing noise <Cite id="diffusion-policy-2023" />.
+[Diffusion Policy](/manipulation/diffusion-policy/), a [behavior cloning](/manipulation/bc-foundations/) method, skips the words and generates continuous commands by removing noise <Cite id="diffusion-policy-2023" />. In the table, a <Term id="action-chunking">chunk</Term> is several moves predicted at once, and a <Term id="transformer">transformer</Term> is the kind of neural network behind language models.
 
 | Model | Built on | Action output |
 | --- | --- | --- |
 | RT-1 (2022) | EfficientNet <Cite id="efficientnet-2019" />, FiLM <Cite id="film-2018" />, TokenLearner <Cite id="tokenlearner-2021" />; 35M parameters <Cite id="rt1-2022" /> | 11 tokens per move, 3 moves a second |
 | RT-2 (2023) | PaLI-X or PaLM-E <Cite id="palm-e-2023" />, up to 55B <Cite id="rt2-2023" /> | Seven movement values and a stop flag |
-| Octo (2024) | <Term id="transformer">Transformer</Term>, 27M or 93M <Cite id="octo-2024" /> | Diffusion-head <Term id="action-chunking">chunks</Term> |
+| Octo (2024) | Transformer, 27M or 93M <Cite id="octo-2024" /> | Diffusion-head chunks |
 | OpenVLA (2024) | Prismatic <Cite id="prismatic-vlm-2024" />: Llama 2 7B <Cite id="llama-2-2023" />, DINOv2 <Cite id="dinov2-2023" />, SigLIP <Cite id="siglip-2023" /> <Cite id="openvla-2024" /> | 7 tokens per move |
 | CogACT (2024) | Vision-language model plus a diffusion model <Cite id="cogact-2024" /> | Chunks of continuous moves |
 | π0 (2024) | PaliGemma 3B, 300M action expert <Cite id="pi0-2024" /> | <Term id="flow-matching">Flow-matching</Term> chunks |
