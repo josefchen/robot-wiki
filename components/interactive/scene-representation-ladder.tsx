@@ -50,6 +50,7 @@ import {
   occupancyCells,
   representationById,
   resolutionCm,
+  surfaceRuns,
   surfaceSamples,
   type CapabilityId,
   type CapabilityState,
@@ -359,21 +360,21 @@ function SamplePanel({ spacingCm, mode }: { spacingCm: number; mode: 'points' | 
     <g>
       <SceneFrame showShadow />
       {mode === 'mesh' &&
-        (['wall', 'occluder', 'transparent'] as const).map((kind) => {
-          const run = samples.filter((s) => s.kind === kind);
-          if (run.length < 2) return null;
-          return (
-            <polyline
-              key={kind}
-              data-series={seriesOf(kind)}
-              points={run.map((s) => `${f(s.x)},${f(s.y)}`).join(' ')}
-              fill="none"
-              stroke={STATE}
-              strokeWidth={CHART_STROKE.trace}
-              strokeDasharray={isUncertain(kind) ? UNMEASURED_DASH : undefined}
-            />
-          );
-        })}
+        (['wall', 'occluder', 'transparent'] as const).flatMap((kind) =>
+          surfaceRuns(kind, spacingCm).map((run) =>
+            run.length < 2 ? null : (
+              <polyline
+                key={`${kind}-${f(run[0]!.x)}`}
+                data-series={seriesOf(kind)}
+                points={run.map((s) => `${f(s.x)},${f(s.y)}`).join(' ')}
+                fill="none"
+                stroke={STATE}
+                strokeWidth={CHART_STROKE.trace}
+                strokeDasharray={isUncertain(kind) ? UNMEASURED_DASH : undefined}
+              />
+            ),
+          ),
+        )}
       {mode === 'band' &&
         samples.map((sample, i) => (
           <rect

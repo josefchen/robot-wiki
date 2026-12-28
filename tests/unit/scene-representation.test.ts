@@ -24,6 +24,7 @@ import {
   rayDirection,
   representationById,
   resolutionCm,
+  surfaceRuns,
   surfaceSamples,
   type CapabilityId,
   type RepresentationId,
@@ -225,6 +226,20 @@ describe('the synthetic scene', () => {
     expect(fine.length).toBeGreaterThan(coarse.length);
     expect(fine.some((c) => c.state === 'unknown')).toBe(true);
     expect(coarse.some((c) => c.state === 'unknown')).toBe(true);
+  });
+
+  it('leaves the hole behind the box open in the mesh', () => {
+    const wallY = BACK_WALL.y + BACK_WALL.height;
+    for (const cm of RESOLUTION_CM) {
+      const runs = surfaceRuns('wall', cm);
+      expect(runs.length, `${cm} cm`).toBeGreaterThan(1);
+      for (const run of runs) {
+        for (let i = 1; i < run.length; i += 1) {
+          const middle = { x: (run[i - 1]!.x + run[i]!.x) / 2, y: wallY };
+          expect(pointInPolygon(middle, occlusionShadow()), `${cm} cm at x ${middle.x}`).toBe(false);
+        }
+      }
+    }
   });
 
   it('marks the transparent object at the wrong depth, not at its surface', () => {
