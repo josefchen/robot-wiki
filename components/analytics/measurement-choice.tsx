@@ -1,7 +1,6 @@
 'use client';
 
 import { useEffect, useRef, useSyncExternalStore } from 'react';
-import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useHydrated } from '@/components/ui/use-hydrated';
 import {
@@ -46,30 +45,21 @@ function choose(value: SavedPreference) {
   window.dispatchEvent(new Event(changed));
 }
 
-/** The banner and the permanent controls on /privacy/ share one preference. */
-export function MeasurementChoice({ settings = false, both = false }: { settings?: boolean; both?: boolean }) {
+/** The controls on /privacy/. No other page asks; measurement stays off until a reader allows it here. */
+export function MeasurementChoice({ both = false }: { both?: boolean }) {
   const hydrated = useHydrated();
   const preference = usePreference(both);
   const providers = both ? 'Google Analytics and PostHog' : 'Google Analytics';
-  const path = usePathname();
-  if (!hydrated || (!settings && (preference || path?.replace(/\/$/, '') === '/privacy'))) return null;
+  if (!hydrated) return null;
   return (
     <aside aria-label={providers + ' choices'} data-pagefind-ignore
-      className={settings ? 'mt-6 bg-[var(--paper-deep)] p-6 print:hidden' : 'bg-[var(--paper-deep)] px-6 py-3 print:hidden'}>
+      className="mt-6 bg-[var(--paper-deep)] p-6 print:hidden">
       <div className="mx-auto flex max-w-[960px] flex-wrap items-center justify-between gap-x-6 gap-y-2 font-sans text-base leading-normal text-text">
-        {settings ? (
-          <p role="status">{providers} {both ? 'are' : 'is'} {preference === 'allow' ? 'on' : 'off'} in this browser.</p>
-        ) : (
-          <p className="max-w-[60ch]">{both
-            ? 'Allow Google Analytics cookies and PostHog to measure which lessons readers use and how they found them?'
-            : 'Allow Google Analytics cookies to see which lessons readers use and how they found them?'}{' '}
-            <Link href="/privacy/" className="ink-link">Privacy</Link>
-          </p>
-        )}
+        <p role="status">{providers} {both ? 'are' : 'is'} {preference === 'allow' ? 'on' : 'off'} in this browser.</p>
         <div className="flex flex-wrap items-center gap-3">
           {(['decline', 'allow'] as const).map(value => (
             <button key={value} type="button" data-brand-control-id="control:secondary-action"
-              aria-pressed={settings ? preference === value : undefined}
+              aria-pressed={preference === value}
               className="min-h-11 cursor-pointer bg-paper px-4 text-text hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 aria-pressed:font-semibold aria-pressed:underline"
               onClick={() => choose(both && value === 'allow' ? 'allow-both' : value)}>
               {value === 'allow' ? 'Allow' : 'Decline'}
