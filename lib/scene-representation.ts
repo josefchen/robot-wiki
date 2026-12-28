@@ -604,6 +604,22 @@ export function surfaceSamples(spacingCm: number): SurfaceSample[] {
 }
 
 /**
+ * The samples of one surface, split wherever the sensor lost sight of it,
+ * so a mesh through them keeps the hole behind the box.
+ */
+export function surfaceRuns(kind: SurfaceKind, spacingCm: number): SurfaceSample[][] {
+  const runs: SurfaceSample[][] = [];
+  for (const sample of surfaceSamples(spacingCm)) {
+    if (sample.kind !== kind) continue;
+    const run = runs.at(-1);
+    const last = run?.at(-1);
+    if (run && last && Math.hypot(sample.x - last.x, sample.y - last.y) < spacingCm * 1.5) run.push(sample);
+    else runs.push([sample]);
+  }
+  return runs;
+}
+
+/**
  * Where a Gaussian splat renders geometry it never measured: samples
  * scattered through the occlusion shadow.
  *
