@@ -11,6 +11,7 @@ import sitemap from '@/app/sitemap';
 import { INVESTORS_SHOWN } from '@/components/investors/investors-list';
 import { PHONE_ROWS } from '@/components/ui/phone-rows';
 import { ROUNDS_AS_OF } from '@/data/rounds';
+import { isoCountry } from '@/lib/country-name';
 import { formatLongDate } from '@/lib/dates';
 import { INVESTORS_CSV_COLUMNS, INVESTORS_CSV_PATH } from '@/lib/investors-export';
 import {
@@ -22,6 +23,7 @@ import {
   ledRounds,
   monthText,
 } from '@/lib/investors-page';
+import { SOLE_INVESTOR_RULE } from '@/lib/rounds';
 import { CONTENT_LICENSE_URL } from '@/lib/seo';
 import { SITE_URL } from '@/lib/site';
 import { MARKET_SECTION } from '@/lib/site-sections';
@@ -47,8 +49,14 @@ describe('/market-map/investors/', () => {
     expect(container.querySelector('[data-page-lead]')).toHaveTextContent(
       `${investorsPageLead(list, rounds)}, as of ${formatLongDate(ROUNDS_AS_OF)}.`,
     );
-    expect(container.querySelector('[data-coverage]')).toHaveTextContent(coverageSentence());
-    const section = screen.getByRole('navigation', { name: MARKET_SECTION.label });
+    const coverage = container.querySelector<HTMLElement>('[data-coverage]')!;
+    expect(coverage).toHaveTextContent(coverageSentence());
+    // Europe has its own table on another page, and the link lands on it.
+    expect(coverage).toHaveTextContent('For Europe alone, see the UK and Europe rounds.');
+    const { pathname, hash } = new URL(within(coverage).getByRole('link', { name: 'UK and Europe rounds' }).getAttribute('href')!, SITE_URL);
+    expect(pathname.replace(/\/?$/, '/')).toBe('/market-map/rounds/');
+    expect(render(<RecentRoundsPage />).container.querySelector(hash)).not.toBeNull();
+    const section = within(container).getByRole('navigation', { name: MARKET_SECTION.label });
     expect(section.querySelector('[aria-current="page"]')).toHaveTextContent('Investors');
     expect(within(section).getAllByRole('link').map(route)).toEqual(
       MARKET_SECTION.pages.map((page) => page.route).filter((path) => path !== INVESTORS_PAGE_PATH),
@@ -75,7 +83,20 @@ describe('/market-map/investors/', () => {
     });
     // What is missing says of what, once the column heads are gone.
     const line = container.querySelector('[data-led-round="company-astribot"]')!;
-    expect(line).toHaveTextContent('type not disclosed, amount not disclosed, Oct 2026, Humanoids');
+    expect(line).toHaveTextContent('type not disclosed, CNY 1B, Oct 2026, Humanoids');
+    expect(container.querySelector('[data-led-round="company-righthand-robotics"]')).toHaveTextContent('amount not disclosed');
+  });
+
+  it('says how to reach a source above the table, and who counts as a lead in its note', () => {
+    const { container } = render(<InvestorsPage />);
+    const table = container.querySelector('table')!;
+    const how = container.querySelector('[data-how-to]')!;
+    expect(how).toHaveTextContent('Open a company for its source and any caveat.');
+    expect(how.compareDocumentPosition(table) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(table.caption).toHaveTextContent(`The Rounds column counts closed rounds led or co-led. ${SOLE_INVESTOR_RULE}`);
+    expect(table.caption).toHaveTextContent('A round marked announced has not closed and is not counted.');
+    // The note shows under the rows and comes before them in the DOM: a link in it would take Tab first.
+    expect(table.caption!.querySelector('a, button')).toBeNull();
   });
 
   it('links every round to a row or card that is really there', () => {
@@ -132,6 +153,10 @@ describe('the investors filter', () => {
     expect(window.location.search).toBe('?q=B+Capital');
     type('apptronik');
     expect(names(container).sort()).toEqual(['B Capital', 'Google']);
+    // Another name of a company finds its investors, and is not printed.
+    type('ambidextrous');
+    expect(names(container)).toEqual(['Tiger Global', 'Bow Capital']);
+    expect(container.textContent).not.toMatch(/ambidextrous/i);
     fireEvent.click(screen.getByRole('button', { name: 'Clear the filter' }));
     expect(names(container)).toHaveLength(list.length);
     expect(search()).toHaveValue('');
@@ -145,9 +170,12 @@ describe('the investors filter', () => {
     fireEvent.change(sector, { target: { value: 'lab-automation' } });
     const expected = list.filter((row) => row.rounds.some((round) => round.sector === 'lab-automation'));
     expect(names(container)).toEqual(expected.map((row) => row.name));
-    expect(status()).toBe(`${expected.length} of ${list.length} investors`);
+    // The rows keep the investor's other rounds, and its count covers them all.
+    expect(expected.some((row) => row.rounds.some((round) => round.sector !== 'lab-automation'))).toBe(true);
+    expect(status()).toBe(`${expected.length} of ${list.length} investors, with their rounds in every sector`);
     type('lightspeed');
     expect(names(container)).toEqual(['Lightspeed Venture Partners']);
+    expect(status()).toBe(`1 of ${list.length} investors, with their rounds in every sector`);
   });
 
   it('says what found nothing and offers the way back', () => {
@@ -193,11 +221,22 @@ describe('the investors download', () => {
         record: SITE_URL + round.href,
         permalink: `${SITE_URL}${INVESTORS_PAGE_PATH}#${investor.id}`,
       });
-      if ('row' in round.record) expect(row.source_url).toBe(round.record.row.sourceUrl);
-      else {
-        const { latestRound, stated } = round.record.company;
-        expect(row.source_url).toBe(latestRound!.sourceUrl ?? stated?.['round.amountUsd']?.sourceUrl ?? 'see company_sources');
+      if ('row' in round.record) {
+        expect(row).toMatchObject({ country: round.record.row.country, source_url: round.record.row.sourceUrl });
+      } else {
+        const { hq, latestRound, stated } = round.record.company;
+        const figure = stated?.['round.amountUsd'];
+        expect(row.country).toBe(isoCountry(hq.country));
+        expect(row.source_url).toBe(latestRound!.sourceUrl ?? figure?.sourceUrl);
+        // A figure with a hedge, or in another currency, is a number here too.
+        const amount = latestRound!.amountUsd ?? figure?.amount;
+        expect(row.amount, round.key).toBe(amount === undefined ? 'not disclosed' : String(amount));
+        expect(row.currency, round.key).toBe(amount === undefined ? 'not disclosed' : (latestRound!.amountUsd === null ? figure!.currency : 'USD'));
+        expect(row.amount === 'not disclosed', round.key).toBe(row.amount_as_announced === 'not disclosed');
       }
+      expect(row.source_url, round.key).toMatch(/^https?:\/\//);
+      expect(row.country, round.key).toMatch(/^(?:[A-Z]{2}|not disclosed)$/);
+      expect(row.country, round.key).not.toBe('UK');
       for (const url of row.company_sources.split('; ')) expect(url, round.key).toMatch(/^https:\/\//);
       for (const column of INVESTORS_CSV_COLUMNS) {
         if (column !== 'note' && column !== 'borderline_reason') expect(row[column], `${round.key} ${column}`).not.toBe('');
@@ -207,6 +246,8 @@ describe('the investors download', () => {
     const khosla = rows.filter((row) => row.investor === 'Khosla Ventures');
     expect(khosla.filter((row) => row.status === 'closed')).toHaveLength(Number(khosla[0].closed_rounds_led));
     expect(rows.find((row) => row.company === 'SE3')).toMatchObject({ amount: '27040000', currency: 'EUR' });
+    expect(rows.find((row) => row.company === 'Astribot')).toMatchObject({ amount: '1000000000', currency: 'CNY', country: 'CN' });
+    expect(rows.find((row) => row.company === 'Mujin')).toMatchObject({ amount: '233000000', currency: 'USD', amount_as_announced: '$233M with debt', country: 'JP' });
     expect(rows.find((row) => row.company === 'Dream Labs' && row.investor === 'B Capital')).toMatchObject({ co_leads: 'Kindred Ventures' });
   });
 
@@ -241,6 +282,8 @@ describe('links to the investors page', () => {
     const { container } = render(<RecentRoundsPage />);
     const section = container.querySelector<HTMLElement>('#investors')!;
     expect(route(within(section).getByRole('link', { name: `All ${list.length} recorded lead investors` }))).toBe(INVESTORS_PAGE_PATH);
+    // Both pages count a lead by one rule, and both say it.
+    expect(section).toHaveTextContent(SOLE_INVESTOR_RULE);
     const rows = [...section.querySelectorAll('[data-investor-row]')];
     expect(rows.length).toBeGreaterThan(5);
     for (const row of rows) {

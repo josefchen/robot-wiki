@@ -1,5 +1,6 @@
 import type { AbsentField, Company, StatedField } from '@/data/schemas/company';
 import { companyFigure } from '@/lib/company-figures';
+import { isoCountry } from '@/lib/country-name';
 import { toCsv } from '@/lib/csv';
 import { SITE_URL } from '@/lib/site';
 
@@ -39,8 +40,8 @@ export function companiesCsv(companies: readonly Company[]): string {
       company.subSegment ?? 'n/a',
       company.status === 'dead' ? 'shut down' : company.status,
       value('hq.city', company.hq.city),
-      // The map prints UK; the rounds and ISO 3166 say GB, and the two files join on this.
-      company.hq.country === 'UK' ? 'GB' : company.hq.country,
+      // As in the rounds file: the two join on this.
+      isoCountry(company.hq.country),
       value('founded', company.founded),
       value('website', company.website),
       company.description,

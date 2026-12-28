@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { breadcrumbJsonLd } from '@/components/article/breadcrumbs';
 import { PageHeader } from '@/components/data-page/page-header';
 import { InvestorsTable } from '@/components/investors/investors-table';
+import { IntentLink } from '@/components/ui/intent-link';
 import { ROUNDS_AS_OF } from '@/data/rounds';
 import { INVESTORS_CSV_COLUMNS, INVESTORS_CSV_PATH, investorsSpan } from '@/lib/investors-export';
 import {
@@ -13,6 +14,8 @@ import {
   ledRounds,
 } from '@/lib/investors-page';
 import { routeOpenGraph, routeTwitter } from '@/lib/og-cards';
+import { SOLE_INVESTOR_RULE } from '@/lib/rounds';
+import { ROUNDS_PAGE_PATH } from '@/lib/rounds-page';
 import { CONTENT_LICENSE_URL } from '@/lib/seo';
 import { routeSeoProfile } from '@/lib/seo-profiles';
 import { MARKET_SECTION } from '@/lib/site-sections';
@@ -43,7 +46,7 @@ export default function InvestorsPage() {
       path: INVESTORS_PAGE_PATH,
       csvPath: INVESTORS_CSV_PATH,
       name: 'Robotics investors and the rounds they led',
-      description: `${list.length} investors and the ${rounds.length} robotics funding rounds they led or co-led, one line per investor and round, with the source. ${coverageSentence()} Amounts are in the announced currency and are not converted. A round with status "announced" has not closed and is not in closed_rounds_led.`,
+      description: `${investorsPageLead(list, rounds)}. One line per investor and round, with its source. ${coverageSentence()} ${SOLE_INVESTOR_RULE} Amounts are in the announced currency and are not converted. A round with status "announced" has not closed and is not in closed_rounds_led.`,
       dateModified: ROUNDS_AS_OF,
       columns: INVESTORS_CSV_COLUMNS,
       temporalCoverage: investorsSpan(rounds),
@@ -62,7 +65,15 @@ export default function InvestorsPage() {
           section={{ ...MARKET_SECTION, current: INVESTORS_PAGE_PATH }}
         />
         <p data-coverage className="section-lead mt-3">
-          {coverageSentence()}
+          {coverageSentence()} For Europe alone, see the{' '}
+          <IntentLink
+            className="ink-link"
+            data-brand-control-id="control:link-focus"
+            href={`${ROUNDS_PAGE_PATH}#uk-europe`}
+          >
+            UK and Europe rounds
+          </IntentLink>
+          .
         </p>
       </div>
       <div className="mt-8">
@@ -72,7 +83,7 @@ export default function InvestorsPage() {
         <a className="ink-link" data-brand-control-id="control:link-focus" href={INVESTORS_CSV_PATH} download>
           Download the investors (CSV)
         </a>
-        , one line per investor and round, with the source. The table and the file are free to reuse under{' '}
+        , one line per investor and round, with the company&apos;s country and the source. The table and the file are free to reuse under{' '}
         <a
           className="ink-link"
           data-brand-control-id="control:link-focus"

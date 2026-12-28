@@ -50,7 +50,7 @@ const FIELD = cx(
 );
 const ACTION = cx(
   'cursor-pointer font-sans text-[14px] leading-5 text-text underline decoration-1 underline-offset-[3px] transition-colors hover:text-text-dim',
-  'inline-flex min-h-11 items-center sm:min-h-9',
+  'inline-flex min-h-11 items-center whitespace-nowrap sm:min-h-9',
   FOCUS,
 );
 
@@ -154,7 +154,9 @@ export function InvestorsList({
             data-result-count
             className={cx('font-sans text-[14px] leading-5 tabular-nums text-text-dim', FOCUS)}
           >
-            {filtered ? `${shown.length} of ${rows.length} investors` : `${rows.length} investors`}
+            {filtered
+              ? `${shown.length} of ${rows.length} investors${sectorLabel && shown.length > 0 ? ', with their rounds in every sector' : ''}`
+              : `${rows.length} investors`}
           </p>
           {filtered && shown.length > 0 ? (
             <button type="button" data-brand-control-id="control:secondary-action" onClick={clear} className={ACTION}>
@@ -165,22 +167,28 @@ export function InvestorsList({
       </fieldset>
 
       {shown.length > 0 ? (
-        <TableScroll labelledBy={captionId} className="relative">
-          <table data-row-rules="" data-phone-rows="" className="booktabs">
-            {/* Under the rows but first in the DOM: kept out of scroll anchoring, as in the rounds tables. */}
-            <caption id={captionId} data-table-note="" className="[overflow-anchor:none]">
-              {caption}
-            </caption>
-            <thead>{head}</thead>
-            <RowsFold
-              id="investors-folded"
-              noun="investors"
-              shown={INVESTORS_SHOWN}
-              columns={COLUMNS}
-              rows={shown.map((row) => row.row)}
-            />
-          </table>
-        </TableScroll>
+        <>
+          <p data-how-to className="mb-3 font-sans text-[14px] leading-6 text-text-dim">
+            Open a company for its source and any caveat.
+          </p>
+          <TableScroll labelledBy={captionId} className="relative">
+            <table data-row-rules="" data-phone-rows="" className="booktabs">
+              {/* Under the rows but first in the DOM, so it holds no link: Tab would reach it before the rows.
+                  Kept out of scroll anchoring, as in the rounds tables. */}
+              <caption id={captionId} data-table-note="" className="[overflow-anchor:none]">
+                {caption}
+              </caption>
+              <thead>{head}</thead>
+              <RowsFold
+                id="investors-folded"
+                noun="investors"
+                shown={INVESTORS_SHOWN}
+                columns={COLUMNS}
+                rows={shown.map((row) => row.row)}
+              />
+            </table>
+          </TableScroll>
+        </>
       ) : (
         <div data-state="empty" className="border-y border-border-strong py-6">
           <p className="font-sans text-base text-text">

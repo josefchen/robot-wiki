@@ -217,6 +217,14 @@ describe('investors', () => {
     expect(amount('company-saronic')).toBe('$1.75B');
     expect(amount('company-figure-ai')).toBe('over $1B');
     expect(amount('company-righthand-robotics')).toBe('not disclosed');
+    // A round that includes debt says so, from either file.
+    expect(amount('formic-2026-10')).toBe('$50M with debt');
+    expect(amount('sunrise-robotics-2026-12-01')).toBe('$40M with debt');
+    expect(amount('reliable-robotics-2026-10-20')).toBe('$115M with debt');
+    expect(amount('company-mujin')).toBe('$233M with debt');
+    for (const { key, record, amount: text } of rounds) {
+      if ('row' in record) expect(text.endsWith(' with debt'), key).toBe(record.row.includesDebt === true);
+    }
   });
 
   it('dates each round to its month', () => {
@@ -226,11 +234,15 @@ describe('investors', () => {
   });
 
   it('says how many and what the list leaves out', () => {
+    const announced = rounds.filter((round) => round.announced).length;
+    expect(announced).toBeGreaterThan(0);
+    // A round that has not closed is not among the rounds led.
     expect(investorsPageLead(list, rounds)).toBe(
-      `${list.length} investors and the ${rounds.length} robotics funding rounds they led or co-led`,
+      `${list.length} investors and the robotics funding rounds they led or co-led: ${rounds.length - announced} closed and ${announced} announced`,
     );
     expect(coverageSentence()).toContain('rounds since July 2026, UK and European rounds of 2026');
-    expect(coverageSentence()).toMatch(/not a complete record of any firm's investments\.$/);
+    expect(coverageSentence()).toContain('Firms that joined a round without leading it are left out, and so are rounds whose source names no lead.');
+    expect(coverageSentence()).toMatch(/not of everything a firm has done\.$/);
     // The first half of the claim: no other row of the rounds file is older.
     expect(ROUNDS.every((row) => row.date >= '2026-07')).toBe(true);
   });

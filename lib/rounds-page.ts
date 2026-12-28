@@ -28,6 +28,7 @@ import {
   reportedSourceCount,
   roundsInWindow,
   ROUNDS_WINDOW_DAYS,
+  SOLE_INVESTOR_RULE,
   totalRaisedUsd,
   totalsByMonth,
   ukAndEuropeRounds,
@@ -283,7 +284,7 @@ export const INVESTOR_MIN_ROUNDS = 2;
 export function investorsLead(): string {
   return (
     `Firms that led or co-led at least ${INVESTOR_MIN_ROUNDS} closed rounds in the window, counted only ` +
-    "where the round's cited source names the lead."
+    `where the round's cited source names the lead. ${SOLE_INVESTOR_RULE}`
   );
 }
 

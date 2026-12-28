@@ -7,7 +7,9 @@
  *   - a closed round on the rounds page whose lead is not in doubt;
  *   - the latest round of a market-map company, when it is an investment,
  *     has closed and is not already on the rounds page.
- * An announced round is listed and marked, and never counted.
+ * An announced row of the rounds page is listed and marked, and never counted.
+ * A market-map deal that has not closed is left out: the map does not tell a
+ * signed deal from one that was only approved.
  *
  * Server-side only. Tested in tests/unit/investors-page.test.ts.
  */
@@ -150,7 +152,7 @@ export interface LedRound {
   announced: boolean;
   /** "Series A", or "not disclosed". */
   type: string;
-  /** As announced, with the source's hedge: "EUR 27M", "over $27M"; or "not disclosed". */
+  /** As announced, with the source's hedge and its debt: "EUR 27M", "over $27M", "$50M with debt"; or "not disclosed". */
   amount: string;
   /** As recorded, to the day or the month. */
   date: Pick<FundingEvent, 'date' | 'datePrecision'> | null;
@@ -170,7 +172,7 @@ function fromRow(row: FundingEvent): LedRound {
     href: `${ROUNDS_PAGE_PATH}#${roundAnchor(row.key)}`,
     announced: row.status === 'announced',
     type: row.round,
-    amount: amountText(row).own,
+    amount: `${amountText(row).own}${row.includesDebt ? ' with debt' : ''}`,
     date: { date: row.date, datePrecision: row.datePrecision },
     sector: row.sector,
     leads: leadsOf(row.leadInvestors),
@@ -269,7 +271,8 @@ export function sectorOptions(rounds: readonly LedRound[] = ledRounds()): { valu
 
 /** The lead, without its closing stop: the page header ends it on the date. */
 export function investorsPageLead(list: readonly Investor[], rounds: readonly LedRound[]): string {
-  return `${list.length} investors and the ${rounds.length} robotics funding rounds they led or co-led`;
+  const announced = rounds.filter((round) => round.announced).length;
+  return `${list.length} investors and the robotics funding rounds they led or co-led: ${rounds.length - announced} closed and ${announced} announced`;
 }
 
 /** What the list covers and what it does not. */
@@ -278,7 +281,8 @@ export function coverageSentence(): string {
   return (
     `These are the lead investors that cited sources name in this site's records: rounds since ${monthYear(since)}, ` +
     `UK and European rounds of ${ROUNDS_AS_OF.slice(0, 4)}, and the latest round of each company on the market map. ` +
-    "It is not a complete record of any firm's investments."
+    'Firms that joined a round without leading it are left out, and so are rounds whose source names no lead. ' +
+    'The count is of these records, not of everything a firm has done.'
   );
 }
 
