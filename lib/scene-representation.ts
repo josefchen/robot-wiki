@@ -133,7 +133,7 @@ export const REPRESENTATIONS: readonly Representation[] = [
       },
       'contact-normal': {
         state: 'partial',
-        note: 'a normal has to be fitted from a local neighbourhood, and the fit is noisy on thin geometry',
+        note: 'a normal has to be fitted from a local neighborhood, and the fit is noisy on thin geometry',
       },
       'novel-view': {
         state: 'no',
@@ -568,13 +568,13 @@ export function surfaceSamples(spacingCm: number): SurfaceSample[] {
     out.push({ x, y: wallY, kind: 'wall' });
   }
 
-  // The faces of the box that the sensor sees, corner to corner, at about the asked spacing.
+  // The faces of the box that the sensor sees, corner to corner, no further apart than the asked spacing.
   const seen = seenBoxOutline();
   out.push({ ...seen[0]!, kind: 'occluder' });
   for (let i = 1; i < seen.length; i += 1) {
     const from = seen[i - 1]!;
     const to = seen[i]!;
-    const steps = Math.max(1, Math.round(Math.hypot(to.x - from.x, to.y - from.y) / spacingCm));
+    const steps = Math.ceil(Math.hypot(to.x - from.x, to.y - from.y) / spacingCm);
     for (let step = 1; step <= steps; step += 1) {
       const share = step / steps;
       out.push({ x: from.x + (to.x - from.x) * share, y: from.y + (to.y - from.y) * share, kind: 'occluder' });

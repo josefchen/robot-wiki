@@ -290,6 +290,9 @@ describe('the synthetic scene', () => {
     expect(run!.some((s) => s.x === right && s.y === front)).toBe(true);
     expect(run!.at(-1)).toMatchObject({ x: right, y: OCCLUDER.y });
     for (const s of run!) expect(s.y === front || s.x === right, `${s.x},${s.y}`).toBe(true);
+    for (let i = 1; i < run!.length; i += 1) {
+      expect(Math.hypot(run![i]!.x - run![i - 1]!.x, run![i]!.y - run![i - 1]!.y)).toBeLessThanOrEqual(cm + 1e-9);
+    }
   });
 
   it('puts the transparent samples behind the real surface', () => {
