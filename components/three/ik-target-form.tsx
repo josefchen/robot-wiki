@@ -28,7 +28,7 @@ function formatCm(metres: number): string {
 }
 
 /**
- * The keyboard path to a reach: three boxes for the target in centimetres
+ * The keyboard path to a reach: three boxes for the target in centimeters
  * from the base (forward, left, up), the same frame the hand readout uses,
  * and a Reach button. It runs the same solve as a click on the floor.
  */

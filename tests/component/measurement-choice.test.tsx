@@ -49,10 +49,10 @@ describe('reader measurement', () => {
     expect(readFileSync('app/layout.tsx', 'utf8')).toContain('<ReaderMeasurement');
     const asks = ['app', 'components', 'content'].flatMap((dir) =>
       readdirSync(dir, { recursive: true, encoding: 'utf8' })
-        .filter((file) => /\.(tsx|mdx)$/.test(file))
+        .filter((file) => /\.(tsx?|mdx)$/.test(file))
         .map((file) => `${dir}/${file}`)
-        .filter((file) => readFileSync(file, 'utf8').includes('<MeasurementChoice')));
-    expect(asks).toEqual(['app/privacy/page.tsx']);
+        .filter((file) => readFileSync(file, 'utf8').includes('MeasurementChoice')));
+    expect(asks).toEqual(['app/privacy/page.tsx', 'components/analytics/measurement-choice.tsx']);
   });
 
   it('loads only on consent, counts a figure once, and stops on withdrawal', async () => {
