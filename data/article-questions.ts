@@ -176,7 +176,7 @@ const questions: readonly ArticleQuestion[] = [
       && /\b(?:hand|tip|end[ -]effector)\b/.test(query)
       && /\b(?:where|position|coordinates)\b/.test(query)
       && !/\b(?:inverse|ik|torque|jacobian|velocity|dynamics)\b/.test(query),
-    answerExcerpt: 'Measure the shoulder angle from the right. Add the elbow turn to get the second link’s direction. With lengths 1 and 1.30 and turns of 90° and −90°, the hand ends up 1.30 units right and 1 unit ahead of the shoulder.',
+    answerExcerpt: 'Measure the shoulder angle from the right. Add the elbow turn to get the second link’s direction. With lengths 1 and 1.30 and turns of 40° and 30°, the hand ends up 1.21 units right and 1.86 ahead of the shoulder.',
     citations: ['hauser-planar-kinematics'],
     source: { label: 'Two-link equation in Robotic Systems', url: 'https://motion.cs.illinois.edu/RoboticSystems/Kinematics.html#Canonical-examples' },
   },

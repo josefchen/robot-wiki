@@ -972,7 +972,7 @@ describe('reader questions in prose search', () => {
     for (const q of ['forward kinematics example', 'Where is the tip of a 2-link arm given the joint angles?']) {
       expect((await ask(q))[0]).toMatchObject({
         url: '/classical/kinematics/#how-do-you-calculate-the-hand-position',
-        excerpt: expect.stringContaining('1.30 units right'),
+        excerpt: expect.stringContaining('1.21 units right'),
         source: { url: 'https://motion.cs.illinois.edu/RoboticSystems/Kinematics.html#Canonical-examples' },
       });
     }
