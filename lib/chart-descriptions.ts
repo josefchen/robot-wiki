@@ -46,6 +46,7 @@ import { GROWTH_DESCRIPTION } from './robotics-growth-2026.ts';
 import { ASTRA_TASKS_DESCRIPTION } from './astra-dexterous-tasks.ts';
 import { COSMOS_TRAINING_GAINS_DESCRIPTION } from './cosmos-training-gains.ts';
 import { DATA_PRICE_LADDER_DESCRIPTION } from './data-price-ladder.ts';
+import { HARDWARE_PRICE_LADDER_DESCRIPTION } from './hardware-price-ladder.ts';
 import { SURGICAL_AUTONOMY_DESCRIPTION } from './surgical-autonomy-ladder.ts';
 import { UNDERWATER_LINK_DESCRIPTION } from './underwater-link-times.ts';
 import { GENERALIST_RELEASES } from './generalist-policies.ts';
@@ -326,8 +327,8 @@ export const CHART_DESCRIPTIONS: ChartDescriptionEntry[] = [
     component: 'HardwarePriceLadder',
     file: 'components/interactive/hardware-price-ladder.tsx',
     route: '/data-hardware/hardware-taxonomy/',
-    quantityNames: ['prices', 'arms'],
-    text: 'Listed prices for arms range from $299 to $33,695.95. Humanoid prices run from $2,490 to $70,000. The Jetson modules cost $2,999 to $4,999 each in orders of at least 1,000. Each axis interval multiplies the price by ten.',
+    quantityNames: ['Arm prices', 'Humanoid prices'],
+    text: HARDWARE_PRICE_LADDER_DESCRIPTION,
   },
   {
     component: 'DataPriceLadder',
