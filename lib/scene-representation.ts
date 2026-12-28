@@ -197,7 +197,7 @@ export const REPRESENTATIONS: readonly Representation[] = [
       },
       'novel-view': {
         state: 'partial',
-        note: 'geometry renders, but only with whatever colour was fused alongside it',
+        note: 'geometry renders, but only with whatever color was fused alongside it',
       },
     },
     footprint: {
@@ -242,9 +242,9 @@ export const REPRESENTATIONS: readonly Representation[] = [
     name: '3D Gaussian splat',
     article: 'a',
     stores:
-      'Anisotropic Gaussians carrying position, covariance, opacity and view-dependent colour.',
+      'Anisotropic Gaussians carrying position, covariance, opacity and view-dependent color.',
     unobserved:
-      'Whatever the optimisation found convenient, rendered with the same confidence as measured geometry. The store has no unknown state to report.',
+      'Whatever the optimization found convenient, rendered with the same confidence as measured geometry. The store has no unknown state to report.',
     capabilities: {
       'free-space': {
         state: 'no',
@@ -256,7 +256,7 @@ export const REPRESENTATIONS: readonly Representation[] = [
       },
       'novel-view': {
         state: 'yes',
-        note: 'this is the objective the representation was optimised for',
+        note: 'this is the objective the representation was optimized for',
       },
     },
     footprint: {
@@ -398,22 +398,27 @@ export function occlusionShadow(
   box: SceneRect = OCCLUDER,
   clipY: number = BACK_WALL.y + BACK_WALL.height,
 ): Point[] {
-  const front = box.y + box.height;
-  if (front >= sensor.y) throw new Error('occluder must sit in front of the sensor');
-  const left = box.x;
-  const right = box.x + box.width;
+  const seen = seenBoxOutline(sensor, box);
   const project = (corner: Point): Point => {
     const t = (clipY - sensor.y) / (corner.y - sensor.y);
     return { x: sensor.x + (corner.x - sensor.x) * t, y: clipY };
   };
   // Left to right along what the sensor sees of the box, then back along the wall.
-  const seen: Point[] = [
+  return [...seen, project(seen.at(-1)!), project(seen[0]!)];
+}
+
+/** The corners of the box that the sensor sees, left to right: its front, and the side turned towards the sensor. */
+export function seenBoxOutline(sensor: Point = SENSOR, box: SceneRect = OCCLUDER): Point[] {
+  const front = box.y + box.height;
+  if (front >= sensor.y) throw new Error('occluder must sit in front of the sensor');
+  const left = box.x;
+  const right = box.x + box.width;
+  return [
     ...(sensor.x < left ? [{ x: left, y: box.y }] : []),
     { x: left, y: front },
     { x: right, y: front },
     ...(sensor.x > right ? [{ x: right, y: box.y }] : []),
   ];
-  return [...seen, project(seen.at(-1)!), project(seen[0]!)];
 }
 
 /**
@@ -563,9 +568,17 @@ export function surfaceSamples(spacingCm: number): SurfaceSample[] {
     out.push({ x, y: wallY, kind: 'wall' });
   }
 
-  const front = OCCLUDER.y + OCCLUDER.height;
-  for (let x = OCCLUDER.x; x <= OCCLUDER.x + OCCLUDER.width; x += spacingCm) {
-    out.push({ x, y: front, kind: 'occluder' });
+  // The faces of the box that the sensor sees, corner to corner, at about the asked spacing.
+  const seen = seenBoxOutline();
+  out.push({ ...seen[0]!, kind: 'occluder' });
+  for (let i = 1; i < seen.length; i += 1) {
+    const from = seen[i - 1]!;
+    const to = seen[i]!;
+    const steps = Math.max(1, Math.round(Math.hypot(to.x - from.x, to.y - from.y) / spacingCm));
+    for (let step = 1; step <= steps; step += 1) {
+      const share = step / steps;
+      out.push({ x: from.x + (to.x - from.x) * share, y: from.y + (to.y - from.y) * share, kind: 'occluder' });
+    }
   }
 
   // A 2 cm post is only sampled when the spacing can resolve it.
