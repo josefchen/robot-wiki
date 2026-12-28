@@ -266,8 +266,9 @@ describe('companies a guide names', () => {
     expect(names('data-hardware/lerobot')).not.toContain('Physical Intelligence');
     // The maker named, with its models mentioned again.
     expect(names('manipulation/action-chunking')).toContain('Physical Intelligence');
-    // One "Isaac Lab Mimic", and one fine-tuned π0.5.
-    expect(names('classical/kinematics')).toEqual([]);
+    // NVIDIA, for the graphics card cuRobo needs, and its Isaac Lab Mimic.
+    expect(names('classical/kinematics')).toEqual(['NVIDIA']);
+    // One fine-tuned π0.5.
     expect(names('classical/perception')).toEqual([]);
     expect(names('manipulation/deformable-objects')).not.toContain('NVIDIA');
     expect(names('adjacent/home-robots')).not.toContain('NVIDIA');

@@ -2080,7 +2080,7 @@ export const DEVELOPMENTS: readonly Development[] = [
     sourceTitle: 'EMR, appendix D.1 (Lu and colleagues, 2 Dec 2026)',
     sourceType: 'primary',
     wording: 'worst-case foot penetration across each split (Foot max)',
-    reading: { href: '/rl-sim2real/motion-retargeting/#papers-disagree-on-the-same-metrics', label: 'How far did the foot cross the floor?' },
+    reading: { href: '/rl-sim2real/motion-retargeting/#how-do-the-results-compare', label: 'How far did the foot cross the floor?' },
   },
   {
     id: 'enchanted-tools-buyer',
