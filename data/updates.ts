@@ -20,7 +20,7 @@ export type ArticleUpdate = {
 };
 
 export const ARTICLE_UPDATES: readonly ArticleUpdate[] = [
-  { date: '2026-12-28', domain: 'manipulation', slug: 'vla-models', note: 'Which VLA model to start with on 24 GB.' },
+  { date: '2026-12-28', domain: 'manipulation', slug: 'vla-models', note: 'Which VLA model suits a 24 GB graphics card.' },
   { date: '2026-12-28', domain: 'manipulation', slug: 'cross-embodiment', note: 'When recordings from one arm can teach another.' },
   { date: '2026-12-28', domain: 'classical', slug: 'kinematics', note: 'Corrects two figures and adds how to choose a solver.' },
   { date: '2026-12-28', domain: 'rl-sim2real', slug: 'motion-retargeting', note: 'Which tool to start with, and G1 safety steps.' },
