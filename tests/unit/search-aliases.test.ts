@@ -134,17 +134,24 @@ describe('aliases are search-only (c)', () => {
     }
     // company-card.tsx is the one rendering surface that legitimately shows
     // aliases: the market map presented Company.aka before this change, and
-    // rule (c) exempts what a route already presented. The market
-    // map's own name search (lib/market-map.ts, 2026-10-19) is a second
-    // search reader: it matches a typed name against the aliases and never
-    // prints them, which the next check holds it to.
+    // rule (c) exempts what a route already presented; the companies
+    // download (companies-csv.ts) gives them the same place in a file. The
+    // market map's own name search (lib/market-map.ts, 2026-10-19) is a
+    // second search reader: it matches a typed name against the aliases and
+    // never prints them, which the next check holds it to. Two more match
+    // one company across two data files: listed-companies.ts, and
+    // investors-page.ts, whose page also searches by them. That page's
+    // component test holds that it prints none.
     expect(readers.sort()).toEqual([
       'components/market-map/company-card.tsx',
+      'lib/companies-csv.ts',
+      'lib/investors-page.ts',
+      'lib/listed-companies.ts',
       'lib/market-map.ts',
       'lib/structured-search.ts',
     ]);
     const matchers: Array<[string, RegExp]> = [
-      ['market-map.ts', /export function matchesQuery\([^)]*\): boolean \{[\s\S]*?\n\}\n/],
+      ['market-map.ts', /export function matchesCompanyName\([^)]*\): boolean \{[\s\S]*?\n\}\n/],
     ];
     for (const [file, pattern] of matchers) {
       const source = await readFile(join('lib', file), 'utf8');
