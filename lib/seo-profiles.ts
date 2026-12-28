@@ -851,7 +851,7 @@ export const ROUTE_SEO_PROFILES: Readonly<Record<string, RouteSeoProfile>> = {
     title: 'Surgical Robots: da Vinci 5, Versius and Hugo',
     headTerm: 'surgical robots',
     description:
-      'Surgical robots move as the surgeon moves. Intuitive had 12,094 da Vinci systems installed by September 30, 2026, and autonomy stays at level 0 or 1.',
+      'Surgical robots such as da Vinci move as the surgeon moves. Intuitive had 12,094 installed by September 30, 2026. See what robots did alone in tests.',
     queries: ['surgical robots', 'surgical robotics', 'robotic surgery systems', 'autonomous surgery'],
   },
   '/adjacent/space/': {
