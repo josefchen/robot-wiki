@@ -228,7 +228,7 @@ export function FilterBar({
             data-market-map-search
             value={draft}
             maxLength={MARKET_MAP_QUERY_MAX}
-            placeholder="Figure, 1X, B Capital"
+            placeholder="Figure, 1X, SoftBank"
             autoComplete="off"
             spellCheck={false}
             onChange={(event) => {
