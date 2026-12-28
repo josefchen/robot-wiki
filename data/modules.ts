@@ -520,7 +520,7 @@ const entries: Array<[Domain, string, string, string]> = [
     'world-models',
     'generative-video',
     'Generative Video World Models',
-    'How video models predict what a robot\'s camera will see, and when to trust them.',
+    'Models that predict what a robot\'s camera will see next.',
   ],
   [
     'world-models',

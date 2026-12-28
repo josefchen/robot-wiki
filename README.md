@@ -77,7 +77,7 @@ The guides by subject. Each guide lists its sources.
 
 - [What Is a World Model?](https://robot-wiki.com/world-models/taxonomy/): Six example groups compared, from DreamerV3 to V-JEPA 2.
 - [Latent-Dynamics World Models](https://robot-wiki.com/world-models/latent-dynamics/): Dreamer 4, TD-MPC2 and Newt: compact learned dynamics for imagination-based control.
-- [Generative Video World Models](https://robot-wiki.com/world-models/generative-video/): How video models predict what a robot's camera will see, and when to trust them.
+- [Generative Video World Models](https://robot-wiki.com/world-models/generative-video/): Models that predict what a robot's camera will see next.
 - [How JEPA Plans a Robot Move](https://robot-wiki.com/world-models/jepa/): A robot compares each possible move with a goal photo.
 - [Generative Simulation](https://robot-wiki.com/world-models/generative-sim/): Generated tasks, scenes and assets inside a physics engine.
 - [Model-Based Robot Learning](https://robot-wiki.com/world-models/model-based-robot-learning/): Learn dynamics, plan through them, and improve from imagined rollouts.
