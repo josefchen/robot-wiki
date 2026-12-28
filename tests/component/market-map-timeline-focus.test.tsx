@@ -178,9 +178,8 @@ describe('FundingTimeline roving keyboard access', () => {
     // "amount at valuation".
     expect(figure).toHaveTextContent('16 Sep 2025');
     expect(figure).toHaveTextContent('Series C');
-    // "$1B at $39B" until 2026-10-19: Figure's source says the round
-    // "exceeds $1B", a floor, so the amount reads as not disclosed.
-    expect(figure).toHaveTextContent('not disclosed at $39B');
+    // Figure's source says the round "exceeds $1B": a floor, so it reads as one.
+    expect(figure).toHaveTextContent('over $1B at $39B');
     expect(figure.getAttribute('aria-expanded')).toBe('false');
     fireEvent.click(figure);
     // The row opens the company's details (MarketMap's sheet) and is marked.
