@@ -32,14 +32,14 @@ The guides by subject. Every claim links to its source.
 - [Behavior Cloning Foundations](https://robot-wiki.com/manipulation/bc-foundations/): DAgger adds expert actions for states the robot reaches.
 - [Action Chunking (ACT and ALOHA)](https://robot-wiki.com/manipulation/action-chunking/): How many moves to predict and play at once.
 - [Diffusion Policy](https://robot-wiki.com/manipulation/diffusion-policy/): When to pick it over ACT or a VLA.
-- [Vision-Language-Action Models](https://robot-wiki.com/manipulation/vla-models/): RT-1, RT-2, Octo and OpenVLA, and what web-scale pretraining adds to robot control.
+- [Vision-Language-Action Models](https://robot-wiki.com/manipulation/vla-models/): Which model to start from, and how well VLAs work.
 - [Physical Intelligence’s Pi Line](https://robot-wiki.com/manipulation/pi-line/): Which π model to start from.
 - [Generalist Robot Policies](https://robot-wiki.com/manipulation/generalist-policies/): Which ones a company can use, and how often they work.
 - [VLA Models Compared](https://robot-wiki.com/manipulation/comparison-matrix/): Compare planned moves, executed moves and downloadable weights.
 - [Hierarchical Approaches](https://robot-wiki.com/manipulation/hierarchical/): From SayCan and Code as Policies to Helix and pi0.5.
 - [RL Fine-Tuning of Policies](https://robot-wiki.com/manipulation/rl-finetuning/): Improving a pretrained policy from its own experience.
 - [Real-Time Execution](https://robot-wiki.com/manipulation/realtime-execution/): Why an arm stutters, and how to keep it moving.
-- [Cross-Embodiment Learning](https://robot-wiki.com/manipulation/cross-embodiment/): Can two robots share a demonstration?
+- [Cross-Embodiment Learning](https://robot-wiki.com/manipulation/cross-embodiment/): Can recordings from one arm teach another?
 - [Knowledge Insulation](https://robot-wiki.com/manipulation/knowledge-insulation/): A drawer test tracks which object the robot tries to pick up.
 - [Robot Learning Curriculum for ML Engineers](https://robot-wiki.com/manipulation/robot-learning-roadmap/): From coordinate frames to a first policy experiment.
 - [Action Spaces for Robot Learning](https://robot-wiki.com/manipulation/action-spaces/): Joint angles or gripper poses?
@@ -63,11 +63,11 @@ The guides by subject. Every claim links to its source.
 - [Sim-to-Real Transfer](https://robot-wiki.com/rl-sim2real/sim2real-transfer/): Domain randomization, distillation, system identification and real-to-sim reconstruction.
 - [Legged Locomotion Lineage](https://robot-wiki.com/rl-sim2real/legged-locomotion/): How learned gaits became the default for legged robots.
 - [Humanoid Whole-Body Control](https://robot-wiki.com/rl-sim2real/humanoid-wbc/): How humanoids track retargeted human motion.
-- [Motion Retargeting for Humanoid Robots](https://robot-wiki.com/rl-sim2real/motion-retargeting/): How human motion clips become humanoid reference motion.
+- [Motion Retargeting for Humanoid Robots](https://robot-wiki.com/rl-sim2real/motion-retargeting/): Which tool to start with, and what to check first.
 - [Reward Design and the MPC Debate](https://robot-wiki.com/rl-sim2real/reward-design-mpc/): How policies and planners handle slippery ground.
 - [Offline Reinforcement Learning for Robotics](https://robot-wiki.com/rl-sim2real/offline-rl/): CQL and TD3+BC, and when behavior cloning is the stronger baseline.
 - [Robot Simulators](https://robot-wiki.com/rl-sim2real/robot-simulators/): MuJoCo, Isaac Lab, Newton and others, and where contact limits them.
-- [Isaac Lab](https://robot-wiki.com/rl-sim2real/isaac-lab/): What it is, how it differs from Isaac Sim, and what hardware it needs.
+- [Isaac Lab](https://robot-wiki.com/rl-sim2real/isaac-lab/): How it differs from Isaac Sim, and what hardware it needs.
 - [MuJoCo](https://robot-wiki.com/rl-sim2real/mujoco/): What it is, what version 4 changed, and how fast it runs.
 
 </details>
@@ -77,7 +77,7 @@ The guides by subject. Every claim links to its source.
 
 - [What Is a World Model?](https://robot-wiki.com/world-models/taxonomy/): Six example groups compared, from DreamerV3 to V-JEPA 2.
 - [Latent-Dynamics World Models](https://robot-wiki.com/world-models/latent-dynamics/): Dreamer 4, TD-MPC2 and Newt: compact learned dynamics for imagination-based control.
-- [Generative Video World Models](https://robot-wiki.com/world-models/generative-video/): Cosmos, Genie and GR-2 use action-conditioned video prediction as a simulator.
+- [Generative Video World Models](https://robot-wiki.com/world-models/generative-video/): How video models predict what a robot's camera will see, and when to trust them.
 - [How JEPA Plans a Robot Move](https://robot-wiki.com/world-models/jepa/): A robot compares each possible move with a goal photo.
 - [Generative Simulation](https://robot-wiki.com/world-models/generative-sim/): Generated tasks, scenes and assets inside a physics engine.
 - [Model-Based Robot Learning](https://robot-wiki.com/world-models/model-based-robot-learning/): Learn dynamics, plan through them, and improve from imagined rollouts.
