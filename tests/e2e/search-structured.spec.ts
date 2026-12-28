@@ -176,7 +176,7 @@ test.describe('structured search on the static export', () => {
     const pages = page.getByRole('region', { name: 'Wiki pages' });
     await pages.locator('[data-search-result][href="/market-map/"]').click();
     await expect(page.getByRole('heading', { level: 1, name: 'Market Map' })).toBeVisible();
-    await expect(page.getByRole('link', { name: 'Company sources (JSON)' })).toBeVisible();
+    await expect(page.getByRole('link', { name: 'file of all sources (JSON)' })).toBeVisible();
   });
 
   test('the cup search opens the elbow-up and elbow-down passage by keyboard', async ({page}) => {
