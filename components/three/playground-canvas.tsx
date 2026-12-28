@@ -256,7 +256,7 @@ export function PlaygroundCanvas() {
                   <h2>Reach</h2>
                 </div>
                 <p className="pg-note">
-                  Click the floor to set a target, or type one in centimetres
+                  Click the floor to set a target, or type one in centimeters
                   from the base.
                 </p>
               </section>

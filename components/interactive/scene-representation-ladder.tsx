@@ -132,7 +132,7 @@ const PLAIN_NAME: Record<RepresentationId, string> = {
   'occupancy-grid': 'Grid of boxes',
   tsdf: 'Small boxes: distance to seen surfaces',
   mesh: 'Surface of triangles',
-  'gaussian-splat': 'Coloured shapes make camera pictures',
+  'gaussian-splat': 'Colored shapes make camera pictures',
 };
 
 /** The slider's current spacing, in the words of the selected store. */
@@ -806,7 +806,7 @@ export function SceneRepresentationLadder({
                 Engineers call this {selected.article} {selected.name}
               </span>
               <span className="font-sans text-sm leading-snug text-text-dim">
-                Distance option: from each small box to a surface the camera sees, along its line of sight. Picture option: coloured shapes in 3D overlap to draw the room from a chosen camera position.
+                Distance option: from each small box to a surface the camera sees, along its line of sight. Picture option: colored shapes in 3D overlap to draw the room from a chosen camera position.
               </span>
             </div>
           </div>

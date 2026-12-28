@@ -181,7 +181,7 @@ const TESLA_Q4_2025: Source = {
 };
 const ISO_13482: Source = {
   sourceUrl: 'https://www.iso.org/standard/83498.html',
-  sourceTitle: 'ISO 13482 Robotics: Safety requirements for service robots, edition 2 (ISO catalogue)',
+  sourceTitle: 'ISO 13482 Robotics: Safety requirements for service robots, edition 2 (ISO catalog)',
   sourceType: 'primary',
 };
 const MOFCOM_2026_58: Source = {
@@ -1455,7 +1455,7 @@ export const DEVELOPMENTS: readonly Development[] = [
     area: 'deployments',
     what: 'Curiosity’s team explained why the MARDI camera photographs the ground at twilight.',
     means: 'Diffuse light softens terrain shadows and reduces scattered light from dust on the front of the camera',
-    doesNotMean: 'The published frame covers one patch about 92 centimetres across after a 24-metre drive',
+    doesNotMean: 'The published frame covers one patch about 92 centimeters across after a 24-meter drive',
     sourceUrl: 'https://science.nasa.gov/blog/sols-5091-5096-the-little-camera-that-could/',
     sourceTitle: 'Curiosity mission report, sols 5091 to 5096 (Michelle Minitti, NASA, 4 Dec 2026)',
     sourceType: 'primary',
@@ -1978,7 +1978,7 @@ export const DEVELOPMENTS: readonly Development[] = [
     date: '2026-12-02',
     area: 'models',
     what: 'SplatSlopes compared walking policies on reconstructed paths and at the original outdoor sites.',
-    means: 'At a commanded metre per second on one simulated site, success rose from 67.2% to 92.5% after practice there. Each setting had 400 attempts',
+    means: 'At a commanded meter per second on one simulated site, success rose from 67.2% to 92.5% after practice there. Each setting had 400 attempts',
     doesNotMean: 'The team describes fewer falls on its physical humanoid. A real-world rate requires the number of falls and attempts at each site',
     sourceUrl: 'https://arxiv.org/pdf/2612.03074v1#page=15',
     sourceTitle: 'SplatSlopes walking trials by speed and site (Chavan and colleagues, 2 Dec 2026)',
@@ -2450,7 +2450,7 @@ export const DEVELOPMENTS: readonly Development[] = [
     area: 'models',
     what: 'A zero-shot navigation study measured what changes when a robot checks a possible sighting before stopping.',
     means: 'On 2,000 simulated episodes, success rose from 58.4% with a single-frame decision to 63.2% with the full stopping and recovery procedure',
-    doesNotMean: 'The study changed two behaviours together. The comparison cannot assign the gain to either one alone',
+    doesNotMean: 'The study changed two behaviors together. The comparison cannot assign the gain to either one alone',
     sourceUrl: 'https://arxiv.org/html/2611.40343v1#S4.T2',
     sourceTitle: 'Shi and Ding, Frontier-as-Token, table II (arXiv version posted 30 Nov 2026)',
     sourceType: 'primary',
@@ -2486,7 +2486,7 @@ export const DEVELOPMENTS: readonly Development[] = [
     id: 'proxy2policy-physical-drawer',
     date: '2026-11-30',
     area: 'models',
-    what: 'Proxy2Policy generated 100 training demonstrations per task from one colour and depth image of each workspace.',
+    what: 'Proxy2Policy generated 100 training demonstrations per task from one color and depth image of each workspace.',
     means: 'On physical hardware its arm placed the tape in the drawer 14 times and closed it 10 times in 20 attempts',
     doesNotMean: 'The reported 12 points include half credit for a placement without closure',
     sourceUrl: 'https://arxiv.org/html/2612.00289v1#A3.T5.fig2',

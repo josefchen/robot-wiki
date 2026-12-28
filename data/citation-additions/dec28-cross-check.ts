@@ -6,7 +6,7 @@ export const ADDITIONS: Citation[] = [
     // Product catalogue read 27 December 2026: "R1 EDU (White)", available, price 10500.00;
     // R1 variants at 5900.00. "Unitree H2": 29900.00, "available": false.
     id: 'unitree-shop-catalogue-2026',
-    title: 'Unitree online shop, product catalogue',
+    title: 'Unitree online shop, product catalog',
     authors: ['Unitree Robotics'],
     year: 'n.d.',
     venue: 'Unitree online shop, US dollar storefront',

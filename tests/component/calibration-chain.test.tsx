@@ -35,7 +35,7 @@ describe('CalibrationChain', () => {
       'Can two errors put the hand on target?',
     );
     expect(container.querySelector('[data-figure-caption]')).toHaveTextContent(
-      'If the camera aims a centimetre right and the hand lands a centimetre left of that aim, the errors cancel.',
+      'If the camera aims a centimeter right and the hand lands a centimeter left of that aim, the errors cancel.',
     );
     expect(container.querySelector('[data-figure-status]')).toHaveTextContent(
       'Positions shown schematically',
@@ -104,7 +104,7 @@ describe('CalibrationChain', () => {
     const meanings = [
       ['robot base to wrist', 'joint readings and link lengths', 'mean absolute height error fell from 9.89 mm to 4.54 mm'],
       ['wrist to camera', 'hand-eye calibration', 'estimated a correction of 10.56 mm and 1.74 degrees'],
-      ['camera to box', 'what the camera measures (depth)', 'random depth error reached about 4 cm at a distance of 5 metres'],
+      ['camera to box', 'what the camera measures (depth)', 'random depth error reached about 4 cm at a distance of 5 meters'],
       ['wrist to hand', 'tool offset', 'Touch one fixed point with the gripper tip from several angles'],
     ];
     meanings.forEach((parts, i) => parts.forEach(part => expect(rows[i]).toHaveTextContent(part)));

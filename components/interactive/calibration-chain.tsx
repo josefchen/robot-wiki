@@ -155,7 +155,7 @@ const LINKS: readonly Link[] = [
       name: ["the camera's measure of", 'how far away the box is'],
     },
     citationId: 'khoshelham-kinect-2012',
-    check: 'The original Kinect’s random depth error reached about 4 cm at a distance of 5 metres.',
+    check: 'The original Kinect’s random depth error reached about 4 cm at a distance of 5 meters.',
   },
   {
     id: 'wrist-tip',
@@ -415,7 +415,7 @@ export function CalibrationChain({ className }: { className?: string }) {
           </div>
         </FigureStage>
       }
-      caption="If the camera aims a centimetre right and the hand lands a centimetre left of that aim, the errors cancel."
+      caption="If the camera aims a centimeter right and the hand lands a centimeter left of that aim, the errors cancel."
       method={
         <>
           <p>These measurements come from different robots and sensors. Check each path on your own arm against a point whose position you know.</p>

@@ -90,7 +90,7 @@ export function IkTargetForm({
         <h2 id="pg-reach-heading">Reach</h2>
       </div>
       <p className="pg-note">
-        Click the floor to set a target, or type one in centimetres from the
+        Click the floor to set a target, or type one in centimeters from the
         base.
       </p>
       <div className="pg-fields">
