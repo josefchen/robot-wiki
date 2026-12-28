@@ -5,7 +5,7 @@ domain: rl-sim2real
 slug: motion-retargeting
 order: 7
 status: published
-lastReviewed: "2026-12-27"
+lastReviewed: "2026-12-28"
 citations:
   - emr-retargeting-2026
   - reactor-2026
@@ -69,6 +69,8 @@ import { Clip } from '@/components/motion/clip';
 
 <Term id="retargeting">Motion retargeting</Term> turns a recording of a moving person into joint angles for a robot whose limbs and joint limits differ from theirs. A [humanoid](/frontier/humanoid-robots/) then trains in simulation to follow the result, called the reference <Cite id="omniretarget-2025" />. Faults in the reference make that training fail more often <Cite id="gmr-retargeting-2025" />.
 
+<span id="each-method-suits-a-kind-of-motion" />
+
 ## Which retargeting tool should you start with?
 
 For one person and no objects, start with GMR. It runs on an ordinary processor, replays the result and exports files for BeyondMimic, a method that trains robots to follow motion <Cite id="gmr-repo-2025" />.
@@ -92,6 +94,9 @@ MIT and Apache code may go into a commercial product if its notices are kept. Th
 
 For ready-made clips, BeyondMimic's repository links to LAFAN1 motions that Unitree retargeted. The original license still applies <Cite id="beyondmimic-tracking-repo-2026" />.
 
+<span id="a-retargeter-matches-key-points-under-joint-limits" />
+<span id="five-families-handle-feasibility-differently" />
+
 ## How does retargeting work?
 
 A typical tool pairs key points on the two bodies, scales the person to the robot, then solves [inverse kinematics](/classical/kinematics/#inverse-kinematics-has-many-answers-or-none) for each frame within the robot's joint limits. GMR does so twice, first for body directions and the ends of the limbs, then for every key body. It then shifts the robot so its lowest body meets the floor <Cite id="gmr-retargeting-2025" />.
@@ -108,6 +113,8 @@ Other methods change one part:
 | Adjust while training | ReActor changes the reference while a policy learns to follow it <Cite id="reactor-2026" /> |
 | Drop what cannot be followed | H2O kept the roughly 8,500 of 10,000 AMASS clips <Cite id="amass-2019" /> that a simulated tracker could follow <Cite id="h2o-2024" />. OmniH2O adds squatting and standing variations <Cite id="omnih2o-2024" />. ASAP filters first: it takes motion from video with TRAM <Cite id="tram-2024" /> and tracks it with MaskedMimic <Cite id="maskedmimic-2024" /> in Isaac Gym <Cite id="isaac-gym-2021" /> before retargeting <Cite id="asap-2025" />. ASAP's code has an MIT license <Cite id="asap-repo-2025" /> |
 
+<span id="a-kinematic-fit-leaves-physical-errors" />
+
 ## What goes wrong in a retargeted clip?
 
 A fit to body positions ignores forces, and contact too unless told otherwise. Feet slide or sink into the floor, limbs overlap, joints jump, and hands lose the object they held.
@@ -115,6 +122,8 @@ A fit to body positions ignores forces, and contact too unless told otherwise. F
 <Clip id="foot-slip" className="my-6" />
 
 Such faults can decide whether training works. In the GMR study, simulated robots never completed two dance clips made with an older tool, PHC <Cite id="phc-2023" />, and always completed GMR's versions. In one PHC clip the robot sank 60 cm into the floor. GMR's own output jumped in one 10-second stretch <Cite id="gmr-retargeting-2025" />.
+
+<span id="methods-compared" />
 
 ## How do the results compare?
 
