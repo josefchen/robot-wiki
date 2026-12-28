@@ -2912,7 +2912,7 @@ const ARTICLE_IMAGES: SiteImage[] = [
     file: '/images/unitree-g1-stage-japan-mobility-2025.jpg',
     alt: 'On a dark, spotlit stage, a Unitree G1 humanoid, a black four-legged FOX robot and a small Unitree Go2 robot dog stand in a row on a white floor.',
     caption:
-      'A Unitree G1 humanoid on stage at the Japan Mobility Show 2025. Unitree is one of five backers of the humanoid thesis, one of six rival bets on how robot intelligence gets built.',
+      'A Unitree G1 humanoid on stage at the Japan Mobility Show 2025. Unitree backs the humanoid thesis, one of seven rival bets on how robot intelligence gets built.',
     sourceName: 'Wikimedia Commons',
     sourceUrl:
       'https://commons.wikimedia.org/wiki/File:Japan-Mobility-Show-2025-RuinDig_0563.jpg',
