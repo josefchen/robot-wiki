@@ -11,6 +11,11 @@ test('the glass continues down at steady speed before braking to rest', async ({
   await figure.locator('[data-figure-fold="adjust"] > summary').press('Enter');
   await figure.getByRole('button', { name: 'Step back one beat' }).press('Enter');
   await expect(readout).toContainText('Steady speed · 4.68 N per pad · 2.8 mm down · 45 mm/s');
+  // The first position stays in view while the glass slides; the distance waits until it has stopped.
+  const start = figure.locator('[data-scene-part="glass-start"]');
+  const slide = figure.locator('[data-scene-part="slide"]');
+  await expect(start).toHaveAttribute('opacity', '1');
+  await expect(slide).toHaveAttribute('opacity', '0');
   const timeline = figure.getByTestId('motion-scrubber');
   const left = figure.locator('[data-scene-part="slip-dial"] g[transform^="rotate"]');
   const right = figure.locator('[data-scene-part="grip-dial"] g[transform^="rotate"]');
@@ -24,10 +29,14 @@ test('the glass continues down at steady speed before braking to rest', async ({
   await expect(readout).toContainText('Speeding up · 4 N per pad');
   await figure.getByTestId('motion-step-back').press('Enter');
   await expect(readout).toContainText('4 N per pad');
+  await expect(start).toHaveAttribute('opacity', '0');
   for (let i = 0; i < 3; i++) await figure.getByTestId('motion-step-forward').press('Enter');
   await expect(readout).toContainText('Stopped 3.1 mm lower · 6 N per pad');
+  await expect(slide).toHaveAttribute('opacity', '1');
+  await expect(slide).toHaveText('3.1 mm');
   await timeline.fill('4250');
   await expect(readout).toContainText('Braking · 6 N per pad · 3.0 mm down · 23 mm/s');
+  await expect(slide).toHaveAttribute('opacity', '0');
   await expect(figure.getByTestId('motion-play')).toHaveAccessibleName('Play the scene');
 });
 

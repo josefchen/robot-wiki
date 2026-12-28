@@ -7,9 +7,14 @@
  * all it sees is the back of the near finger: the contact itself is hidden.
  * When the glass slips, the stand's dial indicator (its plunger resting on
  * the rim) reads how far it went, the camera's view does not change, and
- * the only part of the robot that notices is the fingertip pads: their
- * taxel grids fire, and the gripper's lead screw squeezes until the grip
- * holds again. The grip dial on the gripper reads the squeeze.
+ * the only part of the robot that notices is the fingertip pads: the touch
+ * cells on the faces that press on the glass fire, and the gripper's lead
+ * screw squeezes until the grip holds again. The grip dial on the gripper
+ * reads the squeeze.
+ *
+ * Those two faces look at each other across the glass, so the near pad hides
+ * its own and the glass hides the far one. The scene draws the glass and the
+ * near pad clear, and the view is turned far enough to see both faces.
  *
  * At rest, two pads can support up to 2 μ N. During a downward slide,
  * friction acts upward. The excess load sets the acceleration. The model
@@ -48,7 +53,7 @@ import {
 } from '../iso-kit.ts';
 
 export const WIDTH = 600;
-export const AZIMUTH = 70;
+export const AZIMUTH = 62;
 export const ELEVATION = 28;
 
 // ------------------------------------------------------------------ the model
@@ -98,10 +103,10 @@ export const GLASS = { r0: 26, r1: 30, z0: 22, h: 80, wall: 2.1, foot: 6 };
 const GLASS_TOP = GLASS.z0 + GLASS.h;
 const glassR = (z: number) => GLASS.r0 + ((GLASS.r1 - GLASS.r0) * (z - GLASS.z0)) / GLASS.h;
 
-/** The fingertip pads: their middle is the contact height, where the camera aims. */
-export const CONTACT_Z = 74;
-const PAD = { h: 24, t: 10, w: 20 };
-const PAD_IN = glassR(CONTACT_Z);
+/** The fingertip pads: their middle is the contact height, where the camera aims, and their inner face touches the glass. */
+export const CONTACT_Z = 62;
+export const PAD = { h: 26, t: 14, w: 30, r: 1.2 };
+export const PAD_IN = glassR(CONTACT_Z);
 const PLATE_T = 6;
 const CARRIAGE = { z0: 110, h: 9, w: 22, d: 18 };
 const RAIL = { z0: 119, h: 3 };
@@ -132,7 +137,7 @@ export const PLUNGER_AT: Plane = [RIM_RC * Math.cos(RIM_ANGLE), RIM_RC * Math.si
 const GAUGE = { r: 12, depth: 8, stemTop: GLASS_TOP + 11, stemBottom: GLASS_TOP + 6, stemR: 2.8, plungerR: 1.3 };
 const GAUGE_Z = GAUGE.stemTop + GAUGE.r + 0.5;
 const GAUGE_FRONT = PLUNGER_AT[1] + GAUGE.depth / 2;
-const GAUGE_POST: Plane = [-66, 50];
+const GAUGE_POST: Plane = [-54, 50];
 
 /** One revolution of the slip dial is 5 mm, in 50 divisions. */
 export const DIAL_MM_PER_TURN = 5;
@@ -285,6 +290,8 @@ export const circlePath = (cx: number, cy: number, r: number) =>
 // ------------------------------------------------------------------- parts
 export type Slot =
   | 'glass'
+  | 'glass-start'
+  | 'slide'
   | 'finger-far'
   | 'finger-near'
   | 'taxels-far'
@@ -332,6 +339,8 @@ line(planOutline(insetPlan(TRAY, 4), 2.6, P, 6), 'faint');
   const mat: Flat[] = [];
   for (let i = 0; i < 7; i++) for (let j = 0; j < 6; j++) mat.push(at([TRAY.x + 10 + i * 8, TRAY.y + 11 + j * 8, 2.6]));
   dots(mat, 0.5, 'lo');
+  // A ring on the mat straight below the glass's foot, so the gap between them shows that the grip alone holds it.
+  line(ring(0, 0, GLASS.r0 - 1, 2.6, P, 48), 'lo');
 }
 // The label plate at the front right; its rule lines stand for print.
 const LABEL: Plan = { x: 30, y: 46, w: 54, d: 15, r: 2 };
@@ -388,13 +397,15 @@ export const FINGER_PARTS = { far: fingerParts(-1), near: fingerParts(1) };
 export const fingerShift = (side: -1 | 1, mm: number) => translateAlong(P, [-side * mm, 0, 0]);
 slot('finger-far');
 slot('pad-far');
-slot('taxels-far');
 
 // --------------------------------------------------------------- the glass
+slot('glass-start');
 slot('glass');
+// The far pad's touch cells, seen through the glass.
+slot('taxels-far');
 
 export const GLASS_PATHS = frustum(0, 0, GLASS.r0, GLASS.r1, GLASS.z0, GLASS.h);
-/** The glass's open mouth: the rim's inner circle, the dark inside of the far wall. */
+/** The glass's open mouth: the rim's inner circle. */
 export const GLASS_MOUTH = (() => {
   const inner: Flat[] = [];
   for (let k = 0; k < 64; k++) {
@@ -422,11 +433,36 @@ export const GLASS_SEAMS = (() => {
 })();
 /** The glass's silhouette, which carries the scene's held-object mark. */
 export const GLASS_OUTLINE = GLASS_PATHS.outline;
+/** How far the glass slides before the firmer grip stops it, millimetres. */
+export const SLIDE_MM = glassMotion(RESPONSE_SECONDS, BALANCED_SECONDS, BRAKING_SECONDS).slipMm;
+/** Where the glass started: its rim and its foot, the two places where the slide parts the old outline from the new. */
+export const GLASS_START = (() => {
+  const facing = Math.atan2(VIEW.y, VIEW.x);
+  const arc = (r: number, z: number, from: number, sweep: number) =>
+    pathOf(Array.from({ length: 65 }, (_, k) => {
+      const angle = facing + from + (k / 64) * sweep;
+      return at([r * Math.cos(angle), r * Math.sin(angle), z]);
+    }));
+  return arc(GLASS.r1, GLASS_TOP, 0, Math.PI * 2) + arc(GLASS.r0, GLASS.z0, -Math.PI / 2, Math.PI);
+})();
+/** The slide to scale, beside the glass's foot: the height it left, the height it reached and an arrow from one to the other. */
+export const SLIDE_MARK = (() => {
+  const foot = (mm: number) => at([-VIEW.lx * GLASS.r0, -VIEW.ly * GLASS.r0, GLASS.z0 - mm]);
+  const [x, top] = foot(0);
+  const [, bottom] = foot(SLIDE_MM);
+  return {
+    start: pathOf([[x + 1, top], [x + 18, top]]),
+    end: pathOf([[x + 1, bottom], [x + 18, bottom]]),
+    arrow: pathOf([[x + 7.6, top], [x + 14.4, top], [x + 11, bottom]], true),
+    label: [x + 23, (top + bottom) / 2] as Flat,
+  };
+})();
 
-// ------------------------------------------- the near finger, in front of the glass
-slot('finger-near');
+// ------------------------------------------- the near finger, in front of its pad and the glass
 slot('pad-near');
 slot('taxels-near');
+slot('finger-near');
+slot('slide');
 
 // ------------------------------------------------- the gripper's rail and body
 solid(slab({ x: -54, y: -5, w: 108, d: 10, r: 1 }, RAIL.z0, RAIL.h, 2), 'lo');
@@ -580,25 +616,33 @@ PARTS.push({
   tone: 'lo',
 });
 
-// ------------------------------------------------------ the pads and taxels
+// -------------------------------------------------- the pads and touch cells
 /** A fingertip pad, pressed in by `squeeze` (mm) when the grip rises. */
 export function padAt(side: -1 | 1, squeeze = 0) {
   const t = PAD.t - squeeze;
-  const plan: Plan = side > 0 ? { x: PAD_IN, y: -PAD.w / 2, w: t, d: PAD.w, r: 1.6 } : { x: -PAD_IN - t, y: -PAD.w / 2, w: t, d: PAD.w, r: 1.6 };
+  const plan: Plan = side > 0 ? { x: PAD_IN, y: -PAD.w / 2, w: t, d: PAD.w, r: PAD.r } : { x: -PAD_IN - t, y: -PAD.w / 2, w: t, d: PAD.w, r: PAD.r };
   return slab(plan, CONTACT_Z - PAD.h / 2, PAD.h, 3, 0.4);
 }
-/** The pad's taxel grid (4 across, 6 down) on its front face, as one path of circles in that face's plane. */
-export const TAXEL_MATRIX = {
-  far: sideMatrix([-PAD_IN - 8.4, PAD.w / 2], CONTACT_Z + PAD.h / 2, P, 'left'),
-  near: sideMatrix([PAD_IN, PAD.w / 2], CONTACT_Z + PAD.h / 2, P, 'left'),
-};
-export const TAXELS = (() => {
-  const list: string[] = [];
-  for (let i = 0; i < 4; i++) for (let j = 0; j < 6; j++) list.push(circlePath(1.3 + i * 1.95, 3.2 + j * 3.9, 0.66));
-  return list.join('');
-})();
-/** The rim of each pad's taxel grid: a closed frame around the 24 cells. */
-export const TAXEL_FRAME = `M0.15 1.1H8.25V24.7H0.15Z`;
+/** The touch cells on a pad: 3 across and 4 down, each a small dome, so it is round from every side. */
+const CELLS = { across: 3, down: 4, y: 11, z: 6, r: 2.1 };
+/** The face of a pad that presses on the glass, and the touch cells on it. */
+function contactFace(side: -1 | 1) {
+  const x = side * PAD_IN;
+  const y = PAD.w / 2 - PAD.r;
+  const [z0, z1] = [CONTACT_Z - PAD.h / 2, CONTACT_Z + PAD.h / 2];
+  const cells: Point3[] = [];
+  for (let i = 0; i < CELLS.across; i++) {
+    for (let j = 0; j < CELLS.down; j++) {
+      cells.push([x, (i - (CELLS.across - 1) / 2) * CELLS.y, CONTACT_Z + (j - (CELLS.down - 1) / 2) * CELLS.z]);
+    }
+  }
+  return {
+    face: pathOf([at([x, y, z1]), at([x, -y, z1]), at([x, -y, z0]), at([x, y, z0])], true),
+    cells,
+    dots: cells.map((cell) => circlePath(...at(cell), CELLS.r)).join(''),
+  };
+}
+export const CONTACT = { far: contactFace(-1), near: contactFace(1) };
 
 /** How the pads squeeze in when the grip rises from GRIP_HOLD_N to GRIP_REGRIP_N. */
 export const squeezeFor = (grip: number) => (Math.max(0, grip - GRIP_HOLD_N) / (GRIP_REGRIP_N - GRIP_HOLD_N)) * 1.2;

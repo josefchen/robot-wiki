@@ -9,10 +9,16 @@ import {
 import { beatSpans, posterTime } from '@/components/motion/timeline';
 import {
   BALANCE_GRIP_N,
+  CONTACT,
+  CONTACT_Z,
   EXTRA_LOAD_N,
+  GLASS,
   GRIP_HOLD_N,
   GRIP_REGRIP_N,
   MU,
+  PAD,
+  SLIDE_MARK,
+  SLIDE_MM,
   glassShift,
   gripHolds,
   holdingN,
@@ -78,9 +84,9 @@ describe('TactileSlip stage (the slip test stand)', () => {
     const { container } = render(<TactileSlip />);
     const stage = container.querySelector('[data-motion-stage] svg')!;
     expect(stage).not.toBeNull();
-    // No words in the drawing.
-    expect(stage.querySelectorAll('text')).toHaveLength(0);
-    for (const part of ['glass', 'far-finger', 'near-finger', 'far-pad', 'near-pad', 'plunger', 'slip-dial', 'grip-dial', 'camera-sight']) {
+    // The one note in the drawing is the distance the glass slid.
+    expect([...stage.querySelectorAll('text')].map((node) => node.textContent)).toEqual(['3.1 mm']);
+    for (const part of ['glass', 'glass-start', 'slide', 'far-finger', 'near-finger', 'far-pad', 'near-pad', 'plunger', 'slip-dial', 'grip-dial', 'camera-sight']) {
       expect(stage.querySelectorAll(`[data-scene-part="${part}"]`)).toHaveLength(1);
     }
     // The marks keep their names and reviewed roles.
@@ -107,13 +113,69 @@ describe('TactileSlip stage (the slip test stand)', () => {
     expect(screen.getByTestId('motion-caption')).toHaveTextContent(TACTILE_SLIP_SCENE.beats[3].caption);
   });
 
-  it('server-renders the same poster it hydrates, with no text in the stage', () => {
+  it('puts the touch cells on the two faces that press on the glass, where the reader can see them', () => {
+    const glassRadius = GLASS.r0 + ((GLASS.r1 - GLASS.r0) * (CONTACT_Z - GLASS.z0)) / GLASS.h;
+    for (const [side, face] of [[-1, CONTACT.far], [1, CONTACT.near]] as const) {
+      expect(face.cells).toHaveLength(12);
+      for (const [x, y, z] of face.cells) {
+        // On the pad's inner face, which touches the glass, and clear of the pad's front, top and bottom.
+        expect(x).toBeCloseTo(side * glassRadius, 9);
+        expect(Math.abs(y)).toBeLessThan(PAD.w / 2 - 2);
+        expect(Math.abs(z - CONTACT_Z)).toBeLessThan(PAD.h / 2 - 2);
+      }
+    }
+    const { container } = render(<TactileSlip />);
+    const stage = container.querySelector('[data-motion-stage] svg')!;
+    const part = (name: string) => stage.querySelector(`[data-scene-part="${name}"]`)!;
+    const mark = (name: string) => stage.querySelector(`[data-scene-mark="${name}"]`)!;
+    expect(mark('left-touch').getAttribute('d')).toBe(CONTACT.far.dots);
+    expect(mark('right-touch').getAttribute('d')).toBe(CONTACT.near.dots);
+    // Nothing opaque lies over them: the glass and the near pad are see-through, and the cells are drawn after both.
+    for (const name of ['glass', 'near-pad']) {
+      const fills = [...part(name).querySelectorAll('.iso-solid .iso-fill, [opacity] > .iso-fill')];
+      expect(fills.length).toBeGreaterThan(0);
+      for (const fill of fills) expect(Number(fill.closest('[opacity]')!.getAttribute('opacity'))).toBeLessThan(0.5);
+    }
+    const follows = (first: Element, second: Element) =>
+      Boolean(first.compareDocumentPosition(second) & Node.DOCUMENT_POSITION_FOLLOWING);
+    expect(follows(part('glass'), mark('left-touch'))).toBe(true);
+    expect(follows(part('near-pad'), mark('right-touch'))).toBe(true);
+    // The near pad hangs on the inner side of its finger, so the finger is drawn over it.
+    expect(follows(part('near-pad'), part('near-finger'))).toBe(true);
+  });
+
+  it('leaves the glass where it started and gives the slide to scale', () => {
+    const { container } = render(<TactileSlip />);
+    const stage = container.querySelector('[data-motion-stage] svg')!;
+    const rest = tactileSlipFrame(posterTime(SPANS)).slipMm;
+    expect(SLIDE_MM).toBeCloseTo(rest, 9);
+    const start = stage.querySelector('[data-scene-part="glass-start"]')!;
+    expect(start.getAttribute('transform')).toBeNull();
+    expect(start.getAttribute('opacity')).toBe('1');
+    expect(start.querySelector('path')!.hasAttribute('data-dashed')).toBe(true);
+    // The arrow runs from the old height to the new one, exactly as far as the glass moves in the drawing.
+    const heights = (d: string) => [...d.matchAll(/[ML]\S+ ([\d.]+)/g)].map((match) => Number(match[1]));
+    const [from, to] = [SLIDE_MARK.start, SLIDE_MARK.end].map((d) => heights(d)[0]);
+    expect(heights(SLIDE_MARK.arrow)).toEqual([from, from, to]);
+    const drop = Number(glassShift(rest).match(/translate\(\S+ (\S+)\)/)![1]);
+    expect(drop).toBeGreaterThan(5);
+    // Path points are rounded to a tenth.
+    expect(Math.abs(to - from - drop)).toBeLessThanOrEqual(0.1);
+    const slide = stage.querySelector('[data-scene-part="slide"]')!;
+    expect(slide.getAttribute('opacity')).toBe('1');
+    const distance = `${rest.toFixed(1)} mm`;
+    expect(slide.querySelector('text')).toHaveTextContent(distance);
+    expect(TACTILE_SLIP_SCENE.beats[3].caption).toContain(distance);
+    expect(screen.getByTestId('motion-readout')).toHaveTextContent(distance);
+  });
+
+  it('server-renders the same poster it hydrates, with only the distance as text in the stage', () => {
     expect(posterTime(SPANS)).toBe(SPANS[3].end);
     const html = renderToString(<TactileSlip />);
     expect(html).toContain('data-motion-scene="tactile-slip"');
     expect(html).toContain('data-scene-mark="held-object"');
     expect(html).toContain('data-scene-mark="left-touch"');
-    expect(html).not.toContain('<text');
+    expect(html.match(/<text[^>]*>[^<]*<\/text>/g)!.map((node) => node.replace(/<[^>]*>/g, ''))).toEqual(['3.1 mm']);
   });
 
   it('gives the flagship a stable anchor that clears the sticky header', () => {
